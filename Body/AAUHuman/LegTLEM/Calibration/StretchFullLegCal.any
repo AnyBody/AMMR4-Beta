@@ -13,12 +13,12 @@ AnyFolder LegCal1 ={
   AnyFolder& Segments = Main.HumanModel.BodyModel.Trunk.Segments;
   AnyFolder &Thorax = ...HumanFolderRef.Trunk.Segments.ThoraxSeg;
 
-  AnyFolder &LegSegSide = .SideHumanFolderRef.Leg.Seg;
+  AnyFolder &LegSegSide = .SideHumanFolderRef.Leg.Segments;
 
-  AnyFolder &LegJointsSide = .SideHumanFolderRef.Leg.Jnt;
+  AnyFolder &LegJointsSide = .SideHumanFolderRef.Leg.Joints;
   AnyFolder &TrunkJoints = ...HumanFolderRef.Trunk.Joints.Lumbar;
 
-  AnyFolder &MusCalSide =  .SideHumanFolderRef.Leg.Mus;
+  AnyFolder &MusCalSide =  .SideHumanFolderRef.Leg.Muscles;
 
   AnyFolder &MusParCalSide =  .SideHumanFolderRef.Leg.MuscleModels;
 

@@ -14,9 +14,9 @@ AnyFolder Model = {
 
   AnyFolder &JointsLumberRef = .....BodyModel.Trunk.Joints.Lumbar;
 
-  AnyFolder &LegSegSideRef = .SideBodyModelRef.Leg.Seg;
-  AnyFolder &LegJntsRef =  .SideBodyModelRef.Leg.Jnt;
-  AnyFolder &LegMusRef = .SideBodyModelRef.Leg.Mus;
+  AnyFolder &LegSegSideRef = .SideBodyModelRef.Leg.Segments;
+  AnyFolder &LegJntsRef =  .SideBodyModelRef.Leg.Joints;
+  AnyFolder &LegMusRef = .SideBodyModelRef.Leg.Muscles;
   AnyFolder &MusRef = .SideBodyModelRef.Leg.EvaluateJointStrengthMusRef ;
 
  AnyFixedRefFrame ground = {
