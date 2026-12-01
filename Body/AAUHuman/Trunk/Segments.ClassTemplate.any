@@ -32,11 +32,7 @@
             0.5*(.AnteriorNode.sRel + .PosteriorNode.sRel),
             .AnteriorNode.sRel,
             0.5*(.AnteriorNode.sRel + .PosteriorNode.sRel) + (.LeftNode.sRel - .RightNode.sRel))*RotMat(pi/2,x);
-          viewRefFrame = {
-            ScaleXYZ=Main.DrawSettings.Frame.Anatomical.ScaleXYZ;
-            RGB=Main.DrawSettings.Frame.Anatomical.RGB;
-            Visible = Main.DrawSettings.Frame.Anatomical.DefaultVisibility;
-          };             
+          DrawSettingsAnatomicalFrame viewRefFrame() = {};             
         };
         AnyRefNode AnteriorNode  = {sRel = ...Scale(...ModelParameters.LEVEL.SuperiorEndplateAnteriorNode_pos);  ARel = .AnatomicalFrame.ARel;};
         AnyRefNode PosteriorNode = {sRel = ...Scale(...ModelParameters.LEVEL.SuperiorEndplatePosteriorNode_pos); ARel = .AnatomicalFrame.ARel;};
@@ -52,20 +48,12 @@
           AnyRefNode Postural = {
             sRel = ...Endplate.AnteriorNode.sRel + .APRatio * (...Endplate.PosteriorNode.sRel - ...Endplate.AnteriorNode.sRel);
             ARel = ....AnatomicalFrameTrunk.ARel;
-            viewRefFrame = {
-              ScaleXYZ=Main.DrawSettings.Frame.Postural.ScaleXYZ;
-              RGB=Main.DrawSettings.Frame.Postural.RGB;
-              Visible = Main.DrawSettings.Frame.Postural.DefaultVisibility;
-            };             
+            DrawSettingsPosturalFrame viewRefFrame() = {};             
           };
           AnyRefNode Anatomical = {
             sRel = ...Endplate.AnteriorNode.sRel + .APRatio * (...Endplate.PosteriorNode.sRel - ...Endplate.AnteriorNode.sRel);
             ARel = ...Endplate.AnatomicalFrame.ARel;
-            viewRefFrame = {
-              ScaleXYZ=Main.DrawSettings.Frame.Anatomical.ScaleXYZ;
-              RGB=Main.DrawSettings.Frame.Anatomical.RGB;
-              Visible = Main.DrawSettings.Frame.Anatomical.DefaultVisibility;
-            };             
+            DrawSettingsAnatomicalFrame viewRefFrame() = {};             
           };
         };
         
@@ -74,20 +62,12 @@
           AnyRefNode Postural = {
             sRel = ....Scale(....ModelParameters.LEVEL.CRANIAL_NEIGHBOUR##LEVEL##JntNode_pos);
             ARel = ....AnatomicalFrameTrunk.ARel;
-            viewRefFrame = {
-              ScaleXYZ=Main.DrawSettings.Frame.Postural.ScaleXYZ;
-              RGB=Main.DrawSettings.Frame.Postural.RGB;
-              Visible = Main.DrawSettings.Frame.Postural.DefaultVisibility;
-            };             
+            DrawSettingsPosturalFrame viewRefFrame() = {};             
           };
           AnyRefNode Anatomical = {
             sRel = .Postural.sRel;
             ARel = ...Endplate.AnatomicalFrame.ARel;
-            viewRefFrame = {
-              ScaleXYZ=Main.DrawSettings.Frame.Anatomical.ScaleXYZ;
-              RGB=Main.DrawSettings.Frame.Anatomical.RGB;
-              Visible = Main.DrawSettings.Frame.Anatomical.DefaultVisibility;
-            };             
+            DrawSettingsAnatomicalFrame viewRefFrame() = {};
           };
         };
         
@@ -107,11 +87,7 @@
           ARel = RotMat(0.5*(.AnteriorNode.sRel + .PosteriorNode.sRel),
                         .AnteriorNode.sRel,
                         0.5*(.AnteriorNode.sRel + .PosteriorNode.sRel) + (.LeftNode.sRel - .RightNode.sRel))*RotMat(pi/2,x);
-          viewRefFrame = {
-            ScaleXYZ=Main.DrawSettings.Frame.Anatomical.ScaleXYZ;
-            RGB=Main.DrawSettings.Frame.Anatomical.RGB;
-            Visible = Main.DrawSettings.Frame.Anatomical.DefaultVisibility;
-          };             
+          DrawSettingsAnatomicalFrame viewRefFrame() = {};           
         };
       };
       
@@ -121,40 +97,24 @@
           AnyRefNode Postural = {
               sRel = .....CAUDAL_NEIGHBOUR##Seg.Superior.ICR.deZee.Postural.sRel;
               ARel = ....AnatomicalFrameTrunk.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
-              viewRefFrame = {
-                ScaleXYZ=Main.DrawSettings.Frame.Postural.ScaleXYZ;
-                RGB=Main.DrawSettings.Frame.Postural.RGB;
-                Visible = Main.DrawSettings.Frame.Postural.DefaultVisibility;
-              };             
+              DrawSettingsPosturalFrame viewRefFrame() = {};
           };
           AnyRefNode Anatomical = {
             sRel = .....CAUDAL_NEIGHBOUR##Seg.Superior.ICR.deZee.Anatomical.sRel;
             ARel = .....CAUDAL_NEIGHBOUR##Seg.Superior.ICR.deZee.Anatomical.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
-            viewRefFrame = {
-              ScaleXYZ=Main.DrawSettings.Frame.Anatomical.ScaleXYZ;
-              RGB=Main.DrawSettings.Frame.Anatomical.RGB;
-              Visible = Main.DrawSettings.Frame.Anatomical.DefaultVisibility;
-            };             
+            DrawSettingsAnatomicalFrame viewRefFrame() = {};
           };
         };        
         AnyRefNode PearcyBogduk = {
           AnyRefNode Postural = {
             sRel = .....CAUDAL_NEIGHBOUR##Seg.Superior.ICR.PearcyBogduk.Postural.sRel;
             ARel = ....AnatomicalFrameTrunk.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
-            viewRefFrame = {
-              ScaleXYZ=Main.DrawSettings.Frame.Postural.ScaleXYZ;
-              RGB=Main.DrawSettings.Frame.Postural.RGB;
-              Visible = Main.DrawSettings.Frame.Postural.DefaultVisibility;
-            };             
+            DrawSettingsPosturalFrame viewRefFrame() = {};
           };
           AnyRefNode Anatomical = {
             sRel = .....CAUDAL_NEIGHBOUR##Seg.Superior.ICR.PearcyBogduk.Anatomical.sRel;
             ARel = .....CAUDAL_NEIGHBOUR##Seg.Superior.ICR.PearcyBogduk.Anatomical.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
-            viewRefFrame = {
-              ScaleXYZ=Main.DrawSettings.Frame.Anatomical.ScaleXYZ;
-              RGB=Main.DrawSettings.Frame.Anatomical.RGB;
-              Visible = Main.DrawSettings.Frame.Anatomical.DefaultVisibility;
-            };             
+            DrawSettingsAnatomicalFrame viewRefFrame() = {};
           };
         };  
       };

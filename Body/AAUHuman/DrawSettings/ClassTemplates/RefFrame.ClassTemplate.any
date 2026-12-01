@@ -1,0 +1,20 @@
+#ifndef AAU_DRAWSETTINGS_ANYREFFRAME_CLASS_TEMPLATES_ANY
+#define AAU_DRAWSETTINGS_ANYREFFRAME_CLASS_TEMPLATES_ANY
+
+#class_template DrawSettingsAnatomicalFrame(
+  __CLASS__= ""
+){
+   ScaleXYZ??=Main.DrawSettings.Frame.Anatomical.ScaleXYZ;
+   RGB??=Main.DrawSettings.Frame.Anatomical.RGB;
+   Visible??= Main.DrawSettings.Frame.Anatomical.DefaultVisibility;
+};
+
+#class_template DrawSettingsPosturalFrame(
+  __CLASS__= ""
+){
+   ScaleXYZ??=Main.DrawSettings.Frame.Postural.ScaleXYZ;
+   RGB??=Main.DrawSettings.Frame.Postural.RGB;
+   Visible??= Main.DrawSettings.Frame.Postural.DefaultVisibility;
+};             
+
+#endif
