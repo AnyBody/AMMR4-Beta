@@ -1,9 +1,9 @@
 
-AnyFolder EnvironmentModel = {
+AnyFolder Environment = {
 
   AnyFixedRefFrame GlobalRef = {
     Origin ={0,0,0};
-    #include "drawcoorsystem.any"
+    #include "DrawCoorSystem.any"
     AnyRefNode DrwNode = {
       sRel = {-0.3, -0.1, 0};
       AnyDrawSTL bench = {
@@ -24,7 +24,7 @@ AnyFolder EnvironmentModel = {
            AnyDrawSurf Body =
            {
              FileName = "../Input/Body-grey";
-             RGB = Main.DrawSettings.Colors.AnyBodyGrey;
+             RGB = .....DrawSettings.Colors.AnyBodyGrey;
              Opacity = 1;
              ScaleXYZ= 0.003 * {1,1,1};
              AnyStyleDrawMaterial1 style =
@@ -37,7 +37,7 @@ AnyFolder EnvironmentModel = {
            AnyDrawSurf AnyTechnology =
            {
              FileName = "../Input/AnyTechnology-red";
-             RGB = Main.DrawSettings.Colors.AnyBodyRed;
+             RGB = .....DrawSettings.Colors.AnyBodyRed;
              Opacity = 1;
              ScaleXYZ= 0.003*{1,1,1};
              AnyStyleDrawMaterial1 style =
@@ -55,7 +55,7 @@ AnyFolder EnvironmentModel = {
            AnyDrawSurf Body =
            {
              FileName = "../Input/Body-grey";
-             RGB = Main.DrawSettings.Colors.AnyBodyGrey;
+             RGB = .....DrawSettings.Colors.AnyBodyGrey;
              Opacity = 1;
              ScaleXYZ= 0.003*{1,1,1};
              AnyStyleDrawMaterial1 style =
@@ -67,7 +67,7 @@ AnyFolder EnvironmentModel = {
            AnyDrawSurf AnyTechnology =
            {
              FileName = "../Input/AnyTechnology-red";
-             RGB = Main.DrawSettings.Colors.AnyBodyRed;
+             RGB = .....DrawSettings.Colors.AnyBodyRed;
              Opacity = 1;
              ScaleXYZ= 0.003*{1,1,1};
              AnyStyleDrawMaterial1 style =
@@ -82,7 +82,7 @@ AnyFolder EnvironmentModel = {
   };//GlobalRef
 
   AnySeg Weight = {
-    Mass ??= 25;
+    Mass ??= ..Parameters.WeightMass;
     Jii = Mass*{1,1,0.01}/10;
     r0 = {-0.5, 0.25, 0};
     AnyRefNode DrwNode = {
@@ -117,7 +117,7 @@ AnyFolder EnvironmentModel = {
 
   AnyKinEqSimpleDriver WeightPos = {
     AnyKinLinear lin = {
-      AnyRefFrame &Chest = Main.Model.BodyModel.Trunk.Segments.T1Seg;
+      AnyRefFrame &Chest = ...Model.BodyModel.Trunk.Segments.T1Seg;
       AnyRefFrame &Weight = ..Weight;
       Ref = -1;
     };
@@ -129,7 +129,7 @@ AnyFolder EnvironmentModel = {
 
   AnyKinEqFourierDriver WeightHeight = {
     AnyKinLinear lin = {
-      AnyRefFrame &Chest = Main.Model.BodyModel.Trunk.Segments.T1Seg.T1C7JntNode;
+      AnyRefFrame &Chest = ...Model.BodyModel.Trunk.Segments.T1Seg.T1C7JntNode;
       AnyRefFrame &Weight = ..Weight;
       Ref = -1;
     };

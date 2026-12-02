@@ -62,5 +62,20 @@ Most models already have these references inside the model folder.
 ## Finishing Touches
 
 After restructuring the model, make sure to go through all the files inside the model's folder and update any references to use relative paths. Use relative references (`.`, `..`) within a local structure and avoid absolute `Main.…` references whenever possible.
+The relative referencing works the following way:
+- Use one `.` to go one level up in the hierarchy. This hierarchy could be `AnyFolder` objects nested into each other, but it also applies to other objects. Consider the following as an example:
+
+  AnySeg Weight = {};
+
+  AnyKinEq WeightRotFix = {
+    AnyKinRotational rot = {
+      AnyRefFrame &Weight = ..Weight;
+    };
+  };
+
+To correctly reference the `Weight` segment from within the `AnyKinRotational` object, we should use two dots (`..`). We are inside the `AnyKinRotational` object, one dot takes us to the enclosing `AnyKinEq` object, and the second dot takes us to the same level where the `AnySeg Weight` object is defined.
+In case of using `#include` to include a file in which there is a relative reference to an object to the main file (where `#include` is used), make sure the relative reference is still valid from the perspective of the main file. Adjust the number of dots accordingly to reflect the correct hierarchy level. In other words, if the relative reference points to an object in which the `"include` statement is, make sure to add anoter dot in case the object referenced is outside the object where the `#include` statement is.
+- In case of actual nested folders, one dot represents the currecnt directory, while two dots (`..`) takes you one level up in the folder hierarchy.
+
 Make sure to update all references that have changed because of the restructuring.
 

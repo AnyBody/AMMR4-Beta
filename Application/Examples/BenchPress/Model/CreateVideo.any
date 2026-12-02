@@ -25,7 +25,7 @@ VideoLookAtCamera VideoTool (UP_DIRECTION = y) =
      VideoInputScale = 2;
 
      // The point the camera focuses on
-     CameraLookAtPoint = Main.Model.EnvironmentModel.GlobalRef.Origin;
+     CameraLookAtPoint = ..Environment.GlobalRef.Origin;
 
      // The vertical field of view in meters at the 'CameraLookAtPoint'
      CameraFieldOfView = 1.7;

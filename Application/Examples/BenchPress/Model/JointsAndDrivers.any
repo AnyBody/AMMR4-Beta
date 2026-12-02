@@ -4,13 +4,13 @@ Drivers for the model:
 
 // Spherical joints connecting the hands to the weight bar.
 AnySphericalJoint rGloveWeight = {
-  AnyRefFrame &Weight = Main.Model.EnvironmentModel.Weight.rhand;
-  AnyRefFrame &Glove = Main.Model.BodyModel.Right.ShoulderArm.Segments.Glove;
+  AnyRefFrame &Weight = ..Environment.Weight.rhand;
+  AnyRefFrame &Glove = ..BodyModel.Right.ShoulderArm.Segments.Glove;
 };
 
 AnySphericalJoint lGloveWeight = {
-  AnyRefFrame &Weight = Main.Model.EnvironmentModel.Weight.lhand;
-  AnyRefFrame &Glove = Main.Model.BodyModel.Left.ShoulderArm.Segments.Glove;
+  AnyRefFrame &Weight = ..Environment.Weight.lhand;
+  AnyRefFrame &Glove = ..BodyModel.Left.ShoulderArm.Segments.Glove;
 };
 
 // Additional support forces to the ground.
@@ -19,8 +19,7 @@ AnyReacForce RightScapulaGround = {
   {
     MeasureOrganizer = {1};
     AnyKinLinear lin = { Ref = -1;
-      //      AnyRefFrame &Thorax = Main.Model.BodyModel.Trunk.Segments.T1Seg;
-      AnyRefFrame &ScapulaRight = Main.HumanModel.BodyModel.Right.ShoulderArm.Segments.Scapula;
+      AnyRefFrame &ScapulaRight = ....BodyModel.Right.ShoulderArm.Segments.Scapula;
     };
   };
 };
@@ -30,8 +29,7 @@ AnyReacForce LeftScapulaGround = {
   {
     MeasureOrganizer = {1};
     AnyKinLinear lin = { Ref = -1;
-      //      AnyRefFrame &Thorax = Main.Model.BodyModel.Trunk.Segments.T1Seg;
-      AnyRefFrame &ScapulaLeft = Main.HumanModel.BodyModel.Left.ShoulderArm.Segments.Scapula;
+      AnyRefFrame &ScapulaLeft = ....BodyModel.Left.ShoulderArm.Segments.Scapula;
     };
   };
 };
@@ -39,7 +37,7 @@ AnyReacForce LeftScapulaGround = {
 AnyReacForce HeadGround = {
   AnyKinMeasureOrg Org = {
     AnyKinLinear lin = {
-      AnyRefFrame &Head = Main.Model.BodyModel.Trunk.Segments.SkullSeg;
+      AnyRefFrame &Head = ....BodyModel.Trunk.Segments.SkullSeg;
       Ref = -1;
     };
     MeasureOrganizer = {1};
@@ -48,10 +46,10 @@ AnyReacForce HeadGround = {
 
 AnyReacForce FeetGround = {
   AnyKinLinear rlin = {
-    AnyRefFrame &rfoot = Main.Model.BodyModel.Right.Leg.Segments.Foot.Calcaneus;
+    AnyRefFrame &rfoot = ...BodyModel.Right.Leg.Segments.Foot.Calcaneus;
   };
   AnyKinLinear llin = {
-    AnyRefFrame &lfoot = Main.Model.BodyModel.Left.Leg.Segments.Foot.Calcaneus;
+    AnyRefFrame &lfoot = ...BodyModel.Left.Leg.Segments.Foot.Calcaneus;
   };
 };
 
@@ -62,7 +60,7 @@ AnyFolder Drivers = {
   AnyFolder &JntVel=..Mannequin.PostureVel;
 
 
-  AnyFolder &ref=Main.Model.BodyModel.Trunk;
+  AnyFolder &ref=..BodyModel.Trunk;
 
 
   // ************************************
@@ -71,11 +69,11 @@ AnyFolder Drivers = {
 
   AnyKinEqSimpleDriver PelvisGroundDriver ={
     AnyKinLinear lin ={
-      AnyRefFrame &ref1 =....EnvironmentModel.GlobalRef;
+      AnyRefFrame &ref1 =....Environment.GlobalRef;
       AnyRefFrame &ref2 =....BodyModel.Trunk.Segments.PelvisSeg.AnatomicalFrameTrunk;
     };
     AnyKinRotational rot ={
-      AnyRefFrame &ref1 =....EnvironmentModel.GlobalRef;
+      AnyRefFrame &ref1 =....Environment.GlobalRef;
       AnyRefFrame &ref2 =....BodyModel.Trunk.Segments.PelvisSeg.AnatomicalFrameTrunk;
       Type=RotAxesAngles;
     };
