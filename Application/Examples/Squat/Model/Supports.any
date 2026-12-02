@@ -5,21 +5,21 @@ AnyFolder Supports =
   NORMAL_DIRECTION = "Y",
   NUMBER_OF_NODES = 25,
   NODES_FOLDER = FootNodes,
-  PLATE_BASE_FRAME = Main.Model.Environment.GlobalRef.FloorOffset ,
+  PLATE_BASE_FRAME = ...Environment.GlobalRef.FloorOffset ,
   SHOW_TRIGGER_VOLUME = OFF
   ) =
   {
     CreateFootContactNodes25 FootNodes(foot_ref =
-    Main.HumanModel.BodyModel.Right.Leg.Segments.Foot) = {};
+    ....BodyModel.Right.Leg.Segments.Foot) = {};
 
     // Additional force plate settings
     Settings =
     {
-      Strength = Main.Parameters.GroundSupportBaseForceStrength;
-      Radius = Main.Parameters.GroundSupportBaseRadius;
-      LimitDistLow = Main.Parameters.GroundSupportBaseLimitLow;
-      LimitDistHigh = Main.Parameters.GroundSupportBaseLimitHigh;
-      FrictionCoefficient = Main.Parameters.GroundSupportBaseFrictionCoefficient;
+      Strength = .....Parameters.GroundSupportBaseForceStrength;
+      Radius = .....Parameters.GroundSupportBaseRadius;
+      LimitDistLow = .....Parameters.GroundSupportBaseLimitLow;
+      LimitDistHigh = .....Parameters.GroundSupportBaseLimitHigh;
+      FrictionCoefficient = .....Parameters.GroundSupportBaseFrictionCoefficient;
     };
   };
   #endif
@@ -29,21 +29,21 @@ AnyFolder Supports =
   NORMAL_DIRECTION = "Y",
   NUMBER_OF_NODES = 25,
   NODES_FOLDER = FootNodes,
-  PLATE_BASE_FRAME = Main.Model.Environment.GlobalRef.FloorOffset ,
+  PLATE_BASE_FRAME = ...Environment.GlobalRef.FloorOffset ,
   SHOW_TRIGGER_VOLUME = OFF
   ) =
   {
     CreateFootContactNodes25 FootNodes(foot_ref =
-    Main.HumanModel.BodyModel.Left.Leg.Segments.Foot) = {};
+    ....BodyModel.Left.Leg.Segments.Foot) = {};
 
     // Additional force plate settings
     Settings =
     {
-      Strength = Main.Parameters.GroundSupportBaseForceStrength;
-      Radius = Main.Parameters.GroundSupportBaseRadius;
-      LimitDistLow = Main.Parameters.GroundSupportBaseLimitLow;
-      LimitDistHigh = Main.Parameters.GroundSupportBaseLimitHigh;
-      FrictionCoefficient = Main.Parameters.GroundSupportBaseFrictionCoefficient;
+      Strength = .....Parameters.GroundSupportBaseForceStrength;
+      Radius = .....Parameters.GroundSupportBaseRadius;
+      LimitDistLow = .....Parameters.GroundSupportBaseLimitLow;
+      LimitDistHigh = .....Parameters.GroundSupportBaseLimitHigh;
+      FrictionCoefficient = .....Parameters.GroundSupportBaseFrictionCoefficient;
     };
   };
   #endif

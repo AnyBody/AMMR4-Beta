@@ -1,7 +1,3 @@
-//This is a place holder for the modeling of the environment.
-AnyFolder Environment =
-{
-
   AnyFixedRefFrame GlobalRef =
   {
     Origin ={0.0,0.0,0.0};
@@ -22,8 +18,8 @@ AnyFolder Environment =
       ARel = RotMat(-pi/2, x);
       AnySurfCylinder surf =
       {
-        Radius = Main.Parameters.GroundSupportBaseRadius ;
-        Length = Main.Parameters.GroundSupportBaseLimitHigh;
+        Radius = ....Parameters.GroundSupportBaseRadius ;
+        Length = ....Parameters.GroundSupportBaseLimitHigh;
         CapRatio = 0;
         AnyDrawParamSurf drw =
         {
@@ -36,8 +32,8 @@ AnyFolder Environment =
         ARel = RotMat(pi, x);
         AnySurfCylinder surf =
         {
-          Radius = Main.Parameters.GroundSupportBaseRadius ;
-          Length = -Main.Parameters.GroundSupportBaseLimitLow;
+          Radius = .....Parameters.GroundSupportBaseRadius ;
+          Length = -.....Parameters.GroundSupportBaseLimitLow;
           CapRatio = 0;
           AnyDrawParamSurf drw =
           {
@@ -50,7 +46,7 @@ AnyFolder Environment =
 
     AnyRefNode FootPrintBase_Right =
     {
-      sRel = {0, 0, ADL_SQUAT_DISTANCE_BETWEEN_TOE_MEDIAL_NODES_SHOULDER_WIDTH_RATIO * Main.Parameters.ScaledShoulderWidth * 0.5};
+      sRel = {0, 0, ADL_SQUAT_DISTANCE_BETWEEN_TOE_MEDIAL_NODES_SHOULDER_WIDTH_RATIO * ...Parameters.ScaledShoulderWidth * 0.5};
       ARel = RotMat(-ADL_SQUAT_ANGLE_FOOT_ROTATION*pi/180, y);
 //      AnyDrawRefFrame DrwFrame =
 //      {
@@ -61,7 +57,7 @@ AnyFolder Environment =
 
     AnyRefNode FootPrintBase_Left =
     {
-      sRel = {0, 0, -ADL_SQUAT_DISTANCE_BETWEEN_TOE_MEDIAL_NODES_SHOULDER_WIDTH_RATIO * Main.Parameters.ScaledShoulderWidth * 0.5};
+      sRel = {0, 0, -ADL_SQUAT_DISTANCE_BETWEEN_TOE_MEDIAL_NODES_SHOULDER_WIDTH_RATIO * ...Parameters.ScaledShoulderWidth * 0.5};
       ARel = RotMat(ADL_SQUAT_ANGLE_FOOT_ROTATION*pi/180, y);
 //      AnyDrawRefFrame DrwFrame =
 //      {
@@ -70,4 +66,3 @@ AnyFolder Environment =
 //      };
     };
   };//GlobalRef
-};
