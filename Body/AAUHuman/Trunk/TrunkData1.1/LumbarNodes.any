@@ -41,6 +41,8 @@ AnyFolder Pelvis = {
   );
 
   AnyFloat HipJointsCenterTD_pos = {0.050000, -0.1150000, 0};
+  
+  
   AnyFloat GroundPelvisJntNode_pos = {0.015000, -9.911979e-034, 0};
   AnyFloat PelvisSacrumJntNode_pos = {0.02700000, -0.03000000, 0} ;
   AnyFloat SacrumPelvisJntNode_pos = {0.02700000, -0.03000000, 0} ;
@@ -118,6 +120,8 @@ AnyFolder Pelvis = {
       {0.06883843, 0.03050837, 0.11382}
     };
 
+    ///RHJC = HipJointsCenterTD_pos + {0,0,width*0.5}
+    AnyVec3 HipJoint_pos = {0.050000, -0.1150000, 0.1791738*0.5}; 
     AnyVec3 ASIS = {0.120080, -0.05009163, 0.1312};
     AnyVec3 PSIS = {-0.016926, -0.00514715, 0.0396796};
     AnyVec3 PT = {0.1070, -0.1413, 0.0190};
@@ -250,6 +254,7 @@ AnyFolder Pelvis = {
 
   AnyFolder Left = {
     AnyFloat PsoasWrapSurf_points = .Right.PsoasWrapSurf_points * ..MirrorTransform;
+    AnyVec3 HipJoint_pos = .Right.HipJoint_pos * ..MirrorTransform;
     AnyVec3 ASIS = .Right.ASIS * ..MirrorTransform;
     AnyVec3 PSIS = .Right.PSIS * ..MirrorTransform;
     AnyVec3 PT = .Right.PT * ..MirrorTransform;
