@@ -297,7 +297,7 @@ AnySeg PelvisSeg = {
       AnyRefNode Seat4ContactNode={sRel = .Scale(..Data.Right.Seat4ContactNode_pos);};
       AnyRefNode TrochanterBonyTip ={sRel = .Scale(..Data.Right.TrochanterBonyTip_pos);};
       //if leg is not switched on - use Trunk's hip joint location for pelvic tilt
-      #if BM_LEG_RIGHT != ON
+      #if BM_LEG_RIGHT != ON  | (BM_LEG_MODEL != _LEG_MODEL_LEG_)| (!BM_LEG_MODEL_IS_TLEM)
         AnyRefNode HipJoint = {sRel = .Scale(..Data.Right.HipJoint_pos);};
       #endif      
   };
@@ -318,7 +318,7 @@ AnySeg PelvisSeg = {
       AnyRefNode Seat4ContactNode={sRel = .Scale(..Data.Left.Seat4ContactNode_pos);};
       AnyRefNode TrochanterBonyTip ={sRel = .Scale(..Data.Left.TrochanterBonyTip_pos);};
       //if leg is not switched on - use Trunk's hip joint location for pelvic tilt
-      #if BM_LEG_LEFT != ON 
+      #if BM_LEG_LEFT != ON | (BM_LEG_MODEL != _LEG_MODEL_LEG_)| (!BM_LEG_MODEL_IS_TLEM)
         AnyRefNode HipJoint = {sRel = .Scale(..Data.Left.HipJoint_pos);};
       #endif      
   };
