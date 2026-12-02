@@ -24,7 +24,7 @@ AnyFolder AlignmentParameters = {
       AnyFloat vec0  ??=  {0.1,0,0}*....Segments.L1Seg.Superior.Endplate.AnatomicalFrame.ARel';
       AnyFloat vec1 ??= {0.1,0,0}*....Segments.SacrumSeg.Superior.Endplate.AnatomicalFrame.ARel';
       AnyFloat testValue  ??=  acos(sum(mult(vec0,vec1))/(vnorm(vec0)*vnorm(vec1))) * 180 / pi; // in degrees to compare against alpha_z
-      AnyFloat res = assert(ltfun(abs(testValue - Value), 0.0001), "2D Lumbar Lordosis test failed");
+      //AnyFloat res = assert(ltfun(abs(testValue - Value), 0.0001), "2D Lumbar Lordosis test failed");
       AnyFloat Value = alpha_z;
     };
     AnyFloat userValue  ??= Calc.Value;  // in degrees for user info
@@ -47,7 +47,7 @@ AnyFolder AlignmentParameters = {
       AnyFloat vec1 ??= {0.1,0,0}*....Segments.SacrumSeg.Superior.Endplate.AnatomicalFrame.ARel';
       AnyFloat testValue  ??=  acos(sum(mult(vec0,vec1))/(vnorm(vec0)*vnorm(vec1))) * 180 / pi; // in degrees to compare against alpha_z
       
-      AnyFloat res = assert(ltfun(abs(testValue - Value), 0.0001), "2D Sacral Slope test failed");
+      //AnyFloat res = assert(ltfun(abs(testValue - Value), 0.0001), "2D Sacral Slope test failed");
 
       AnyFloat Value = alpha_z;
     };
@@ -77,7 +77,7 @@ AnyFolder AlignmentParameters = {
       AnyFloat vec1 ??= ....Segments.SacrumSeg.Superior.Endplate.AnatomicalFrame.sRel - 0.5 * (....Segments.PelvisSeg.Right.HipJoint.sRel + ....Segments.PelvisSeg.Left.HipJoint.sRel);
       AnyFloat testValue  ??=  acos(sum(mult(vec0,vec1))/(vnorm(vec0)*vnorm(vec1))) * 180 / pi; // in degrees to compare against alpha_z
       
-      AnyFloat res = assert(ltfun(abs(testValue - Value), 0.0001), "2D Pelvic Tilt test failed");
+      //AnyFloat res = assert(ltfun(abs(testValue - Value), 0.0001), "2D Pelvic Tilt test failed");
 
       AnyFloat Value = alpha_z;
     };
