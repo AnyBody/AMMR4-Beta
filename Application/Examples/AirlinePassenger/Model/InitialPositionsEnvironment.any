@@ -1,6 +1,6 @@
 //-------------------------------------------------------
 // Initial positions
-    AnyFolder &Dim = .EnvironmentModel.Seg.ChairDimensions;
+    AnyFolder &Dim = .Environment.Seg.ChairDimensions;
 
     RefPM.Seg.BackRest.r0 = {0, -1/2*Dim.BackRestHeight, 0};
     RefPM.Seg.BackRest.Axes0 = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}};

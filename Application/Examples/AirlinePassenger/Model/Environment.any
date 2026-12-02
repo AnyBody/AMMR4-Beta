@@ -37,28 +37,7 @@ AnyFixedRefFrame GlobalRef = {
 
 AnyFolder Seg = {
 
-  AnyFolder ChairDimensions = {
-
-    AnyVar FootRestLength = 0.50;
-    AnyVar FootRestWidth = 0.40;
-    AnyVar FootRestThickness = 0.05;
-    AnyVar BackRestHeight = 0.90;
-    AnyVar BackRestWidth = 0.40;
-    AnyVar BackRestThickness = 0.05;
-    AnyVar SeatLength = 0.50;
-    AnyVar SeatWidth = 0.40;
-    AnyVar SeatThickness = 0.05;
-    AnyVar HeadRestHeight = 0.2;
-    AnyVar HeadRestWidth = 0.2;
-    AnyVar HeadRestThickness = 0.05;
-    AnyVar LegRestLength = 0.6;
-    AnyVar LegRestWidth = 0.3;
-    AnyVar LegRestThickness = 0.05;
-    AnyVar ArmRestX = 0.30;
-    AnyVar ArmRestY = 0.3;
-    AnyVar ArmRestZ = 0.05;
-    AnyVar ArmRestHeight = 0.32;
-  }; // ChairDimensions
+  AnyFolder &ChairDimensions = ..Parameters.ChairDimensions;
 
   //--------------------------------------------------------
   // BackRest
@@ -426,7 +405,7 @@ AnyFolder Jnt = {
 //    };
 //
 //    AnyKinRotational GlobalArmRestRotMeasure = {
-//      AnyRefFrame &Global = Main.Model.EnvironmentModel.GlobalRef;
+//      AnyRefFrame &Global = Main.Environment.GlobalRef;
 //      AnyRefNode &ArmRestNode = ...Seg.Right.ArmRest.BackArmRestJntNode;
 //      Type = RotVector;
 //    };
@@ -449,7 +428,7 @@ AnyFolder Jnt = {
 //    };
 //
 //    AnyKinRotational GlobalArmRestRotMeasure = {
-//      AnyRefFrame &Global = Main.Model.EnvironmentModel.GlobalRef;
+//      AnyRefFrame &Global = Main.Environment.GlobalRef;
 //      AnyRefNode &ArmRestNode = ...Seg.Left.ArmRest.BackArmRestJntNode;
 //      Type = RotVector;
 //    };
@@ -468,8 +447,8 @@ AnyFolder Jnt = {
 AnyFolder Drivers={
 
 
-  AnyFolder &DrvPos = Main.DrvPos;
-  AnyFolder &DrvVel = Main.DrvVel;
+  AnyFolder &DrvPos = ..Parameters.DrvPos;
+  AnyFolder &DrvVel = ..Parameters.DrvVel;
 
 
 //--------------------------------------------------------
@@ -485,7 +464,7 @@ AnyFolder Drivers={
 
   AnyKinEqSimpleDriver GlobalBackRestDrv = {
     AnyKinRotational rot = {
-      AnyRefFrame &Back = Main.Model.EnvironmentModel.Seg.BackRest;
+      AnyRefFrame &Back = ...Seg.BackRest;
       Type = RotAxesAngles;
     };
     MeasureOrganizer = {0};
@@ -519,7 +498,7 @@ AnyFolder Drivers={
 
   AnyKinEqSimpleDriver GlobalLegRestDrv = {
     AnyKinRotational rot = {
-      AnyRefFrame &LegRest = Main.Model.EnvironmentModel.Seg.LegRest;
+      AnyRefFrame &LegRest = ...Seg.LegRest;
       Type = RotAxesAngles;
     };
     MeasureOrganizer = {0};

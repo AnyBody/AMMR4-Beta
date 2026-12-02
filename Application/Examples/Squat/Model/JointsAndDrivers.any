@@ -5,14 +5,14 @@ AnyFolder Joints =
 
 AnyFolder Drivers =
 {
-  AnyFolder &JntPos= Main.HumanModel.Mannequin.Posture;
-  AnyFolder &JntVel= Main.HumanModel.Mannequin.PostureVel;
+  AnyFolder &JntPos= ..Mannequin.Posture;
+  AnyFolder &JntVel= ..Mannequin.PostureVel;
 
   AnyFolder CoM_Control_Def =
   {
     AnyKinCoM CoM_Measure =
     {
-      AnyFolder &Body = Main.Model.BodyModel;
+      AnyFolder &Body = ....BodyModel;
     };
 
     AnyKinEqSimpleDriver CoM_Z_Driver =
@@ -28,7 +28,7 @@ AnyFolder Drivers =
     {
       Mass=0;
       Jii={0,0,0};
-      r0 = Main.HumanModel.BodyModel.Trunk.Segments.PelvisSeg.r0;
+      r0 = ....BodyModel.Trunk.Segments.PelvisSeg.r0;
       AnyDrawNode drw=
       {
         ScaleXYZ={1,1,1}*0.05;

@@ -2,8 +2,8 @@ AnyFolder BackrestSupport = {
   AnyComponentDefinition obj = {};
 
 
-  AnyVar   Strength=....SupportSettings.BackrestSupportStrength;
-  AnyVar   StaticFrictionCoefficient=....SupportSettings.StaticFrictionBackrest;
+  AnyVar   Strength=....Parameters.SupportSettings.BackrestSupportStrength;
+  AnyVar   StaticFrictionCoefficient=....Parameters.SupportSettings.StaticFrictionBackrest;
 
   AnyFolder &ref=...BodyModel.Trunk;
 
@@ -171,7 +171,7 @@ AnyFolder BackrestSupport = {
 
   AnyFolder SkullSupport={
 
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.BackRest;
+    AnyRefFrame &BaseObject =....Environment.Seg.BackRest;
     AnyRefFrame &TargetObject =....BodyModel.Trunk.Segments.SkullSeg.SkullSupportNode;
 
 
@@ -199,7 +199,7 @@ AnyFolder BackrestSupport = {
 
 
   AnyFolder T2Support={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.BackRest;
+    AnyRefFrame &BaseObject =....Environment.Seg.BackRest;
     AnyRefFrame &TargetObject =....BodyModel.Trunk.Segments.T2Seg.T2SupportNode;
 
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
@@ -222,7 +222,7 @@ AnyFolder BackrestSupport = {
   };
 
   AnyFolder T6Support={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.BackRest;
+    AnyRefFrame &BaseObject =....Environment.Seg.BackRest;
     AnyRefFrame &TargetObject =....BodyModel.Trunk.Segments.T6Seg.T6SupportNode;
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
 
@@ -245,7 +245,7 @@ AnyFolder BackrestSupport = {
 
 
   AnyFolder T9Support={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.BackRest;
+    AnyRefFrame &BaseObject =....Environment.Seg.BackRest;
     AnyRefFrame &TargetObject =....BodyModel.Trunk.Segments.T9Seg.T9SupportNode;
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
 
@@ -267,7 +267,7 @@ AnyFolder BackrestSupport = {
   };
 
   AnyFolder T10Support={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.BackRest;
+    AnyRefFrame &BaseObject =....Environment.Seg.BackRest;
     AnyRefFrame &TargetObject =....BodyModel.Trunk.Segments.T10Seg.T10SupportNode;
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
 
@@ -290,7 +290,7 @@ AnyFolder BackrestSupport = {
 
 
   AnyFolder T12Support={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.BackRest;
+    AnyRefFrame &BaseObject =....Environment.Seg.BackRest;
     AnyRefFrame &TargetObject =....BodyModel.Trunk.Segments.T12Seg.T12SupportNode;
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
 
@@ -312,7 +312,7 @@ AnyFolder BackrestSupport = {
   };
 
   AnyFolder L1Support={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.BackRest;
+    AnyRefFrame &BaseObject =....Environment.Seg.BackRest;
     AnyRefFrame &TargetObject =....BodyModel.Trunk.Segments.L1Seg.L1SupportNode;
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
 
@@ -334,7 +334,7 @@ AnyFolder BackrestSupport = {
   };
 
   AnyFolder L2Support={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.BackRest;
+    AnyRefFrame &BaseObject =....Environment.Seg.BackRest;
     AnyRefFrame &TargetObject =....BodyModel.Trunk.Segments.L2Seg.L2SupportNode;
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
 
@@ -356,7 +356,7 @@ AnyFolder BackrestSupport = {
   };
 
   AnyFolder L3Support={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.BackRest;
+    AnyRefFrame &BaseObject =....Environment.Seg.BackRest;
     AnyRefFrame &TargetObject =....BodyModel.Trunk.Segments.L3Seg.L3SupportNode;
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
 
@@ -378,7 +378,7 @@ AnyFolder BackrestSupport = {
   };
 
   AnyFolder L4Support={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.BackRest;
+    AnyRefFrame &BaseObject =....Environment.Seg.BackRest;
     AnyRefFrame &TargetObject =....BodyModel.Trunk.Segments.L4Seg.L4SupportNode;
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
 
@@ -400,7 +400,7 @@ AnyFolder BackrestSupport = {
   };
 
   AnyFolder L5Support={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.BackRest;
+    AnyRefFrame &BaseObject =....Environment.Seg.BackRest;
     AnyRefFrame &TargetObject =....BodyModel.Trunk.Segments.L5Seg.L5SupportNode;
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
 
@@ -422,7 +422,7 @@ AnyFolder BackrestSupport = {
   };
 
   AnyFolder SacrumSupport={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.BackRest;
+    AnyRefFrame &BaseObject =....Environment.Seg.BackRest;
     AnyRefFrame &TargetObject =....BodyModel.Trunk.Segments.SacrumSeg.SacrumSupportNode;
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
 

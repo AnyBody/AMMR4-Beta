@@ -1,8 +1,8 @@
 AnyFolder SeatSupport = {
   AnyComponentDefinition obj = {};
 
-    AnyVar   Strength=....SupportSettings.SeatSupportStrength;
-  AnyVar   StaticFrictionCoefficient=....SupportSettings.StaticFrictionSeat;
+    AnyVar   Strength=....Parameters.SupportSettings.SeatSupportStrength;
+  AnyVar   StaticFrictionCoefficient=....Parameters.SupportSettings.StaticFrictionSeat;
 
   AnyFolder &Pelvis =...BodyModel.Trunk.Segments.PelvisSeg;
   Pelvis={
@@ -66,7 +66,7 @@ AnyFolder SeatSupport = {
   };
 
   AnyFolder ThighSupportFrontR={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.Seat;
+    AnyRefFrame &BaseObject =....Environment.Seg.Seat;
     AnyRefFrame &TargetObject =....BodyModel.Right.Leg.Segments.Thigh.SupportNodeFront;
 
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
@@ -91,7 +91,7 @@ AnyFolder SeatSupport = {
 };
 
   AnyFolder ThighSupportBackR={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.Seat;
+    AnyRefFrame &BaseObject =....Environment.Seg.Seat;
     AnyRefFrame &TargetObject =....BodyModel.Right.Leg.Segments.Thigh.SupportNodeBack;
 
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
@@ -116,7 +116,7 @@ AnyFolder SeatSupport = {
   };
 
   AnyFolder ThighSupportFrontL={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.Seat;
+    AnyRefFrame &BaseObject =....Environment.Seg.Seat;
     AnyRefFrame &TargetObject =....BodyModel.Left.Leg.Segments.Thigh.SupportNodeFront;
 
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
@@ -141,7 +141,7 @@ AnyFolder SeatSupport = {
     };
 
   AnyFolder ThighSupportBackL={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.Seat;
+    AnyRefFrame &BaseObject =....Environment.Seg.Seat;
     AnyRefFrame &TargetObject =....BodyModel.Left.Leg.Segments.Thigh.SupportNodeBack;
 
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
@@ -167,7 +167,7 @@ AnyFolder SeatSupport = {
 
 
   AnyFolder Seat_contact1R={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.Seat;
+    AnyRefFrame &BaseObject =....Environment.Seg.Seat;
     AnyRefFrame &TargetObject =....BodyModel.Trunk.Segments.PelvisSeg.Seat_contact1R;
 
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
@@ -192,7 +192,7 @@ AnyFolder SeatSupport = {
     };
 
   AnyFolder Seat_contact1L={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.Seat;
+    AnyRefFrame &BaseObject =....Environment.Seg.Seat;
     AnyRefFrame &TargetObject =....BodyModel.Trunk.Segments.PelvisSeg.Seat_contact1L;
 
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
@@ -217,7 +217,7 @@ AnyFolder SeatSupport = {
     };
 
   AnyFolder Seat_contact2R={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.Seat;
+    AnyRefFrame &BaseObject =....Environment.Seg.Seat;
     AnyRefFrame &TargetObject =....BodyModel.Trunk.Segments.PelvisSeg.Seat_contact2R;
 
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
@@ -242,7 +242,7 @@ AnyFolder SeatSupport = {
     };
 
   AnyFolder Seat_contact2L={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.Seat;
+    AnyRefFrame &BaseObject =....Environment.Seg.Seat;
     AnyRefFrame &TargetObject =....BodyModel.Trunk.Segments.PelvisSeg.Seat_contact2L;
 
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
@@ -272,7 +272,7 @@ AnyFolder SeatSupport = {
 
 
   AnyFolder Seat_contact3R={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.Seat;
+    AnyRefFrame &BaseObject =....Environment.Seg.Seat;
     AnyRefFrame &TargetObject =....BodyModel.Trunk.Segments.PelvisSeg.Seat_contact3R;
 
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
@@ -297,7 +297,7 @@ AnyFolder SeatSupport = {
   };
 
   AnyFolder Seat_contact3L={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.Seat;
+    AnyRefFrame &BaseObject =....Environment.Seg.Seat;
     AnyRefFrame &TargetObject =....BodyModel.Trunk.Segments.PelvisSeg.Seat_contact3L;
 
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
@@ -323,7 +323,7 @@ AnyFolder SeatSupport = {
 
 
   AnyFolder Seat_contact4R={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.Seat;
+    AnyRefFrame &BaseObject =....Environment.Seg.Seat;
     AnyRefFrame &TargetObject =....BodyModel.Trunk.Segments.PelvisSeg.Seat_contact4R;
 
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
@@ -348,7 +348,7 @@ AnyFolder SeatSupport = {
   };
 
   AnyFolder Seat_contact4L={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.Seat;
+    AnyRefFrame &BaseObject =....Environment.Seg.Seat;
     AnyRefFrame &TargetObject =....BodyModel.Trunk.Segments.PelvisSeg.Seat_contact4L;
 
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
