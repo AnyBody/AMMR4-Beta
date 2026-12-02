@@ -71,7 +71,7 @@ Main =
     Main.HumanModel.BodyModel.Trunk.Data.AlignmentParameters.LumbarLordosis.userValue = 95;
     Main.HumanModel.BodyModel.Trunk.Data.AlignmentParameters.PelvicTilt.userValue = 25;
     Main.HumanModel.DefaultMannequinDrivers.PelvisGroundDriverRotZ.CType = {Hard};
-    Main.HumanModel.BodyModel.Trunk.Segments.PelvisSeg.AnatomicalFrameTrunkCorrected = {AnyDrawRefFrame Draw={ScaleXYZ={1,1,1}*0.1;RGB={1,0,0};};};
+    Main.HumanModel.BodyModel.Trunk.Segments.PelvisSeg.PosturalFrameWithPelvicTilt = {AnyDrawRefFrame Draw={ScaleXYZ={1,1,1}*0.1;RGB={1,0,0};};};
     AnyKinEq FixLumbar = {
       AnyJoint &jntT12L1 = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.T12L1;
       AnyJoint &jntL1L2 = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.L1L2;
@@ -80,6 +80,7 @@ Main =
       AnyJoint &jntL4L5 = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.L4L5;
       AnyJoint &jntL5Sacrum = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.L5Sacrum;
       AnyJoint &jntSacrumPelvis = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.SacrumPelvis;
+      Reaction.Type ={On, On, On, On, On, On, On, On, On, On, On, On, On, On, On, On, On, On, Off, Off, Off};
     };
     // Overdeterminate solver is needed while using the
     // soft default mannequin drivers.
