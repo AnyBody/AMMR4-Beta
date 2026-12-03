@@ -11,7 +11,6 @@
   DEF_CONTACTS = 1,
   DEF_DRAWING = 1,
   SAG_CORRECTION_FACTOR,
-  PelvisSeg,
   __CLASS__= AnySeg
 ){
   // TODO: extract into separate file
@@ -32,37 +31,45 @@
             0.5*(.AnteriorNode.sRel + .PosteriorNode.sRel),
             .AnteriorNode.sRel,
             0.5*(.AnteriorNode.sRel + .PosteriorNode.sRel) + (.LeftNode.sRel - .RightNode.sRel))*RotMat(pi/2,x);
-          DrawSettingsAnatomicalFrame viewRefFrame() = {};             
+          DrawSettingsAnatomicalFrame viewRefFrame() = {};
         };
         AnyRefNode AnteriorNode  = {sRel = ...Scale(...ModelParameters.LEVEL.SuperiorEndplateAnteriorNode_pos);  ARel = .AnatomicalFrame.ARel;};
         AnyRefNode PosteriorNode = {sRel = ...Scale(...ModelParameters.LEVEL.SuperiorEndplatePosteriorNode_pos); ARel = .AnatomicalFrame.ARel;};
         AnyRefNode LeftNode      = {sRel = ...Scale(...ModelParameters.LEVEL.Left.SuperiorEndplateNode_pos);     ARel = .AnatomicalFrame.ARel;};
         AnyRefNode RightNode     = {sRel = ...Scale(...ModelParameters.LEVEL.Right.SuperiorEndplateNode_pos);    ARel = .AnatomicalFrame.ARel;};
       };
-      
+
       /// Instantaneous Center of Rotation (ICR) between cranial vertebrae and the superior endplate
       AnyRefNode ICR = {
-       
+
         AnyRefNode PearcyBogduk = {
           #var AnyFloat APRatio = 0.6;
           AnyRefNode Postural = {
             sRel = ...Endplate.AnteriorNode.sRel + .APRatio * (...Endplate.PosteriorNode.sRel - ...Endplate.AnteriorNode.sRel);
-            ARel = ....AnatomicalFrameTrunk.ARel;
-            DrawSettingsPosturalFrame viewRefFrame() = {};             
+            #if CAUDAL_NEIGHBOUR != Pelvis
+            ARel = ....Inferior.ICR.PearcyBogduk.Postural.ARel;
+            #else
+            ARel = .....PelvisSeg.PosturalFrame.ARel;
+            #endif
+            DrawSettingsPosturalFrame viewRefFrame() = {};
           };
           AnyRefNode Anatomical = {
             sRel = ...Endplate.AnteriorNode.sRel + .APRatio * (...Endplate.PosteriorNode.sRel - ...Endplate.AnteriorNode.sRel);
             ARel = ...Endplate.AnatomicalFrame.ARel;
-            DrawSettingsAnatomicalFrame viewRefFrame() = {};             
+            DrawSettingsAnatomicalFrame viewRefFrame() = {};
           };
         };
-        
-        /// backwards compatibility 
+
+        /// backwards compatibility
         AnyRefNode deZee = {
           AnyRefNode Postural = {
             sRel = ....Scale(....ModelParameters.LEVEL.CRANIAL_NEIGHBOUR##LEVEL##JntNode_pos);
-            ARel = ....AnatomicalFrameTrunk.ARel;
-            DrawSettingsPosturalFrame viewRefFrame() = {};             
+            #if CAUDAL_NEIGHBOUR != Pelvis
+            ARel = ....Inferior.ICR.deZee.Postural.ARel;
+            #else
+            ARel = .....PelvisSeg.PosturalFrame.ARel;
+            #endif
+            DrawSettingsPosturalFrame viewRefFrame() = {};
           };
           AnyRefNode Anatomical = {
             sRel = .Postural.sRel;
@@ -70,7 +77,7 @@
             DrawSettingsAnatomicalFrame viewRefFrame() = {};
           };
         };
-        
+
       };
     };
 
@@ -81,22 +88,22 @@
         AnyRefNode PosteriorNode = {sRel = ...Scale(...ModelParameters.LEVEL.InferiorEndplatePosteriorNode_pos); ARel = .AnatomicalFrame.ARel;};
         AnyRefNode LeftNode      = {sRel = ...Scale(...ModelParameters.LEVEL.Left.InferiorEndplateNode_pos);     ARel = .AnatomicalFrame.ARel;};
         AnyRefNode RightNode     = {sRel = ...Scale(...ModelParameters.LEVEL.Right.InferiorEndplateNode_pos);    ARel = .AnatomicalFrame.ARel;};
-        
+
         AnyRefNode AnatomicalFrame = {
           sRel = 0.5 * (.AnteriorNode.sRel + .PosteriorNode.sRel);
           ARel = RotMat(0.5*(.AnteriorNode.sRel + .PosteriorNode.sRel),
                         .AnteriorNode.sRel,
                         0.5*(.AnteriorNode.sRel + .PosteriorNode.sRel) + (.LeftNode.sRel - .RightNode.sRel))*RotMat(pi/2,x);
-          DrawSettingsAnatomicalFrame viewRefFrame() = {};           
+          DrawSettingsAnatomicalFrame viewRefFrame() = {};
         };
       };
-      
+
       AnyRefNode ICR = {
         /// nodes corresponding to deZee et al.
         AnyRefNode deZee = {
           AnyRefNode Postural = {
               sRel = .....CAUDAL_NEIGHBOUR##Seg.Superior.ICR.deZee.Postural.sRel;
-              ARel = ....AnatomicalFrameTrunk.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
+              ARel = .....CAUDAL_NEIGHBOUR##Seg.Superior.ICR.deZee.Postural.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
               DrawSettingsPosturalFrame viewRefFrame() = {};
           };
           AnyRefNode Anatomical = {
@@ -104,11 +111,11 @@
             ARel = .....CAUDAL_NEIGHBOUR##Seg.Superior.ICR.deZee.Anatomical.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
             DrawSettingsAnatomicalFrame viewRefFrame() = {};
           };
-        };        
+        };
         AnyRefNode PearcyBogduk = {
           AnyRefNode Postural = {
             sRel = .....CAUDAL_NEIGHBOUR##Seg.Superior.ICR.PearcyBogduk.Postural.sRel;
-            ARel = ....AnatomicalFrameTrunk.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
+            ARel = .....CAUDAL_NEIGHBOUR##Seg.Superior.ICR.PearcyBogduk.Postural.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
             DrawSettingsPosturalFrame viewRefFrame() = {};
           };
           AnyRefNode Anatomical = {
@@ -116,34 +123,34 @@
             ARel = .....CAUDAL_NEIGHBOUR##Seg.Superior.ICR.PearcyBogduk.Anatomical.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
             DrawSettingsAnatomicalFrame viewRefFrame() = {};
           };
-        };  
+        };
       };
     };
-   #endif       
+   #endif
 
 
-// TODO: extract into separate file
-  // Joint nodes 
-  #if CAUDAL_NEIGHBOUR != None
-  AnyRefNode LEVEL##CAUDAL_NEIGHBOUR##JntNode = {
-    sRel = .Scale(.ModelParameters.LEVEL.LEVEL##CAUDAL_NEIGHBOUR##JntNode_pos);
-    AnyDrawRefFrame Draw = {RGB={1,1,0};ScaleXYZ={1,1,1}*0.05;};
-  };
-  #endif
+// // TODO: extract into separate file
+//   // Joint nodes
+//   #if CAUDAL_NEIGHBOUR != None
+//   AnyRefNode LEVEL##CAUDAL_NEIGHBOUR##JntNode = {
+//     sRel = .Scale(.ModelParameters.LEVEL.LEVEL##CAUDAL_NEIGHBOUR##JntNode_pos);
+//     AnyDrawRefFrame Draw = {RGB={1,1,0};ScaleXYZ={1,1,1}*0.05;};
+//   };
+//   #endif
 
-  #if CRANIAL_NEIGHBOUR != None
-  AnyRefNode CRANIAL_NEIGHBOUR##LEVEL##JntNode = {
-    sRel = .Scale(.ModelParameters.LEVEL.CRANIAL_NEIGHBOUR##LEVEL##JntNode_pos);
-    ARel = RotMat(.SAG_CORRECTION_FACTOR, z);
-    AnyDrawRefFrame Draw = {RGB={0,1,0};ScaleXYZ={1,1,1}*0.05;};
-    /// Rotated node with x axis parallel to the sacrum base surface
-    AnyRefNode RotNode = {
-        ARel = RotMat(0.5*(..Superior.Endplate.AnteriorNode.sRel + ..Superior.Endplate.PosteriorNode.sRel),
-                      ..Superior.Endplate.AnteriorNode.sRel,
-                      0.5*(..Superior.Endplate.AnteriorNode.sRel + ..Superior.Endplate.PosteriorNode.sRel) + (..Superior.Endplate.LeftNode.sRel - ..Superior.Endplate.RightNode.sRel))*RotMat(pi/2,x);
-    };
-  };
-  #endif
+//   #if CRANIAL_NEIGHBOUR != None
+//   AnyRefNode CRANIAL_NEIGHBOUR##LEVEL##JntNode = {
+//     sRel = .Scale(.ModelParameters.LEVEL.CRANIAL_NEIGHBOUR##LEVEL##JntNode_pos);
+//     ARel = RotMat(.SAG_CORRECTION_FACTOR, z);
+//     AnyDrawRefFrame Draw = {RGB={0,1,0};ScaleXYZ={1,1,1}*0.05;};
+//     /// Rotated node with x axis parallel to the sacrum base surface
+//     AnyRefNode RotNode = {
+//         ARel = RotMat(0.5*(..Superior.Endplate.AnteriorNode.sRel + ..Superior.Endplate.PosteriorNode.sRel),
+//                       ..Superior.Endplate.AnteriorNode.sRel,
+//                       0.5*(..Superior.Endplate.AnteriorNode.sRel + ..Superior.Endplate.PosteriorNode.sRel) + (..Superior.Endplate.LeftNode.sRel - ..Superior.Endplate.RightNode.sRel))*RotMat(pi/2,x);
+//     };
+//   };
+//   #endif
 
   #if DEF_SCALING
     // This file includes the trunk specifc scaling function
@@ -152,13 +159,13 @@
 
     TrunkScaleWithInterfaceMorphing Scale(
       GeomScale = ...Scaling.GeometricalScaling.__NAME__.ScaleFunction,
-      PelvisSeg = PelvisSeg,
+      PelvisSeg = ..PelvisSeg,
     ) = {};
 
 
     TrunkScaleWithInterfaceMorphing ScaleAbdominal(
       GeomScale = ...Scaling.GeometricalScaling.Lumbar.ScaleFunction,
-      PelvisSeg = PelvisSeg,
+      PelvisSeg = ..PelvisSeg,
     ) = {};
   #endif
 
