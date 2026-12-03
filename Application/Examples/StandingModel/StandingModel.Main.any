@@ -70,8 +70,10 @@ Main =
     
     Main.HumanModel.BodyModel.Trunk.Data.AlignmentParameters.LumbarLordosis.userValue = 95;
     Main.HumanModel.BodyModel.Trunk.Data.AlignmentParameters.PelvicTilt.userValue = 25;
+    
+    
     Main.HumanModel.DefaultMannequinDrivers.PelvisGroundDriverRotZ.CType = {Hard};
-    Main.HumanModel.BodyModel.Trunk.Segments.PelvisSeg.PosturalFrameWithPelvicTilt = {AnyDrawRefFrame Draw={ScaleXYZ={1,1,1}*0.1;RGB={1,0,0};};};
+    Main.HumanModel.BodyModel.Trunk.Segments.PelvisSeg.PosturalFrame= {AnyDrawRefFrame Draw={ScaleXYZ={1,1,1}*0.1;RGB={1,0,0};};};
     AnyKinEq FixLumbar = {
       AnyJoint &jntT12L1 = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.T12L1;
       AnyJoint &jntL1L2 = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.L1L2;
@@ -93,6 +95,12 @@ Main =
     #include "Model/CreateVideo.any"
   };
 
+  
+  Main.HumanModel.BodyModel.Trunk.Segments.L1Seg.Superior.ICR.deZee.Postural = {AnyDrawRefFrame Draw={ScaleXYZ={1,1,1}*0.1;RGB={1,0,0};};};
+  Main.HumanModel.BodyModel.Trunk.Segments.L2Seg.Superior.ICR.deZee.Postural = {AnyDrawRefFrame Draw={ScaleXYZ={1,1,1}*0.1;RGB={1,0,0};};};
+  Main.HumanModel.BodyModel.Trunk.Segments.L3Seg.Superior.ICR.deZee.Postural = {AnyDrawRefFrame Draw={ScaleXYZ={1,1,1}*0.1;RGB={1,0,0};};};
+  Main.HumanModel.BodyModel.Trunk.Segments.L4Seg.Superior.ICR.deZee.Postural = {AnyDrawRefFrame Draw={ScaleXYZ={1,1,1}*0.1;RGB={1,0,0};};};
+  Main.HumanModel.BodyModel.Trunk.Segments.L5Seg.Superior.ICR.deZee.Postural = {AnyDrawRefFrame Draw={ScaleXYZ={1,1,1}*0.1;RGB={1,0,0};};};
   #include "Model/RunAppSequence.any"
 
 }; //Main

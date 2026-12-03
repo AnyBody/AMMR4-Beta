@@ -29,7 +29,11 @@
 
 
 #include "libdef.any"
-
+  #define BM_TRUNK_CAVITY_MODEL 0
+  #define BM_TRUNK_THORACIC_MODEL 1
+  #define BM_CALIBRATION_TYPE 3
+  #define TEST_NAME "test_calibration_trunk_5"
+  
 #ifndef TEST_NAME
   #define BM_TRUNK_CAVITY_MODEL 1
   #define BM_TRUNK_THORACIC_MODEL 1
