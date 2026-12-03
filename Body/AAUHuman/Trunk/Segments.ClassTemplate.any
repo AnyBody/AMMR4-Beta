@@ -185,6 +185,7 @@
     };
   #else
     AnyInertiaMatrix InertiaObject = {
+      Mass ??= 0; // should be overwritten
       BodyMassCorrectionCompatibility massCorrection() = {
         DensityTheoretical = ..StandardParameters.Lumbar.LEVEL##Mass;
       };
