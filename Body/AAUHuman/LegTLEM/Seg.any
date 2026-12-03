@@ -1725,7 +1725,7 @@ PelvisSeg =
   #undef __RightLeft__
 
     #if TLEM_JOINT_TYPE_HIP != _JOINT_TYPE_USERDEFINED_
-    AnyRefNode HipJoint = {
+    HipJoint = {
       AnyVec3 sRelUnscaled = .Muscles.Data.HipJoint;
       sRel = ..AnatomicalFrameTrunk.Scale_Leg_Pelvis(sRelUnscaled );
       #include "../DrawSettings/JointAxesProximal.any"
