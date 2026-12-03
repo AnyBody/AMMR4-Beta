@@ -251,7 +251,7 @@ To use the class template.
     AnyOperation& OpenPreview = .Operations.OpenPreview;
     #endif    
     AnyOperationClassOpr ResetFilename = {
-     Object = ObjSelect(CompleteNameOf(..Camera.Recorder.F) + "ileName")[0];
+     Object = &..Camera.Recorder.FileName;
      OperationName = "Reset Value";
     };
     
