@@ -187,11 +187,15 @@
     AnyInertiaMatrix InertiaObject = {
       Mass ??= 0; // should be overwritten
       BodyMassCorrectionCompatibility massCorrection() = {
-        DensityTheoretical = ..StandardParameters.Lumbar.LEVEL##Mass;
+        DensityTheoretical = ..StdParameters.Lumbar.LEVEL##Mass;
       };
       Jii = {0.001,0.001,0.001};
-      JaboutCoMOnOff = On;
-      sCoM = .Scale(..ModelParameters.LEVEL.sCoM_pos);
+      #if LEVEL != Sacrum
+       JaboutCoMOnOff = On;
+       sCoM = .Scale(.ModelParameters.LEVEL.sCoM_pos);
+      #else
+        massCorrection.enableMassCorrection = Off;
+      #endif
     };
   #endif
 
