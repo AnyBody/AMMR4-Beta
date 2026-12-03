@@ -122,8 +122,8 @@ AnyFolder SpineFixation ={
   {
     Type = RotAxesAngles;
     Axis1 = z;
-    AnyRefFrame &a1 = .bottom.L4L5JntNode;
-    AnyRefFrame &a2 = .top.L4L5JntNode;
+    AnyRefFrame &a1 = .bottom.Superior.ICR.deZee.Postural;
+    AnyRefFrame &a2 = .top.Inferior.ICR.deZee.Postural;
   };
   AnyVar beta = (alpha.Pos[0])/pi*180;
 
