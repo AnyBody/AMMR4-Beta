@@ -290,11 +290,11 @@ AnyFolder SymmetryCheck= {
 
       ComparePtrArrays pos() = {
         Array1 = arrcat( // Do not switch to `set_union` - it will mess up the order of objects and do wrong comparisons
-          ObjSearchRecursive("Main.HumanModel.BodyModel.Trunk", "*R.r","AnyFloat", 10),
+          ObjSearchRecursive("Main.HumanModel.BodyModel.Trunk", "*NodeR.r","AnyFloat", 10),
           ObjSearchRecursive("Main.HumanModel.BodyModel.Trunk.Muscles.Right", "*.r", "AnyFloat"),
         );
         Array2 = arrcat( // Do not switch to `set_union` - it will mess up the order of objects and do wrong comparisons
-          ObjSearchRecursive("Main.HumanModel.BodyModel.Trunk", "*L.r","AnyFloat", 10),
+          ObjSearchRecursive("Main.HumanModel.BodyModel.Trunk", "*NodeL.r","AnyFloat", 10),
           ObjSearchRecursive("Main.HumanModel.BodyModel.Trunk.Muscles.Left", "*.r", "AnyFloat")
         );
       MirrorMatrix = ...MirrorMatrix;
