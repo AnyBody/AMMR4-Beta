@@ -39,24 +39,21 @@ TrunkSegmentBase SacrumSeg(
   DEF_CONTACTS = 0,
   DEF_DRAWING = 0,
   SAG_CORRECTION_FACTOR=..Data.AlignmentParameters.LumbarLordosis.deltaValueRadPerLevel,
-  _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
-  PelvisSeg=.PelvisSeg
+  _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL
   ) = {
   //initial position found as a function of pelvis pos and orientation
   Axes0=.PelvisSeg.Axes0;
 
   // Sacrum is part of the pelvis so they scale together
-  AnyRefNode& ScalingNode = AnatomicalFrameTrunk;
+  AnyRefNode& ScalingNode = .PelvisSeg.AnatomicalFrameTrunk;
   AnyRefNode AnatomicalFrameTrunk = {
     sRel = ..PelvisSeg.AnatomicalFrameTrunk.sRel;
     ARel = ..PelvisSeg.AnatomicalFrameTrunk.ARel;
   };
   AnyFunTransform3D& Scale = .PelvisSeg.Scale;
 
-//  AnyRefNode SacrumPelvisJntNode = {
-//    sRel = .Scale(.ModelParameters.Sacrum.SacrumPelvisJntNode_pos);
-//  };
-  
+  AnyRefNode SacrumPelvisJntNode = {sRel = .Scale(.ModelParameters.Sacrum.SacrumPelvisJntNode_pos);};
+
   AnyRefNode SacrumContactNode = {sRel= .Scale(.Data.SacrumContactNode_pos);};
 
   AnyRefNode SacrumBonyTip ={sRel= .Scale(.Data.SacrumBonyTip_pos);};
@@ -82,8 +79,7 @@ TrunkSegmentBase L5Seg(
   LEVEL = L5,
   CAUDAL_NEIGHBOUR = Sacrum,
   SAG_CORRECTION_FACTOR=..Data.AlignmentParameters.LumbarLordosis.deltaValueRadPerLevel,
-  _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
-  PelvisSeg=..PelvisSeg
+  _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL
   ) = {
 }; // End of L5Seg
 
@@ -93,8 +89,7 @@ TrunkSegmentBase L4Seg(
   LEVEL = L4,
   CAUDAL_NEIGHBOUR = L5,
   SAG_CORRECTION_FACTOR=..Data.AlignmentParameters.LumbarLordosis.deltaValueRadPerLevel,
-  _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
-  PelvisSeg=..PelvisSeg
+  _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL
   ) = {
 }; // End of L4Seg
 
@@ -104,8 +99,7 @@ TrunkSegmentBase L3Seg(
   LEVEL = L3,
   CAUDAL_NEIGHBOUR = L4,
   SAG_CORRECTION_FACTOR=..Data.AlignmentParameters.LumbarLordosis.deltaValueRadPerLevel,
-  _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
-  PelvisSeg=..PelvisSeg
+  _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL
   ) = {
 }; // End of L3Seg
 
@@ -115,8 +109,7 @@ TrunkSegmentBase L2Seg(
   LEVEL = L2,
   CAUDAL_NEIGHBOUR = L3,
   SAG_CORRECTION_FACTOR=..Data.AlignmentParameters.LumbarLordosis.deltaValueRadPerLevel,
-  _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
-  PelvisSeg=..PelvisSeg
+  _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL
   ) = {
 }; // End of L2Seg
 
@@ -126,7 +119,6 @@ TrunkSegmentBase L1Seg(
   LEVEL = L1,
   CAUDAL_NEIGHBOUR = L2,
   SAG_CORRECTION_FACTOR=..Data.AlignmentParameters.LumbarLordosis.deltaValueRadPerLevel,
-  _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
-  PelvisSeg=..PelvisSeg
+  _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL
   ) = {
 }; // End of L1Seg
