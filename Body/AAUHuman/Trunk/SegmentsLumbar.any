@@ -68,8 +68,11 @@ TrunkSegmentBase SacrumSeg(
     RGB = ...ColorRef.Segments;
     AnyFunTransform3D &Scale =.Scale;
   };
-  // -------- End of drawing section sacrum--------
   #endif
+  #if (BM_PELVIS_DISPLAY == _PELVIS_DISPLAY_LEGANDTRUNKPELVIS_)
+  AnyDrawSurf &BoneDraw = .PelvisSeg.Drw_TrunkSacrum;
+  #endif
+  // -------- End of drawing section sacrum--------
   }; // SacrumSeg
 
 
