@@ -158,3 +158,50 @@ Instantiation of Class Templates follows is almost like include files when regar
 
 
 <!-- CONSIDER: Adding code examples for typical comments related to class templates. Explain the purpose and usage of different styles. -->
+
+
+<!-- 
+OLDER/SHORTER VERSION MADE IN STYLE INSTRUCTIONS, KEPT FOR REFERENCE AND INSPIRATION
+
+## Code Commenting
+
+- Use comments to explain why certain code is written in a specific way, not what the code does. ???
+
+- Documentation-comments should be used for public objects and functions, and should follow the AnyScript documentation comment style.
+  In this context a public object is one that is intended to be used by other scripts or directly by the user as interesting data or functionality.
+  For example, a public object could be a folder that contains the main model, key components, or variables used by other scripts.
+  Whereas clearly internal objects that are not intended to be used by other scripts or the user, do not require documentation comments.
+
+
+
+```anyscript
+/// Standard documentation comment for a public/key object.
+AnyFolder KeyFolder = {
+  /// Documentation comment for a public variable.
+  AnyVar KeyVariable = 1;
+  
+  // Regular comment for an internal object or variable.
+  AnyVar InternalVariable = 2;
+};
+```
+
+```anyscript
+  AnyVar KeyVariable = 1; ///< Documentation comment for a public variable in shorter form, line after the variable declaration (e.g. on the same line).
+```
+
+
+```anyscript
+/// Standard documentation comment for a public/key object.
+AnyFolder KeyFolder = {
+
+  ///^ Documentation comment for the KeyFolder object, using the alternative documentation comment style with ^ symbol.
+  ///^ here indicating the start of the key variables sections
+  
+  AnyVar KeyVariable1 = 1; ///< Key Variable no. 1.
+  AnyVar KeyVariable2 = 1; ///< Key Variable no. 2.
+  
+  ///^ Documentation comment for the KeyFolder object for the internal variables section, using the alternative documentation comment style with ^ symbol.
+  AnyVar InternalVariable = 2;   // Regular comment for an internal object or variable.
+
+};
+``` -->

@@ -1,6 +1,6 @@
 ---
-applyTo: ./Applications/**/*
 description: Instructions for AMMR application models
+#applyTo: Applications/**/*
 ---
 
 # AMMR Application Model Development Instructions
