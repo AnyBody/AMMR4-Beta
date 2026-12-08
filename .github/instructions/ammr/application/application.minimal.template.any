@@ -34,7 +34,9 @@ Main = {
   ///^ ## Body Model Section
   // --------------------------------
 
-  #include "Model/BodyModelConfiguration.any"
+  // Include the body model configuration before the human model, if needed for custom body model settings
+  //#include "<Model-folder>/BodyModelConfiguration.any"
+
   #include "<ANYBODY_PATH_BODY>/HumanModel.any"
 
   // --------------------------------
@@ -56,7 +58,7 @@ Main = {
     AnyFolder &Environment = .Environment;
     /// Joints and drivers connecting the body model and the environment
     AnyFolder Connections = {
-      #include "Model/JointsAndDrivers.any"
+      //#include "<Model-Folder>/JointsAndDrivers.any"
     };
   };
 
@@ -68,7 +70,7 @@ Main = {
   AnyBodyStudy Study = {
     AnyFolder &Model = .Model;
     Gravity = {0.0, -9.81, 0.0};
-    tEnd = ..Parameters.tEnd;
+    tEnd = Main.Parameters.tEnd;
     nStep = 50;
   };
 };

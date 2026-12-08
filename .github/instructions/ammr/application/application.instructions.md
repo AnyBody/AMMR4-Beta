@@ -97,4 +97,4 @@ Test files in `Tests/Applications/` rely on `Main.RunApplication` and on the stu
 
 ## Minimal skeleton
 
-For a shorter starting point, use [application.minimal.template.any](./application.minimal.template.any). Copy it into a model directory with a `libdef.any` and the referenced `Model/` include files before loading it.
+For a shorter starting point, use [application.minimal.template.any](./application.minimal.template.any). Both templates can be loaded from this folder using [libdef.any](./libdef.any), which points to the repository root. They are structural examples; to run inverse dynamics, add the necessary joints and drivers to the model.

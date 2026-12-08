@@ -28,7 +28,7 @@ Main = {
   // Typically organized as a single operation named "RunApplication"
   // ******************************************************
 
-  AnyOperationSequence &RunApplication = Study.InverseDynamics;
+  AnyOperation &RunApplication = Study.InverseDynamics;
 
   //******************************************************
   ///^ # Output Section
@@ -50,8 +50,11 @@ Main = {
   // --------------------------------
   ///^ ## Body Model Section
   // Instructions: Define the body model for the model in this section by including it from the AMMR source code.
-  // 
   // --------------------------------
+
+  // Include the body model configuration before the human model, if needed for custom body model settings
+  // It can be in a separate file or included directly in this section as needed.
+  //#include "<Model-folder>/BodyModelConfiguration.any"
 
   // Models that use the AMMR body model will have this include statement
   #include "<ANYBODY_PATH_BODY>/HumanModel.any"
@@ -80,8 +83,8 @@ Main = {
     AnyFolder &BodyModel = .HumanModel.BodyModel;
     AnyFolder &Environment = .Environment;
     AnyFolder Connections = {
-      /// Define connections between the body model and the environment here.
-      /// For example, joint constraints, contact points, or other interaction elements.
+      // Define connections between the body model and the environment here.
+      // For example, joint constraints, contact points, or other interaction elements.
     };
   };
 
@@ -96,6 +99,8 @@ Main = {
   /// For some models the Study object might be located inside a "Studies" folder instead of directly in the Main folder.
   AnyBodyStudy Study = {
     AnyFolder &Model = .Model;
+    Gravity = {0.0, -9.81, 0.0};
+    nStep = 10;
   };
 
 };
