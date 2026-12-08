@@ -296,7 +296,7 @@ AnyMessage TestMarkerExist ={
         ARel= .AlignMarkerWith.ARel;
 
 
-        #if (ScaleMarkerPosOnOff == 1) & (PlaceMarkerAt != ScalingNode & PlaceMarkerAt != AnatomicalFrameTrunk)
+        #if (ScaleMarkerPosOnOff == 1) & (PlaceMarkerAt != ScalingNode & PlaceMarkerAt != AnatomicalFrameTrunkScaling)
         AnyMessage WarnIfScalingDisabled_##__NAME__##_marker = {
           Type = MSG_Warning;
           TriggerRuntime = andfun(not(.scale_offset_allowed), not(System.LoadedModel.LoadComplete));
