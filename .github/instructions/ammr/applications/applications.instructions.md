@@ -3,6 +3,12 @@ description: Instructions for AMMR application models
 #applyTo: Applications/**/*
 ---
 
+<!-- 
+TODO: Redo and finish this instructions file and merge with work by BKE and Vilmos, e.g. the template files. 
+-->
+
+
+
 # AMMR Application Model Development Instructions
 Use these rules when creating or modifying AMMR application models.
 
@@ -14,9 +20,12 @@ Application models are typically the top-level models that users interact with, 
 
 ## General guidelines for creating and modifying application models
 
-
 The application model should be designed to be user-friendly, with clear instructions and documentation.
 
+
+## Donts
+
+- Do not use AnyProject classes and related classes within application models.
 
 
 
