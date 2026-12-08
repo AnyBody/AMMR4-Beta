@@ -1,10 +1,10 @@
 ---
 description: Instructions for AMMR application models
-#applyTo: Applications/**/*
+#applyTo: Application/**/*.any
 ---
 
 <!-- 
-TODO: Redo and finish this instructions file and merge with work by BKE and Vilmos, e.g. the template files. 
+TODO: Redo and finish this instructions file and merge with model.template.instructions.md
 -->
 
 
