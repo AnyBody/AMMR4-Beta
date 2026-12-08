@@ -5,11 +5,11 @@ applyTo: "**/*.any"
 
 # Writing AMMR example models
 
-These guidelines apply to AnyScript application/example models (typically under `Application/` and `Tools/Templates/`). The [model-template.any](./model-template.any) file is the reference layout for new models. Do not restructure body model source code under `Body/` to follow this layout; it describes the models that *use* the body model.
+These guidelines apply to AnyScript application/example models (typically under `Application/` and `Tools/Templates/`). The [model.template.any](./model.template.any) file is the reference layout for new models. Do not restructure body model source code under `Body/` to follow this layout; it describes the models that *use* the body model.
 
 ## Using the template
 
-- [model-template.any](./model-template.any) shows the section order, the top-level folders, and how each part is documented. Read it before creating or restructuring a model.
+- [model.template.any](./model.template.any) shows the section order, the top-level folders, and how each part is documented. Read it before creating or restructuring a model.
 - Comments starting with `// Instructions:` in the template are guidance for the agent only. Follow them, but do not copy them into models.
 - Copy the documentation (`///`, `///^`) and the section banners from the template, and adapt the text to the actual model.
 - Many existing models predate the template. When editing them, keep their structure unless asked to restructure; the legacy variants are noted below.
@@ -39,7 +39,7 @@ Application/Examples/<ModelName>/
 
 Before `Main`, include the library definition: `#include "libdef.any"` (or `"../libdef.any"`) is the first statement. Through the root `libdef.any` (which includes `Body/AAUHuman/HumanModel.defs.any`) it defines the path variables (`<ANYBODY_PATH_AMMR>`, `<ANYBODY_PATH_BODY>`, `<ANYBODY_PATH_MODELUTILS>`, …) used by all later includes. Class templates from AMMR tools that must be defined outside `Main` are included right after it.
 
-Inside `Main`, follow the section order of [model-template.any](./model-template.any). The user-facing parts come first so users can adapt and run the model without reading the mechanics:
+Inside `Main`, follow the section order of [model.template.any](./model.template.any). The user-facing parts come first so users can adapt and run the model without reading the mechanics:
 
 1. **Parameters** – user-modifiable inputs.
 2. **Operations** – `RunApplication`, the operation the user runs.
