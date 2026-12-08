@@ -105,7 +105,9 @@ Pelvis = {
     {-0.1132534, 0.04438297, 0.06014032},
     {-0.09199495, 0.06035837, 0.07938269},
     {-0.08392038, 0.06081087, 0.09200036},
-    {-0.0735202, 0.05591577, 0.1074162}
+    {-0.0735202, 0.05591577, 0.1074162},
+    /// Hip joint center expressed in the pelvis anatomical frame (same convention as ASIS/PSIS above)
+    (HipJoint - FrameOffset)*.TF'
   };
 
 
