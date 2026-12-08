@@ -64,6 +64,9 @@ Pelvis = {
   );
 
 
+  // Hip joint center expressed in the pelvis anatomical frame (same convention as ASIS/PSIS)
+  AnyVec3 HipJointPelvisFrame = (HipJoint - FrameOffset)*.TF';
+
   AnyFloat PelvicIntefaceMorphingRightPoints = {
     {0.0148707, -0.0811221, 0.00264832},
     {0.0146978, -0.0815507, 0.0221842},
@@ -106,8 +109,7 @@ Pelvis = {
     {-0.09199495, 0.06035837, 0.07938269},
     {-0.08392038, 0.06081087, 0.09200036},
     {-0.0735202, 0.05591577, 0.1074162},
-    /// Hip joint center expressed in the pelvis anatomical frame (same convention as ASIS/PSIS above)
-    (HipJoint - FrameOffset)*.TF'
+    HipJointPelvisFrame
   };
 
 
