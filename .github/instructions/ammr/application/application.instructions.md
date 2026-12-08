@@ -1,15 +1,15 @@
 ---
 description: "Use when creating, editing, or reviewing AnyScript (.any) example and application models in the AMMR. Describes the standard main-file layout, the purpose of each section and top-level folder, and basic AnyScript conventions."
-applyTo: "Application/**/*.any"
+applyTo: "Application/**/*.any, Tools/Templates/**/*.any"
 ---
 
 # Writing AMMR example models
 
-These guidelines apply to AnyScript application/example models (typically under `Application/` and `Tools/Templates/`). The [model.template.any](./model.template.any) file is the reference layout for new models. Do not restructure body model source code under `Body/` to follow this layout; it describes the models that *use* the body model.
+These guidelines apply to AnyScript application/example models (typically under `Application/` and `Tools/Templates/`). The [application.template.any](./application.template.any) file is the reference layout for new models. Do not restructure body model source code under `Body/` to follow this layout; it describes the models that *use* the body model.
 
 ## Using the template
 
-- [model.template.any](./model.template.any) shows the section order, the top-level folders, and how each part is documented. Read it before creating or restructuring a model.
+- [application.template.any](./application.template.any) shows the section order, the top-level folders, and how each part is documented. Read it before creating or restructuring a model.
 - Comments starting with `// Instructions:` in the template are guidance for the agent only. Follow them, but do not copy them into models.
 - Copy the documentation (`///`, `///^`) and the section banners from the template, and adapt the text to the actual model.
 - Many existing models predate the template. When editing them, keep their structure unless asked to restructure; the legacy variants are noted below.
@@ -39,7 +39,7 @@ Application/Examples/<ModelName>/
 
 Before `Main`, include the library definition: `#include "libdef.any"` (or `"../libdef.any"`) is the first statement. Through the root `libdef.any` (which includes `Body/AAUHuman/HumanModel.defs.any`) it defines the path variables (`<ANYBODY_PATH_AMMR>`, `<ANYBODY_PATH_BODY>`, `<ANYBODY_PATH_MODELUTILS>`, …) used by all later includes. Class templates from AMMR tools that must be defined outside `Main` are included right after it.
 
-Inside `Main`, follow the section order of [model.template.any](./model.template.any). The user-facing parts come first so users can adapt and run the model without reading the mechanics:
+Inside `Main`, follow the section order of [application.template.any](./application.template.any). The user-facing parts come first so users can adapt and run the model without reading the mechanics:
 
 1. **Parameters** – user-modifiable inputs.
 2. **Operations** – `RunApplication`, the operation the user runs.
@@ -97,79 +97,4 @@ Test files in `Tests/Applications/` rely on `Main.RunApplication` and on the stu
 
 ## Minimal skeleton
 
-```anyscript
-#include "libdef.any"
-
-Main = {
-  ///^ Short description of what the model demonstrates.
-
-  // ******************************************************
-  ///^ # Parameters Section
-  // ******************************************************
-
-  /// User-modifiable input parameters
-  AnyFolder Parameters = {
-    AnyVar tEnd = 1.0; ///< Duration of the analysis in seconds
-  };
-
-  // ******************************************************
-  ///^ # Operations Section
-  // ******************************************************
-
-  /// Run this operation to execute the model
-  AnyOperation &RunApplication = Study.InverseDynamics;
-
-  // ******************************************************
-  ///^ # Output Section
-  // ******************************************************
-
-  /// Results and post-processing
-  AnyFolder Output = {};
-
-  // ******************************************************
-  ///^ # Model Section
-  // ******************************************************
-
-  // --------------------------------
-  ///^ ## Body Model Section
-  // --------------------------------
-
-  #include "Model/BodyModelConfiguration.any"
-  #include "<ANYBODY_PATH_BODY>/HumanModel.any"
-
-  // --------------------------------
-  ///^ ## Environment Section
-  // --------------------------------
-
-  /// Objects surrounding the human
-  AnyFolder Environment = {
-    AnyFixedRefFrame GlobalRef = {};
-  };
-
-  // --------------------------------
-  ///^ ## Model Assembly Section
-  // --------------------------------
-
-  /// The mechanical system analysed by the study
-  AnyFolder Model = {
-    AnyFolder &BodyModel = .HumanModel.BodyModel;
-    AnyFolder &Environment = .Environment;
-    /// Joints and drivers connecting the body model and the environment
-    AnyFolder Connections = {
-      #include "Model/JointsAndDrivers.any"
-    };
-  };
-
-  // --------------------------------
-  ///^ ## Study Section
-  // --------------------------------
-
-  /// The main study of the model
-  AnyBodyStudy Study = {
-    AnyFolder &Model = .Model;
-    Gravity = {0.0, -9.81, 0.0};
-    tEnd = ..Parameters.tEnd;
-    nStep = 50;
-  };
-};
-```
+For a shorter starting point, use [application.minimal.template.any](./application.minimal.template.any). Copy it into a model directory with a `libdef.any` and the referenced `Model/` include files before loading it.

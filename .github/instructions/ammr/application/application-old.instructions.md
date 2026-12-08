@@ -4,7 +4,7 @@ description: Instructions for AMMR application models
 ---
 
 <!-- 
-TODO: Redo and finish this instructions file and merge with model.template.instructions.md
+TODO: Redo and finish this instructions file and merge with application.template.instructions.md
 -->
 
 
