@@ -624,7 +624,7 @@ AnyFolder AngularVelocityMeasures = {
 AnyKinMeasureOrg PelvisPosX ={
   AnyKinLinear lin ={};
   // The linear position of pelvis is given by a frame at the midpoints between the ASIS
-  lin = {AnyRefFrame &ref2 =....Trunk.Segments.PelvisSeg.AnatomicalFrame; };
+  lin = {AnyRefFrame &ref2 =....Trunk.Segments.PelvisSeg.AnatomicalFrameAMMR3xx; };
   MeasureOrganizer={0};
 };
 AnyKinMeasureOrg PelvisPosY ={
@@ -642,7 +642,7 @@ AnyKinMeasureOrg PelvisRotX ={
   //The pelvis frame is added in its own scope to allow the user to
   //inject another reference as the first member to override the implicit
   //default global frame
-  rot = {AnyRefFrame &ref2 =....Trunk.Segments.PelvisSeg.AnatomicalFrameTrunk; };
+  rot = {AnyRefFrame &ref2 =....Trunk.Segments.PelvisSeg.AnatomicalFrameTrunkScaling; };
   MeasureOrganizer={2};
 };
 AnyKinMeasureOrg PelvisRotY ={
@@ -660,7 +660,7 @@ AnyKinRotational PelvisRotVec = {
 //The pelvis frame is added in its own scope to allow the user to
 //inject another reference as the first member to override the implicit
 //default global frame
-PelvisRotVec = {AnyRefFrame &ref =...Trunk.Segments.PelvisSeg.AnatomicalFrameTrunk;};
+PelvisRotVec = {AnyRefFrame &ref =...Trunk.Segments.PelvisSeg.AnatomicalFrameTrunkScaling;};
 
 
 AnyKinMeasureOrg  PelvisThoraxExtension={

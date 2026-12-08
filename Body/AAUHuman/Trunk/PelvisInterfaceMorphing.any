@@ -26,10 +26,10 @@ AnyFolder InterfaceMorphingDef = {
         /// No morphing is applied.
         AnyFunTransform3D IM_Leg_To_Trunk_Unscaled = {
 
-          AnyFloat Trunk_Pelvis_AnatomicalFrame_s = MACRO_CONSTRUCT_ANATOMICAL_FRAME_s(..AnatomicalFrame.pUnscaled_Trunk_Pelvis) ;
-          AnyFloat Trunk_Pelvis_AnatomicalFrame_A = MACRO_CONSTRUCT_ANATOMICAL_FRAME_A(..AnatomicalFrame.pUnscaled_Trunk_Pelvis) ;
-          AnyFloat Leg_Pelvis_AnatomicalFrame_s = MACRO_CONSTRUCT_ANATOMICAL_FRAME_s(..AnatomicalFrameTrunk.Scale_Leg_Pelvis.unscaled_points) ;
-          AnyFloat Leg_Pelvis_AnatomicalFrame_A = MACRO_CONSTRUCT_ANATOMICAL_FRAME_A(..AnatomicalFrameTrunk.Scale_Leg_Pelvis.unscaled_points) ;
+          AnyFloat Trunk_Pelvis_AnatomicalFrame_s = MACRO_CONSTRUCT_ANATOMICAL_FRAME_s(..AnatomicalFrameAMMR3xx.pUnscaled_Trunk_Pelvis) ;
+          AnyFloat Trunk_Pelvis_AnatomicalFrame_A = MACRO_CONSTRUCT_ANATOMICAL_FRAME_A(..AnatomicalFrameAMMR3xx.pUnscaled_Trunk_Pelvis) ;
+          AnyFloat Leg_Pelvis_AnatomicalFrame_s = MACRO_CONSTRUCT_ANATOMICAL_FRAME_s(..AnatomicalFrameTrunkScaling.Scale_Leg_Pelvis.unscaled_points) ;
+          AnyFloat Leg_Pelvis_AnatomicalFrame_A = MACRO_CONSTRUCT_ANATOMICAL_FRAME_A(..AnatomicalFrameTrunkScaling.Scale_Leg_Pelvis.unscaled_points) ;
 
           AnyFunTransform3DLin tr1 = {
             ScaleMat = (.Leg_Pelvis_AnatomicalFrame_A)' ;

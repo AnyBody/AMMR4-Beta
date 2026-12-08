@@ -45,9 +45,9 @@ AnyFolder Inertia = {
         AnyVar Iyy = 0.5 * Mass * Radius^2;
 
         AnyMat33 JMatRot = (
-          ....Segments.PelvisSeg.AnatomicalFrame.ARel *
+          ....Segments.PelvisSeg.AnatomicalFrameAMMR3xx.ARel *
           {{Ixx,0,0}, {0,Iyy,0}, {0,0,Izz}} *
-          ....Segments.PelvisSeg.AnatomicalFrame.ARel'
+          ....Segments.PelvisSeg.AnatomicalFrameAMMR3xx.ARel'
         );
 
         Jii = {JMatRot[0][0], JMatRot[1][1], JMatRot[2][2]};

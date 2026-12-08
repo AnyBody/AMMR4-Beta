@@ -298,7 +298,7 @@ AnyFolder Drivers = {
         AnySphericalJoint &lhip2 = Main.Model.BodyModel.Left.Leg.Joints.Hip;
         AnyKinRotational PelvisThorax = {
           AnyRefFrame &Thorax = Main.Model.BodyModel.Trunk.Segments.ThoraxSeg.AnatomicalFrameTrunk;
-          AnyRefFrame &Pelvis = Main.Model.BodyModel.Trunk.Segments.PelvisSeg.AnatomicalFrame;
+          AnyRefFrame &Pelvis = Main.Model.BodyModel.Trunk.Segments.PelvisSeg.AnatomicalFrameAMMR3xx;
           Type = RotAxesAngles;
         };
         MeasureOrganizer = {2, 5, 6};
