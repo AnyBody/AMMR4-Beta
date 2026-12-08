@@ -61,8 +61,8 @@ AnyFolder Buckle={
       AnyFunTransform3D& Scale = ..Scale;
       AnyRefNode& ScalingNode = AnatomicalFrameTrunk;
       AnyRefNode AnatomicalFrameTrunk = {
-        sRel = ...PelvisRef.AnatomicalFrameTrunk.sRel;
-        ARel = ...PelvisRef.AnatomicalFrameTrunk.ARel;
+        sRel = ...PelvisRef.AnatomicalFrameTrunkScaling.sRel;
+        ARel = ...PelvisRef.AnatomicalFrameTrunkScaling.ARel;
       };
       //Set the Axes to the average of the orientation of pelvis and thorax. This is a crude estimation
       //it does not ensure orthogonality of the axes matrix..

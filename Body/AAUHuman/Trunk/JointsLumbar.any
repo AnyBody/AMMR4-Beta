@@ -139,7 +139,7 @@ AnySphericalJoint T12L1 = {
 
 //Rotational measure between throax and pelvis
 AnyKinRotational PelvisThoraxRotMeasure = {
-  AnyRefFrame &Pelvis = ...Segments.PelvisSeg.AnatomicalFrameTrunk;
+  AnyRefFrame &Pelvis = ...Segments.  PelvisSeg.AnatomicalFrameTrunkScaling;
   AnyRefFrame &Thorax = ...Segments.T1Seg.AnatomicalFrameTrunk;
   Type = RotVector;
 };
@@ -147,7 +147,7 @@ AnyKinRotational PelvisThoraxRotMeasure = {
 
   //Rotational measure between throax and pelvis
 AnyKinRotational PelvisT12RotMeasure = {
-  AnyRefFrame &Pelvis = ...Segments.PelvisSeg.AnatomicalFrameTrunk;
+  AnyRefFrame &Pelvis = ...Segments.  PelvisSeg.AnatomicalFrameTrunkScaling;
   AnyRefFrame &Thorax = ...Segments.T12Seg.AnatomicalFrameTrunk;
   Type = RotVector;
 };

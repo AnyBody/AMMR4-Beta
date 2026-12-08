@@ -37,13 +37,13 @@ AnyFolder AlignmentParameters = {
   AnyFolder SacralSlope = {
     AnyFolder Calc = {
       // Calculating Euler angles in YZX order
-      AnyFloat R = ....Segments.PelvisSeg.AnatomicalFrameTrunk.ARel*....Segments.SacrumSeg.Superior.Endplate.AnatomicalFrame.ARel';
+      AnyFloat R = ....Segments.PelvisSeg.AnatomicalFrameTrunkScaling.ARel*....Segments.SacrumSeg.Superior.Endplate.AnatomicalFrame.ARel';
       AnyFloat alpha_y ??= atan2(-R[2][0] , R[0][0]) * 180 /pi;
       AnyFloat alpha_z ??= atan2(R[1][0] * cos(alpha_y) , R[0][0])* 180 /pi;
       AnyFloat alpha_x ??= atan2(-R[1][2] , R[1][1])* 180 /pi;
 
       // 2D test for symmetric case
-      AnyFloat vec0  ??=  {0.1,0,0}*....Segments.PelvisSeg.AnatomicalFrameTrunk.ARel';
+      AnyFloat vec0  ??=  {0.1,0,0}*....Segments.PelvisSeg.AnatomicalFrameTrunkScaling.ARel';
       AnyFloat vec1 ??= {0.1,0,0}*....Segments.SacrumSeg.Superior.Endplate.AnatomicalFrame.ARel';
       AnyFloat testValue  ??=  acos(sum(mult(vec0,vec1))/(vnorm(vec0)*vnorm(vec1))) * 180 / pi; // in degrees to compare against alpha_z
       
@@ -67,13 +67,13 @@ AnyFolder AlignmentParameters = {
           * RotMat(pi/2,x) * RotMat(-pi/2,z)* RotMat(pi,x);
 
       // Calculating Euler angles in YZX order
-      AnyFloat R = APelvicTilt*....Segments.PelvisSeg.AnatomicalFrameTrunk.ARel';
+      AnyFloat R = APelvicTilt*....Segments.PelvisSeg.AnatomicalFrameTrunkScaling.ARel';
       AnyFloat alpha_y ??= atan2(-R[2][0] , R[0][0]) * 180 /pi;
       AnyFloat alpha_z ??= atan2(R[1][0] * cos(alpha_y) , R[0][0])* 180 /pi;
       AnyFloat alpha_x ??= atan2(-R[1][2] , R[1][1])* 180 /pi;
 
 
-      AnyFloat vec0  ??=  {0,0.1,0}*....Segments.PelvisSeg.AnatomicalFrameTrunk.ARel';
+      AnyFloat vec0  ??=  {0,0.1,0}*....Segments.PelvisSeg.AnatomicalFrameTrunkScaling.ARel';
       AnyFloat vec1 ??= ....Segments.SacrumSeg.Superior.Endplate.AnatomicalFrame.sRel - 0.5 * (....Segments.PelvisSeg.Right.HipJoint.sRel + ....Segments.PelvisSeg.Left.HipJoint.sRel);
       AnyFloat testValue  ??=  acos(sum(mult(vec0,vec1))/(vnorm(vec0)*vnorm(vec1))) * 180 / pi; // in degrees to compare against alpha_z
       

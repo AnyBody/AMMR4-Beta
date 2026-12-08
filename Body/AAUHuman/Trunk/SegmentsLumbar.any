@@ -45,10 +45,10 @@ TrunkSegmentBase SacrumSeg(
   Axes0=.PelvisSeg.Axes0;
 
   // Sacrum is part of the pelvis so they scale together
-  AnyRefNode& ScalingNode = .PelvisSeg.AnatomicalFrameTrunk;
+  AnyRefNode& ScalingNode = .PelvisSeg.AnatomicalFrameTrunkScaling;
   AnyRefNode AnatomicalFrameTrunk = {
-    sRel = ..PelvisSeg.AnatomicalFrameTrunk.sRel;
-    ARel = ..PelvisSeg.AnatomicalFrameTrunk.ARel;
+    sRel = ..PelvisSeg.AnatomicalFrameTrunkScaling.sRel;
+    ARel = ..PelvisSeg.AnatomicalFrameTrunkScaling.ARel;
   };
   AnyFunTransform3D& Scale = .PelvisSeg.Scale;
 
