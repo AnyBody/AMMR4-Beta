@@ -23,7 +23,7 @@ AnyFolder BikeModel = {
     AnyRefNode Handlebar = { 
       sRel = {0.500,0.630,-0.0}; 
       AnyDrawSurf Handlebar ={
-        FileName = ANYBODY_PATH_MODELUTILS + "/BikeSTL/Handlebar";
+        FileName = "../../BikeModel/BikeSTL/Handlebar";
         ScaleXYZ={1,1,1};
         RGB=Main.DrawSettings.Colors.AnyBodyGreen;
       };
@@ -53,7 +53,7 @@ AnyFolder BikeModel = {
     };
     
     AnyDrawSurf BikeFrameSurf ={
-      FileName = ANYBODY_PATH_MODELUTILS + "/BikeSTL/Frame";
+      FileName = "../../BikeModel/BikeSTL/Frame";
       ScaleXYZ={1,1,1};
       RGB=....DrawSettings.Colors.AnyBodyBlue;
     };  
@@ -67,7 +67,7 @@ AnyFolder BikeModel = {
     AnyRefNode RPedal = { sRel = {0,....BikeParameters.PedalArmLength,....BikeParameters.PedalArmWidth}; };      
     AnyRefNode LPedal = { sRel = {0,-....BikeParameters.PedalArmLength,-....BikeParameters.PedalArmWidth}; };      
     AnyDrawSurf CrankSurf ={
-      FileName = ANYBODY_PATH_MODELUTILS + "/BikeSTL/Sprocket";
+      FileName = "../../BikeModel/BikeSTL/Sprocket";
       ScaleXYZ={1,1,1};
       RGB=....DrawSettings.Colors.AnyBodyGreen; 
     };
@@ -99,7 +99,7 @@ AnyFolder BikeModel = {
     AnyRefNode Wheel = { sRel = {0,0,0}; };
     
     AnyDrawSurf CrankSTL ={
-      FileName = ANYBODY_PATH_MODELUTILS + "/BikeSTL/BackWheel";
+      FileName = "../../BikeModel/BikeSTL/BackWheel";
       ScaleXYZ={1,1,1};
       RGB=....DrawSettings.Colors.AnyBodyGreen;
     };  
@@ -124,7 +124,7 @@ AnyFolder BikeModel = {
     Jii = {0.00,0.00,0.00};
     AnyRefNode Wheel = { sRel = {0,0,0}; };
     AnyDrawSurf Crank ={
-      FileName = ANYBODY_PATH_MODELUTILS + "/BikeSTL/FrontWheel";
+      FileName = "../../BikeModel/BikeSTL/FrontWheel";
       ScaleXYZ={1,1,1};
       RGB=Main.DrawSettings.Colors.AnyBodyGreen;
     };  
@@ -149,7 +149,7 @@ AnyFolder BikeModel = {
     Jii = {0.00,0.00,0.00};
     AnyRefNode Pin = { sRel = {0,0,0}; };
     AnyDrawSurf SaddlePin ={
-      FileName = ANYBODY_PATH_MODELUTILS + "/BikeSTL/SaddlePin";
+      FileName = "../../BikeModel/BikeSTL/SaddlePin";
       ScaleXYZ={1,1,1};
       RGB=Main.DrawSettings.Colors.AnyBodyGreen;
     };  
@@ -174,7 +174,7 @@ AnyFolder BikeModel = {
     Jii = {0.00,0.00,0.00};
     AnyRefNode SaddleNode = { sRel = {0,0,0}; };
     AnyDrawSurf SaddleDrw ={
-      FileName = ANYBODY_PATH_MODELUTILS + "/BikeSTL/Saddle";
+      FileName = "../../BikeModel/BikeSTL/Saddle";
       ScaleXYZ={1,1,1};
       RGB=Main.DrawSettings.Colors.AnyBodyGreen;
     };  
