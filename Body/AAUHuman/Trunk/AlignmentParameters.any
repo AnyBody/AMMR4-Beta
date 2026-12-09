@@ -36,7 +36,7 @@ AnyFolder AlignmentParameters = {
   AnyFolder SacralSlope = {
     AnyFolder ScaledBeforeAlignment = {
       ///^ Calculating sacral slope for the scaled geometry using Euler angles in YZX order
-      AnyFloat R = ....Segments.PelvisSeg.AnatomicalFrameTrunkScaling.ARel*....Segments.SacrumSeg.Superior.Endplate.AnatomicalFrame.ARel';
+      AnyFloat R = ..PelvicTilt.Calc.NeutralVerticalOrientiaton.ARel*....Segments.SacrumSeg.Superior.Endplate.AnatomicalFrame.ARel';
       AnyVec3 alphaYZX ??= {
         atan2(-R[2][0], R[0][0]),
         atan2(R[1][0] * cos(atan2(-R[2][0], R[0][0])), R[0][0]),
