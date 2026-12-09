@@ -37,7 +37,7 @@ AnyFolder AlignmentParameters = {
   AnyFolder SacralSlope = {
     AnyFolder Calc = {
       // Calculating Euler angles in YZX order
-      AnyFloat R = ....Segments.PelvisSeg.AnatomicalFrameTrunkScaling.ARel*....Segments.SacrumSeg.Superior.Endplate.AnatomicalFrame.ARel';
+      AnyFloat R = ..PelvicTilt.Calc.NeutralVerticalOrientiaton.ARel*....Segments.SacrumSeg.Superior.Endplate.AnatomicalFrame.ARel';
       AnyFloat alpha_y = atan2(-R[2][0] , R[0][0]); // in radians
       AnyFloat alpha_z = atan2(R[1][0] * cos(alpha_y) , R[0][0]); // in radians
       AnyFloat alpha_x = atan2(-R[1][2] , R[1][1]); // in radians
