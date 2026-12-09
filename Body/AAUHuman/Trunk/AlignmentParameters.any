@@ -51,16 +51,21 @@ AnyFolder AlignmentParameters = {
     AnyFloat deltaValueRad = deltaValue * pi / 180; ///< Sacral slope alignment delta in radians
   };
 
-  /// Pelvic tilt: computed as an angle between vertical axis of ISB anat. frame of pelvis and a vector from
-  /// midpoint of hip joints and sacral endplate center / anat. frame.
+  /// Pelvic tilt (spinopelvic, Duval-Beaupere/Legaye): angle between the vertical axis of the neutral pelvis
+  /// orientation and the line from the midpoint of the hip joints to the sacral endplate centre.
+  /// Positive when the hip joint axis is anterior to the sacral endplate; increases with pelvic retroversion.
   AnyFolder PelvicTilt = {
     AnyFolder ScaledBeforeAlignment = {
       ///^ Calculating pelvic tilt for the scaled geometry using Euler angles in YZX order
-      AnyFloat APelvicTilt = RotMat(
-          {0,0,0},
-          0.5*(....Segments.PelvisSeg.Right.HipJoint.sRel + ....Segments.PelvisSeg.Left.HipJoint.sRel) - ....Segments.SacrumSeg.Superior.Endplate.AnatomicalFrame.sRel,
-          ....Segments.PelvisSeg.Right.HipJoint.sRel-....Segments.PelvisSeg.Left.HipJoint.sRel)
-          * RotMat(pi/2,x) * RotMat(-pi/2,z)* RotMat(pi,x);
+      // Tilted pelvis frame: Y along hip-joint midpoint -> sacral endplate, Z along hip joint line (Left -> Right), X = Y x Z
+      AnyVec3 sHipRight = ....Segments.PelvisSeg.Right.HipJoint.sRel;
+      AnyVec3 sHipLeft = ....Segments.PelvisSeg.Left.HipJoint.sRel;
+      AnyVec3 sSacralEndplate = ....Segments.SacrumSeg.Superior.Endplate.AnatomicalFrame.sRel;
+      AnyVec3 zAxis = (sHipRight - sHipLeft) / vnorm(sHipRight - sHipLeft);
+      AnyVec3 yPrelim = sSacralEndplate - 0.5*(sHipRight + sHipLeft);
+      AnyVec3 xAxis = cross(yPrelim, zAxis) / vnorm(cross(yPrelim, zAxis));
+      AnyVec3 yAxis = cross(zAxis, xAxis);
+      AnyMat33 AHipSacrumLine = {xAxis, yAxis, zAxis}';
 
       AnyFloat R = APelvicTilt*....Segments.PelvisSeg.AnatomicalFrameTrunkScaling.ARel';
       AnyVec3 alphaYZX ??= {
@@ -75,23 +80,66 @@ AnyFolder AlignmentParameters = {
     AnyFloat userValue  ??= ScaledBeforeAlignment.Value; ///< Specification of pelvic tilt in degrees
     AnyFloat deltaValue = userValue - ScaledBeforeAlignment.Value; ///< Pelvic tilt alignment delta in degrees
     AnyFloat deltaValueRad = deltaValue * pi / 180; ///< Pelvic tilt alignment delta in radians
+    };
+
+    /// User input (degrees). Override this OR PelvicTiltAnterior.userValue, not both.
+    AnyFloat userValue  ??= Calc.Value;
+    AnyFloat ModifiedTolerance ??= 1e-6; // in degrees
+    AnyInt isModified = gtfun(abs(userValue - Calc.Value), ModifiedTolerance);
+    AnyInt CheckSingleDefinition = assert(
+      not(andfun(isModified, .PelvicTiltAnterior.isModified)),
+      "Both PelvicTilt.userValue and PelvicTiltAnterior.userValue are modified. Only one of the pelvic tilt definitions can be set."
+    );
+
+    /// Resulting spinopelvic pelvic tilt (degrees), consistent with PelvicTiltAnterior.Value.
+    /// A forward (anterior) pelvic rotation decreases this value and increases PelvicTiltAnterior by the same amount.
+    AnyFloat Value = iffun(
+      .PelvicTiltAnterior.isModified,
+      Calc.Value - (.PelvicTiltAnterior.userValue - .PelvicTiltAnterior.Calc.Value),
+      userValue
+    );
+    AnyFloat ValueRad = Value * pi / 180; // in radians
+    AnyFloat deltaValue = Value - Calc.Value; // in degrees for user info
+    AnyFloat deltaValueRad = deltaValue * pi / 180; // in radians
+  };
+
+  /// Anterior (physiotherapeutic) pelvic tilt: angle between the horizontal and the line from the PSIS midpoint
+  /// to the ASIS midpoint, measured in the sagittal plane of the neutral vertical orientation.
+  /// Positive when the ASIS are below the PSIS (anterior tilt / anteversion).
+  AnyFolder PelvicTiltAnterior = {
+    AnyFolder Calc = {
+      AnyVec3 sASISMid = 0.5 * (....Segments.PelvisSeg.Right.ASIS.sRel + ....Segments.PelvisSeg.Left.ASIS.sRel);
+      AnyVec3 sPSISMid = 0.5 * (....Segments.PelvisSeg.Right.PSIS.sRel + ....Segments.PelvisSeg.Left.PSIS.sRel);
+      // PSIS -> ASIS vector expressed in the neutral vertical orientation frame
+      AnyVec3 vPSISToASIS = (sASISMid - sPSISMid) * ..PelvicTilt.Calc.NeutralVerticalOrientiaton.ARel;
+      AnyFloat Value = atan2(-vPSISToASIS[1], vPSISToASIS[0]) * 180 / pi; // in degrees
+    };
+
+    /// User input (degrees). Override this OR PelvicTilt.userValue, not both.
+    AnyFloat userValue ??= Calc.Value;
+    AnyInt isModified = gtfun(abs(userValue - Calc.Value), .PelvicTilt.ModifiedTolerance);
+
+    /// Resulting anterior pelvic tilt (degrees), consistent with PelvicTilt.Value.
+    AnyFloat Value = iffun(
+      .PelvicTilt.isModified,
+      Calc.Value - (.PelvicTilt.userValue - .PelvicTilt.Calc.Value),
+      userValue
+    );
+    AnyFloat ValueRad = Value * pi / 180; // in radians
+    AnyFloat deltaValue = Value - Calc.Value; // in degrees for user info
+    AnyFloat deltaValueRad = deltaValue * pi / 180; // in radians
   };
 
   /// Pelvic incidence: PT + SS
   AnyFolder PelvicIncidence = {
     AnyFolder ScaledBeforeAlignment = {
       ///^ Calculating pelvic incidence from the specified pelvic tilt and sacral slope
-      AnyFloat Value = ..PelvicTilt.userValue + ..SacralSlope.userValue;
+      AnyFloat Value = ..PelvicTilt.Value + ..SacralSlope.userValue;
     };
 
     AnyFloat userValue = ScaledBeforeAlignment.Value; ///< Pelvic incidence in degrees, derived from pelvic tilt and sacral slope
     AnyFloat deltaValue = 0; ///< Pelvic incidence alignment delta in degrees (fixed at zero)
     AnyFloat deltaValueRad = 0; ///< Pelvic incidence alignment delta in radians (fixed at zero)
   };
-
-
-  // approx.ranges: Pelvic tilt (PT)	 5–25°	       13–15°
-  //                Sacral slope (SS)	 30–50°	40°
-  //                Pelvic incidence (PI)	 40–65°	50–55°
 
 };
