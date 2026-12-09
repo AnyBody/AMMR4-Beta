@@ -132,6 +132,33 @@ AnyFolder AlignmentParameters = {
     AnyFloat deltaValueRad = deltaValue * pi / 180; ///< Anterior pelvic tilt alignment delta in radians
   };
 
+  /// Anterior (physiotherapeutic) pelvic tilt: angle between the horizontal and the line from the PSIS midpoint
+  /// to the ASIS midpoint, measured in the sagittal plane of the neutral vertical orientation.
+  /// Positive when the ASIS are below the PSIS (anterior tilt / anteversion).
+  AnyFolder PelvicTiltAnterior = {
+    AnyFolder Calc = {
+      AnyVec3 sASISMid = 0.5 * (....Segments.PelvisSeg.Right.ASIS.sRel + ....Segments.PelvisSeg.Left.ASIS.sRel);
+      AnyVec3 sPSISMid = 0.5 * (....Segments.PelvisSeg.Right.PSIS.sRel + ....Segments.PelvisSeg.Left.PSIS.sRel);
+      // PSIS -> ASIS vector expressed in the neutral vertical orientation frame
+      AnyVec3 vPSISToASIS = (sASISMid - sPSISMid) * ..PelvicTilt.Calc.NeutralVerticalOrientiaton.ARel;
+      AnyFloat Value = atan2(-vPSISToASIS[1], vPSISToASIS[0]) * 180 / pi; // in degrees
+    };
+
+    /// User input (degrees). Override this OR PelvicTilt.userValue, not both.
+    AnyFloat userValue ??= Calc.Value;
+    AnyInt isModified = gtfun(abs(userValue - Calc.Value), .PelvicTilt.ModifiedTolerance);
+
+    /// Resulting anterior pelvic tilt (degrees), consistent with PelvicTilt.Value.
+    AnyFloat Value = iffun(
+      .PelvicTilt.isModified,
+      Calc.Value - (.PelvicTilt.userValue - .PelvicTilt.Calc.Value),
+      userValue
+    );
+    AnyFloat ValueRad = Value * pi / 180; // in radians
+    AnyFloat deltaValue = Value - Calc.Value; // in degrees for user info
+    AnyFloat deltaValueRad = deltaValue * pi / 180; // in radians
+  };
+
   /// Pelvic incidence: PT + SS
   AnyFolder PelvicIncidence = {
     AnyFolder ScaledBeforeAlignment = {
