@@ -45,8 +45,8 @@ AnySeg PelvisSeg = {
 
 
   AnyRefNode PosturalFrame = {
-    sRel = .AnatomicalFrameTrunkScaling.definition.sRel;
-    ARel = .AnatomicalFrameTrunkScaling.definition.ARel * RotMat(...Data.AlignmentParameters.PelvicTilt.deltaValueRad, z);
+    sRel = ...Data.AlignmentParameters.PelvicTilt.Calc.NeutralVerticalOrientiaton.sRel;
+    ARel = ...Data.AlignmentParameters.PelvicTilt.Calc.AHipSacrumLine * RotMat(-...Data.AlignmentParameters.PelvicTilt.ValueRad, z);
   };
 
   /// This is the anatomical frame that has axes aligned with the global coordinate system
@@ -165,6 +165,15 @@ AnySeg PelvisSeg = {
     };
   };
 
+  /// Anatomical frame needed to compute pelvic tilt:
+  /// Centred on the sacral superior endplate. Orientation is AlignmentParameters.PelvicTilt.Calc.AHipSacrumLine:
+  /// Y points from the midpoint of the hip joints towards the sacral endplate centre,
+  /// Z is along the hip joint line (Left -> Right) and X = Y x Z.
+  AnyRefNode AnatomicalFrameSacrumHip = {
+    sRel = ..SacrumSeg.Superior.Endplate.AnatomicalFrame.sRel;
+    ARel = ...Data.AlignmentParameters.PelvicTilt.Calc.AHipSacrumLine;
+  };
+
   AnyRefNode& ScalingNode = AnatomicalFrameTrunkScaling;
   AnyFunTransform3D& Scale = AnatomicalFrameTrunkScaling.Scale_Trunk_Pelvis;
   TrunkScaleWithInterfaceMorphing ScaleAbdominal(
@@ -271,7 +280,7 @@ AnySeg PelvisSeg = {
     AnyRefNode HipJointLeft = {sRel = .Scale({0.05002253, -0.1149108, -0.0895978});ARel=.AnatomicalFrameAMMR3xx.ARel;};
     AnyRefNode HipJointsCenter = { sRel = .Scale({0.05002253, -0.1149108, 0});ARel=.AnatomicalFrameAMMR3xx.ARel;};
   #endif
-    
+
 
   #include "../DrawSettings/SegmentAxes.any"
   AnyRefNode GroundPelvisJntNode = {sRel = .Scale(.Data.GroundPelvisJntNode_pos);};

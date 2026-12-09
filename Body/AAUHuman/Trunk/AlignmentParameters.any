@@ -16,16 +16,16 @@ AnyFolder AlignmentParameters = {
     AnyFolder Calc = {
       // Calculating Euler angles in YZX order
       AnyFloat R = ....Segments.L1Seg.Superior.Endplate.AnatomicalFrame.ARel*....Segments.SacrumSeg.Superior.Endplate.AnatomicalFrame.ARel';
-      AnyFloat alpha_y ??= atan2(-R[2][0] , R[0][0]) * 180 /pi;
-      AnyFloat alpha_z ??= atan2(R[1][0] * cos(alpha_y) , R[0][0])* 180 /pi;
-      AnyFloat alpha_x ??= atan2(-R[1][2] , R[1][1])* 180 /pi;
+      AnyFloat alpha_y = atan2(-R[2][0] , R[0][0]); // in radians
+      AnyFloat alpha_z = atan2(R[1][0] * cos(alpha_y) , R[0][0]); // in radians
+      AnyFloat alpha_x = atan2(-R[1][2] , R[1][1]); // in radians
 
       // 2D test for symmetric case
       AnyFloat vec0  ??=  {0.1,0,0}*....Segments.L1Seg.Superior.Endplate.AnatomicalFrame.ARel';
       AnyFloat vec1 ??= {0.1,0,0}*....Segments.SacrumSeg.Superior.Endplate.AnatomicalFrame.ARel';
       AnyFloat testValue  ??=  acos(sum(mult(vec0,vec1))/(vnorm(vec0)*vnorm(vec1))) * 180 / pi; // in degrees to compare against alpha_z
       //AnyFloat res = assert(ltfun(abs(testValue - Value), 0.0001), "2D Lumbar Lordosis test failed");
-      AnyFloat Value = alpha_z;
+      AnyFloat Value = alpha_z * 180 / pi; // in degrees
     };
     AnyFloat userValue  ??= Calc.Value;  // in degrees for user info
     AnyFloat deltaValue = userValue - Calc.Value; // in degrees for user info
@@ -38,67 +38,118 @@ AnyFolder AlignmentParameters = {
     AnyFolder Calc = {
       // Calculating Euler angles in YZX order
       AnyFloat R = ....Segments.PelvisSeg.AnatomicalFrameTrunkScaling.ARel*....Segments.SacrumSeg.Superior.Endplate.AnatomicalFrame.ARel';
-      AnyFloat alpha_y ??= atan2(-R[2][0] , R[0][0]) * 180 /pi;
-      AnyFloat alpha_z ??= atan2(R[1][0] * cos(alpha_y) , R[0][0])* 180 /pi;
-      AnyFloat alpha_x ??= atan2(-R[1][2] , R[1][1])* 180 /pi;
+      AnyFloat alpha_y = atan2(-R[2][0] , R[0][0]); // in radians
+      AnyFloat alpha_z = atan2(R[1][0] * cos(alpha_y) , R[0][0]); // in radians
+      AnyFloat alpha_x = atan2(-R[1][2] , R[1][1]); // in radians
 
       // 2D test for symmetric case
       AnyFloat vec0  ??=  {0.1,0,0}*....Segments.PelvisSeg.AnatomicalFrameTrunkScaling.ARel';
       AnyFloat vec1 ??= {0.1,0,0}*....Segments.SacrumSeg.Superior.Endplate.AnatomicalFrame.ARel';
       AnyFloat testValue  ??=  acos(sum(mult(vec0,vec1))/(vnorm(vec0)*vnorm(vec1))) * 180 / pi; // in degrees to compare against alpha_z
-      
+
       //AnyFloat res = assert(ltfun(abs(testValue - Value), 0.0001), "2D Sacral Slope test failed");
 
-      AnyFloat Value = alpha_z;
+      AnyFloat Value = alpha_z * 180 / pi; // in degrees
     };
     AnyFloat userValue  ??= Calc.Value;  // in degrees for user info
     AnyFloat deltaValue = userValue - Calc.Value; // in degrees for user info
     AnyFloat deltaValueRad = deltaValue * pi / 180; // in radians
   };
 
-  /// Pelvic tilt: computed as an angle between vertical axis of ISB anat. frame of pelvis and a vector from
-  /// midpoint of hip joints and sacral endplate center / anat. frame.
+  /// Pelvic tilt (spinopelvic, Duval-Beaupere/Legaye): angle between the vertical axis of the neutral pelvis
+  /// orientation and the line from the midpoint of the hip joints to the sacral endplate centre.
+  /// Positive when the hip joint axis is anterior to the sacral endplate; increases with pelvic retroversion.
   AnyFolder PelvicTilt = {
     AnyFolder Calc = {
-      AnyFloat APelvicTilt = RotMat(
-          {0,0,0},
-          0.5*(....Segments.PelvisSeg.Right.HipJoint.sRel + ....Segments.PelvisSeg.Left.HipJoint.sRel) - ....Segments.SacrumSeg.Superior.Endplate.AnatomicalFrame.sRel,
-          ....Segments.PelvisSeg.Right.HipJoint.sRel-....Segments.PelvisSeg.Left.HipJoint.sRel)
-          * RotMat(pi/2,x) * RotMat(-pi/2,z)* RotMat(pi,x);
+      // Tilted pelvis frame: Y along hip-joint midpoint -> sacral endplate, Z along hip joint line (Left -> Right), X = Y x Z
+      AnyVec3 sHipRight = ....Segments.PelvisSeg.Right.HipJoint.sRel;
+      AnyVec3 sHipLeft = ....Segments.PelvisSeg.Left.HipJoint.sRel;
+      AnyVec3 sSacralEndplate = ....Segments.SacrumSeg.Superior.Endplate.AnatomicalFrame.sRel;
+      AnyVec3 zAxis = (sHipRight - sHipLeft) / vnorm(sHipRight - sHipLeft);
+      AnyVec3 yPrelim = sSacralEndplate - 0.5*(sHipRight + sHipLeft);
+      AnyVec3 xAxis = cross(yPrelim, zAxis) / vnorm(cross(yPrelim, zAxis));
+      AnyVec3 yAxis = cross(zAxis, xAxis);
+      AnyMat33 AHipSacrumLine = {xAxis, yAxis, zAxis}';
 
-      // Calculating Euler angles in YZX order
-      AnyFloat R = APelvicTilt*....Segments.PelvisSeg.AnatomicalFrameTrunkScaling.ARel';
-      AnyFloat alpha_y ??= atan2(-R[2][0] , R[0][0]) * 180 /pi;
-      AnyFloat alpha_z ??= atan2(R[1][0] * cos(alpha_y) , R[0][0])* 180 /pi;
-      AnyFloat alpha_x ??= atan2(-R[1][2] , R[1][1])* 180 /pi;
+      TrunkAnatomicalFrameDefinition NeutralVerticalOrientiaton() = {
+        asis_right = .....Segments.PelvisSeg.Right.ASIS.sRel;
+        asis_left = .....Segments.PelvisSeg.Left.ASIS.sRel;
+        sacrum_point = .....Segments.SacrumSeg.SacrumPosteriorSuperior.sRel;
+        c7_point = .....Segments.C7Seg.MidNode.sRel;
+      };
+
+      // Calculating difference between neutral and tilted Euler angles in YZX order, relative to the pelvis segment frame
+      AnyFloat R = AHipSacrumLine * NeutralVerticalOrientiaton.ARel';
+      AnyFloat alpha_y = atan2(-R[2][0] , R[0][0]); // in radians
+      AnyFloat alpha_z = atan2(R[1][0] * cos(alpha_y) , R[0][0]); // in radians
+      AnyFloat alpha_x = atan2(-R[1][2] , R[1][1]); // in radians
 
 
-      AnyFloat vec0  ??=  {0,0.1,0}*....Segments.PelvisSeg.AnatomicalFrameTrunkScaling.ARel';
+      AnyFloat vec0  ??=  {0,0.1,0};
       AnyFloat vec1 ??= ....Segments.SacrumSeg.Superior.Endplate.AnatomicalFrame.sRel - 0.5 * (....Segments.PelvisSeg.Right.HipJoint.sRel + ....Segments.PelvisSeg.Left.HipJoint.sRel);
       AnyFloat testValue  ??=  acos(sum(mult(vec0,vec1))/(vnorm(vec0)*vnorm(vec1))) * 180 / pi; // in degrees to compare against alpha_z
-      
+
       //AnyFloat res = assert(ltfun(abs(testValue - Value), 0.0001), "2D Pelvic Tilt test failed");
 
-      AnyFloat Value = alpha_z;
+      AnyFloat Value = alpha_z * 180 / pi; // in degrees
     };
-    AnyFloat userValue  ??= Calc.Value;  // in degrees for user info
-    AnyFloat deltaValue = userValue - Calc.Value; // in degrees for user info
+
+    /// User input (degrees). Override this OR PelvicTiltAnterior.userValue, not both.
+    AnyFloat userValue  ??= Calc.Value;
+    AnyFloat ModifiedTolerance ??= 1e-6; // in degrees
+    AnyInt isModified = gtfun(abs(userValue - Calc.Value), ModifiedTolerance);
+    AnyInt CheckSingleDefinition = assert(
+      not(andfun(isModified, .PelvicTiltAnterior.isModified)),
+      "Both PelvicTilt.userValue and PelvicTiltAnterior.userValue are modified. Only one of the pelvic tilt definitions can be set."
+    );
+
+    /// Resulting spinopelvic pelvic tilt (degrees), consistent with PelvicTiltAnterior.Value.
+    /// A forward (anterior) pelvic rotation decreases this value and increases PelvicTiltAnterior by the same amount.
+    AnyFloat Value = iffun(
+      .PelvicTiltAnterior.isModified,
+      Calc.Value - (.PelvicTiltAnterior.userValue - .PelvicTiltAnterior.Calc.Value),
+      userValue
+    );
+    AnyFloat ValueRad = Value * pi / 180; // in radians
+    AnyFloat deltaValue = Value - Calc.Value; // in degrees for user info
+    AnyFloat deltaValueRad = deltaValue * pi / 180; // in radians
+  };
+
+  /// Anterior (physiotherapeutic) pelvic tilt: angle between the horizontal and the line from the PSIS midpoint
+  /// to the ASIS midpoint, measured in the sagittal plane of the neutral vertical orientation.
+  /// Positive when the ASIS are below the PSIS (anterior tilt / anteversion).
+  AnyFolder PelvicTiltAnterior = {
+    AnyFolder Calc = {
+      AnyVec3 sASISMid = 0.5 * (....Segments.PelvisSeg.Right.ASIS.sRel + ....Segments.PelvisSeg.Left.ASIS.sRel);
+      AnyVec3 sPSISMid = 0.5 * (....Segments.PelvisSeg.Right.PSIS.sRel + ....Segments.PelvisSeg.Left.PSIS.sRel);
+      // PSIS -> ASIS vector expressed in the neutral vertical orientation frame
+      AnyVec3 vPSISToASIS = (sASISMid - sPSISMid) * ..PelvicTilt.Calc.NeutralVerticalOrientiaton.ARel;
+      AnyFloat Value = atan2(-vPSISToASIS[1], vPSISToASIS[0]) * 180 / pi; // in degrees
+    };
+
+    /// User input (degrees). Override this OR PelvicTilt.userValue, not both.
+    AnyFloat userValue ??= Calc.Value;
+    AnyInt isModified = gtfun(abs(userValue - Calc.Value), .PelvicTilt.ModifiedTolerance);
+
+    /// Resulting anterior pelvic tilt (degrees), consistent with PelvicTilt.Value.
+    AnyFloat Value = iffun(
+      .PelvicTilt.isModified,
+      Calc.Value - (.PelvicTilt.userValue - .PelvicTilt.Calc.Value),
+      userValue
+    );
+    AnyFloat ValueRad = Value * pi / 180; // in radians
+    AnyFloat deltaValue = Value - Calc.Value; // in degrees for user info
     AnyFloat deltaValueRad = deltaValue * pi / 180; // in radians
   };
 
   /// Pelvic incidence: PT + SS
   AnyFolder PelvicIncidence = {
     AnyFolder Calc = {
-      AnyFloat Value = ..PelvicTilt.userValue + ..SacralSlope.userValue;
+      AnyFloat Value = ..PelvicTilt.Value + ..SacralSlope.userValue;
     };
     AnyFloat userValue = Calc.Value; // Choice is not to change this value
     AnyFloat deltaValue = 0; // in degrees for user info
     AnyFloat deltaValueRad = 0; // in radians
   };
-
-
-  // approx.ranges: Pelvic tilt (PT)	 5–25°	       13–15°
-  //                Sacral slope (SS)	 30–50°	40°
-  //                Pelvic incidence (PI)	 40–65°	50–55°
 
 };
