@@ -45,6 +45,7 @@ AnyFolder ModelParameters = {
     AnyVec3 AsisColateral = AsisColateral_wrt_hipjoint - FrameOffset;
     AnyVec3 PsisIpsilateral = PsisIpsilateral_wrt_hipjoint - FrameOffset;
     AnyVec3 PsisColateral = PsisColateral_wrt_hipjoint - FrameOffset;
+    AnyVec3 HipJointPelvisFrame = HipJoint - FrameOffset;
 
     AnyVec3 PubicTubercleIpsilateral = {0.01554, -0.08181, 0.0191}*.TF';
     AnyVec3 PubicTubercleColateral = {0.01554, -0.08181, -0.0191}*.TF';

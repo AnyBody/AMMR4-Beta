@@ -96,7 +96,7 @@ MANNEQUIN_FOLDER = Main.HumanModel.Mannequin
 // :::{code-block} AnyScript
 // SegmentPosFromMarkers AutoPelvisPos =  (
 //   SEGMENT = Main.HumanModel.BodyModel.Trunk.Segments.PelvisSeg,
-//  FRAME = AnatomicalFrameTrunk,
+//  FRAME = AnatomicalFrameTrunkScaling,
 //  ) = {
 //     PelvisMarkers = {"RASI", "LASI", "RPSIS", "LPSIS"};
 //
@@ -115,7 +115,7 @@ MANNEQUIN_FOLDER = Main.HumanModel.Mannequin
 //
 #class_template SegmentPosFromMarkers(
 SEGMENT = Main.HumanModel.BodyModel.Trunk.Segments.PelvisSeg,
-FRAME = AnatomicalFrameTrunk,
+FRAME = AnatomicalFrameTrunkScaling,
 C3D_OBJECT=Main.ModelSetup.C3DFileData,
 ) {
 
@@ -124,7 +124,7 @@ C3D_OBJECT=Main.ModelSetup.C3DFileData,
 // SegmentPosFromMarkers#SEGMENT
 //    (Optional) The pelvis segment. Default is Main.HumanModel.BodyModel.Trunk.Segments.PelvisSeg.
 // SegmentPosFromMarkers#FRAME
-//    (Optional) The reference frame within the segment for which the positions/rotations are calculated. Default is AnatomicalFrameTrunk.
+//    (Optional) The reference frame within the segment for which the positions/rotations are calculated. Default is AnatomicalFrameTrunkScaling.
 //   This can also be set to "" to return the position and rotations of the segment it self.
 // SegmentPosFromMarkers#C3D_OBJECT
 //    (Optional) The C3D object where markers are found. Default is Main.ModelSetup.C3DFileData.

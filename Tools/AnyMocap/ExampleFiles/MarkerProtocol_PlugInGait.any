@@ -71,7 +71,7 @@ OptX=OFF, OptY=OFF, OptZ=ON,
 // Marker on the Right Anterior Superior Iliac
 CreateMarkerDriver RASI (
 MarkerPlacement=Trunk.Segments.PelvisSeg,
-PlaceMarkerAt=AnatomicalFrame,
+PlaceMarkerAt=AnatomicalFrameAMMR3xx,
 ) = {
   sRelOpt = {0.035, 0.005, 0.125};
 };
@@ -81,7 +81,7 @@ PlaceMarkerAt=AnatomicalFrame,
 // Marker on the Left Anterior Superior Iliac
 CreateMarkerDriver LASI (
 MarkerPlacement=Trunk.Segments.PelvisSeg,
-PlaceMarkerAt=AnatomicalFrame,
+PlaceMarkerAt=AnatomicalFrameAMMR3xx,
 ) = {
   sRelOpt = {0.035,0.005, -0.125};
 };

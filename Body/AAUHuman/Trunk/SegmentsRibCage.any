@@ -1,5 +1,5 @@
 AnyFolder Right = {
-  AnyFolder &TrunkFrame = .PelvisSeg.AnatomicalFrameTrunk;
+  AnyFolder &TrunkFrame = .PelvisSeg.AnatomicalFrameTrunkScaling;
   AnyVar Sign = 1;
   #define _SIDE_ Right
     #include "RibSegments.any"
@@ -14,7 +14,7 @@ AnyFolder Right = {
 }; //End of Right folder
 
 AnyFolder Left = {
-  AnyFolder &TrunkFrame = .PelvisSeg.AnatomicalFrameTrunk;
+  AnyFolder &TrunkFrame = .PelvisSeg.AnatomicalFrameTrunkScaling;
   AnyVar Sign = -1;
   #define _SIDE_ Left
     #include "RibSegments.any"

@@ -1701,7 +1701,7 @@ SacrumSeg =
     {
       /// Folder with cadaver parameters for pelvis in the LegTLEM model
       AnyFolder &Data = ....Data.unscaled.ModelParameters.Pelvis;
-      AnyFunTransform3D &Scale = ...PelvisSeg.AnatomicalFrameTrunk.Scale_Leg_Pelvis;
+      AnyFunTransform3D &Scale = ...PelvisSeg.AnatomicalFrameTrunkScaling.Scale_Leg_Pelvis;
       AnyRefNode GluteusMaximusInferior1Node = {sRel = .Scale( .Data.GluteusMaximusInferior1Node );};
       AnyRefNode GluteusMaximusInferior2Node = {sRel = .Scale( .Data.GluteusMaximusInferior2Node );};
       AnyRefNode GluteusMaximusInferior3Node = {sRel = .Scale( .Data.GluteusMaximusInferior3Node );};
@@ -1727,7 +1727,7 @@ PelvisSeg =
     #if TLEM_JOINT_TYPE_HIP != _JOINT_TYPE_USERDEFINED_
     HipJoint = {
       AnyVec3 sRelUnscaled = .Muscles.Data.HipJoint;
-      sRel = ..AnatomicalFrameTrunk.Scale_Leg_Pelvis(sRelUnscaled );
+      sRel = ..AnatomicalFrameTrunkScaling.Scale_Leg_Pelvis(sRelUnscaled );
       #include "../DrawSettings/JointAxesProximal.any"
       AnyRefNode ISB = {
          ARel = ...AnatomicalFrameISB.ARel;
@@ -1746,7 +1746,7 @@ PelvisSeg =
       /// Folder with cadaver parameters for pelvis in the LegTLEM model
       AnyFolder &Data = ....Data.unscaled.ModelParameters.Pelvis;
 
-      AnyFunTransform3D &Scale = ..AnatomicalFrameTrunk.Scale_Leg_Pelvis;
+      AnyFunTransform3D &Scale = ..AnatomicalFrameTrunkScaling.Scale_Leg_Pelvis;
 
 
 
@@ -2042,7 +2042,7 @@ PelvisSeg =
         FileName ??= ..STL.FilenamePelvis;
         Opacity ??=  Main.DrawSettings.BonesOpacity.Pelvis;
         RGB ??= ...ColorRef.Segments;
-        AnyFunTransform3D &Scale = .AnatomicalFrameTrunk.Scale_Leg_Pelvis ;
+        AnyFunTransform3D         &Scale = .AnatomicalFrameTrunkScaling.Scale_Leg_Pelvis ;
       };
 
       #if (BM_PELVIS_DISPLAY == _PELVIS_DISPLAY_LEGANDTRUNKPELVIS_)
@@ -2050,7 +2050,7 @@ PelvisSeg =
         FileName ??= ..STL.FilenameSacrum;
         Opacity ??=  Main.DrawSettings.BonesOpacity.Pelvis;
         RGB ??= ...ColorRef.Segments;
-        AnyFunTransform3D &Scale = .AnatomicalFrameTrunk.Scale_Leg_Pelvis ;
+        AnyFunTransform3D         &Scale = .AnatomicalFrameTrunkScaling.Scale_Leg_Pelvis ;
       };
       #endif
       #endif

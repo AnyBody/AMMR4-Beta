@@ -60,8 +60,8 @@ This may affect markers placed on the shank segment, which is not set releative 
 ERROR(SCR.PRS9) :   some-file.any(##)  :   'Scale_Leg_Pelvis'  :  Unresolved object
 ```
 
-The functions `Scale_Leg_Pelvis` and `Scale_Trunk_Pelvis` on the pelvis segment have been moved inside the `AnatomicalFrame` folder. 
-Update your code to `AnatomicalFrame.Scale_Leg_Pelvis`.
+The functions `Scale_Leg_Pelvis` and `Scale_Trunk_Pelvis` on the pelvis segment have been moved inside the `AnatomicalFrameTrunkScaling` folder. 
+Update your code to `AnatomicalFrameTrunkScaling.Scale_Leg_Pelvis`.
 
 :::
 
