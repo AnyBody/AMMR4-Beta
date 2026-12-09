@@ -395,6 +395,7 @@ linkcheck_ignore = [
     "https://dx.doi.org/10.1002/jor.20255",  # wiley.com prevents the linkcheck
     "https://doi.org/10.1016/j.clinbiomech.2006.10.003",  # clinbiomech.com prevents the linkcheck
     "https://doi.org/10.1002/jor.25267",  # wiley.com prevents the linkcheck
+    "https://grabcad.com/",  # grabcad.com prevents the linkcheck
     "https://web.archive.org*",  # web.archive.org is currently down due to hacking atacks
     "https://doi.org/10.5281/zenodo.17043944", # version not released yet
 ]
