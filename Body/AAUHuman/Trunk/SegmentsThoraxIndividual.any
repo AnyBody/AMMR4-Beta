@@ -32,9 +32,14 @@ S = Sacral segment
 AnySeg T12Seg = {
 
   AnyFolder &Data = ..Data.unscaled.ModelParameters;
+//  TrunkSegmentBase(
+//    ModelParameters = ..Data.unscaled.ModelParameters,
+//    GeomScale = ...Scaling.GeometricalScaling.Thorax.ScaleFunction,
+//    PelvisSeg = ...Segments.PelvisSeg,
+//  ) = {};
 
   //initial position found as a function of pelvis pos and orientation
-  r0 ??= ..Segments.L1Seg.T12L1JntNode.sRel*..Segments.L1Seg.Axes0'+..Segments.L1Seg.r0-T12L1JntNode.sRel*Axes0';
+  r0 ??= ..Joints.Lumbar.T12L1.CaudalNode.sRel*.L1Seg.Axes0'+.L1Seg.r0-..Joints.Lumbar.T12L1.CranialNode.sRel*Axes0';
 
   // This file includes the trunk specifc scaling function
   // and anatomical reference system
