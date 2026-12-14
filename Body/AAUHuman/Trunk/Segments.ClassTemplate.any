@@ -147,14 +147,14 @@ __CLASS__ = AnySeg
   // This file includes the trunk specific scaling function and anatomical reference system
   #include "TrunkAnatomicalFrame.any"
   
-  // Geometrical scaling for this segment
+  /// Geometrical scaling for this segment
   TrunkScaleWithInterfaceMorphing Scale(
   GeomScale = ...Scaling.GeometricalScaling.__NAME__.ScaleFunction,
   PelvisSeg = ..PelvisSeg,
   ) = {};
   
   
-  // Geometrical scaling for abdominal attachments
+  /// Geometrical scaling for abdominal attachments
   TrunkScaleWithInterfaceMorphing ScaleAbdominal(
   GeomScale = ...Scaling.GeometricalScaling.Lumbar.ScaleFunction,
   PelvisSeg = ..PelvisSeg,
