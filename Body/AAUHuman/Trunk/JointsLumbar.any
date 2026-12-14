@@ -13,35 +13,35 @@ AnyReacForce SacrumPelvisReaction = {
 TrunkIVJointSpherical L5Sacrum(
   CRANIAL_SEG=L5,
   CAUDAL_SEG=Sacrum,
-  TYPE = Postural,
+  TYPE = Spherical,
   VERSION = deZee
 ) =  {};
 
 TrunkIVJointSpherical L4L5(
   CRANIAL_SEG=L4,
   CAUDAL_SEG=L5,
-  TYPE = Postural,
+  TYPE = Spherical,
   VERSION = deZee,
 ) =  {};
 
 TrunkIVJointSpherical L3L4(
   CRANIAL_SEG=L3,
   CAUDAL_SEG=L4,
-  TYPE = Postural,
+  TYPE = Spherical,
   VERSION = deZee,
 ) =  {};
 
 TrunkIVJointSpherical L2L3(
   CRANIAL_SEG=L2,
   CAUDAL_SEG=L3,
-  TYPE = Postural,
+  TYPE = Spherical,
   VERSION = deZee,
 ) =  {};
 
 TrunkIVJointSpherical L1L2(
   CRANIAL_SEG=L1,
   CAUDAL_SEG=L2,
-  TYPE = Postural,
+  TYPE = Spherical,
   VERSION = deZee,
 ) =  {};
 
@@ -56,6 +56,11 @@ TrunkIVJointSpherical L1L2(
 AnySphericalJoint T12L1 = {
   AnyRefNode &CaudalNode = ...Segments.L1Seg.Superior.ICR.deZee.Postural;
   AnyRefNode &CranialNode = ...Segments.T12Seg.T12L1JntNode;
+  AnyKinRotational rotAnatomical = {
+    AnyRefNode &CaudalNode = ....Segments.L1Seg.Superior.ICR.deZee.Anatomical;
+    AnyRefNode &CranialNode = ....Segments.T12Seg.AnatomicalFrameTrunk;
+    Type = RotAxesAngles;
+  };
   //Joint reaction force transformed to the rotated reference node aligned with the vertebral body.
   AnyForceMomentMeasure2 ReactionForceRotated = {
     RefPoint = &.CaudalNode;
