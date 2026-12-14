@@ -51,16 +51,16 @@
     #if BM_TRUNK_DISC_STIFFNESS == _DISC_STIFFNESS_LINEAR_
 
      AnyFunPolynomial Flexfun = {
-       PolyCoef=-1*{{0, .ratio*.Flex+.ligFlex}};
+       PolyCoef = -1*{{0, .ratio*.Flex+.ligFlex}};
      };
      AnyFunPolynomial Extfun = {
-       PolyCoef=-1*{{0, .ratio*.Ext+.ligExt}};
+       PolyCoef = -1*{{0, .ratio*.Ext+.ligExt}};
      };
      AnyFunPolynomial ARfun = {
-       PolyCoef=-1*{{0, .ratio*.AxialRot+.ligAxialRot}};
+       PolyCoef = -1*{{0, .ratio*.AxialRot+.ligAxialRot}};
      };
      AnyFunPolynomial LBfun = {
-       PolyCoef=-1*{{0, .ratio*.Latbend+.ligLatbend}}; //linear behavior, 0-centered, symmetric with opposite sign for R/L
+       PolyCoef = -1*{{0, .ratio*.Latbend+.ligLatbend}}; //linear behavior, 0-centered, symmetric with opposite sign for R/L
      };
      AnyFunPolynomial &LBfun_R = LBfun;
      AnyFunPolynomial &LBfun_L = LBfun;
@@ -76,41 +76,41 @@
 
       // Flexion-extension curve is not symmetric
       AnyFunPolynomial Flexfun = {
-        PolyCoef={{0,-0.4726 + .ligFlex, 0.0141, -0.002,0}};
+        PolyCoef = {{0,-0.4726 + .ligFlex, 0.0141, -0.002,0}};
       };
 
       AnyFunPolynomial Extfun = {
-        PolyCoef={{0,-0.4726 + .ligFlex, 0.0141, -0.002,0}};
+        PolyCoef = {{0,-0.4726 + .ligFlex, 0.0141, -0.002,0}};
       };
 
       AnyFunPolynomial ARfun = {
-        PolyCoef={{0, -1.0191+ .ligAxialRot,0,-0.0061}}; // symmetric for R/L ax.rotations
+        PolyCoef = {{0, -1.0191+ .ligAxialRot,0,-0.0061}}; // symmetric for R/L ax.rotations
       };
       AnyFunPolynomial LBfun_R = {
-        PolyCoef={{0, -0.6989+ .ligLatbend, -0.0087,0}};
+        PolyCoef = {{0, -0.6989+ .ligLatbend, -0.0087,0}};
       };
       AnyFunPolynomial LBfun_L = {
-        PolyCoef={{0, -0.6989+ .ligLatbend, 0.0087,0}};
+        PolyCoef = {{0, -0.6989+ .ligLatbend, 0.0087,0}};
       };
     #endif
 
     TrunkIVDiscMoment L5SacrumMoment(
-      JNT=...Joints.Lumbar.L5Sacrum,
+      JNT = ...Joints.Lumbar.L5Sacrum
       ) = {};
     TrunkIVDiscMoment L4L5Moment(
-      JNT=...Joints.Lumbar.L4L5,
+      JNT = ...Joints.Lumbar.L4L5
       ) = {};
     TrunkIVDiscMoment L3L4Moment(
-      JNT=...Joints.Lumbar.L3L4,
+      JNT = ...Joints.Lumbar.L3L4
       ) = {};
     TrunkIVDiscMoment L2L3Moment(
-      JNT=...Joints.Lumbar.L2L3,
+      JNT = ...Joints.Lumbar.L2L3
       ) = {};
     TrunkIVDiscMoment L1L2Moment(
-      JNT=...Joints.Lumbar.L1L2,
+      JNT = ...Joints.Lumbar.L1L2
       ) = {};
     TrunkIVDiscMoment T12L1Moment(
-      JNT=...Joints.Lumbar.T12L1,
+      JNT = ...Joints.Lumbar.T12L1
       ) = {};
 
   };
