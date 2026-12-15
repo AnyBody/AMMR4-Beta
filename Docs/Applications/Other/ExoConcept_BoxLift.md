@@ -14,7 +14,7 @@ anylink: Application/Examples/ExoskeletonConcept/ExoConcept_BoxLift.main.any
 
 This example shows how to study different exoskeleton concepts during a box-lifting activity. The model is
 based on the [webcast](https://www.anybodytech.com/webcasts/simulation-driven-conceptual-design-of-exoskeletons/){target="_blank"}
-presented by [Prof. John Rasmussen](https://vbn.aau.dk/da/persons/jr/){target="_blank"}
+presented by [Prof. John Rasmussen](https://vbn.aau.dk/en/persons/jr/){target="_blank"}
 from Aalborg University on March 28, 2022.
 
 The model points to the existing <a href="../Mocap/BVH_BoxLift.html" target="_blank" rel="noopener">BVH Box Lift model</a>
