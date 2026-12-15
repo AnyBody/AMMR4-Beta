@@ -4,7 +4,7 @@ AnyFolder PsoasMajor = {
   #if BM_LEG_MODEL_IS_TLEM & BM_LEG_RIGHT & BM_LEG_MUSCLES_RIGHT
     AnySeg &PsoasMajorRightSegment = ....Right.Leg.Segments.Thigh;
   #else
-    AnyRefNode &PsoasMajorRightSegment = ...Segments.PelvisSeg.Right;
+    AnyRefNode &PsoasMajorRightSegment = ...Segments.PelvisSeg.Nodes.Right;
   #endif
 
   AnyMuscleShortestPath PsoasMajorT12 = {
@@ -15,12 +15,12 @@ AnyFolder PsoasMajor = {
     #endif
 
     AnyRefNode &Ins = .PsoasMajorRightSegment.IliopsoasIns;
-    AnyRefNode &Via5 = ....Segments.PelvisSeg.PsoasMajorT12Via5NodeR;
-    AnyRefNode &Via4 = ....Segments.L5Seg.PsoasMajorT12Via4NodeR;
-    AnyRefNode &Via3 = ....Segments.L4Seg.PsoasMajorT12Via3NodeR;
-    AnyRefNode &Via2 = ....Segments.L3Seg.PsoasMajorT12Via2NodeR;
-    AnyRefNode &Via1 = ....Segments.L2Seg.PsoasMajorT12Via1NodeR;
-    AnyRefNode &Org = ....Segments.T12Seg.PsoasMajorT12NodeR;
+    AnyRefNode &Via5 = ....Segments.PelvisSeg.Nodes.Right.PsoasMajorT12Via5NodeR;
+    AnyRefNode &Via4 = ....Segments.L5Seg.Nodes.Right.PsoasMajorT12Via4NodeR;
+    AnyRefNode &Via3 = ....Segments.L4Seg.Nodes.Right.PsoasMajorT12Via3NodeR;
+    AnyRefNode &Via2 = ....Segments.L3Seg.Nodes.Right.PsoasMajorT12Via2NodeR;
+    AnyRefNode &Via1 = ....Segments.L2Seg.Nodes.Right.PsoasMajorT12Via1NodeR;
+    AnyRefNode &Org = ....Segments.T12Seg.Nodes.Right.PsoasMajorT12NodeR;
 
     AnySurfCylinder &Surf1 =....Segments.PelvisSeg.Right.PsoasWrapSurf;
     SPLine.StringSurfaceMap = {{On},{Off},{Off},{Off},{Off},{Off}};
@@ -44,11 +44,11 @@ AnyFolder PsoasMajor = {
     #endif
 
     AnyRefNode &Ins = .PsoasMajorRightSegment.IliopsoasIns;
-    AnyRefNode &Via4 = ....Segments.PelvisSeg.PsoasMajorL1_1Via4NodeR;
-    AnyRefNode &Via3 = ....Segments.L5Seg.PsoasMajorL1_1Via3NodeR;
-    AnyRefNode &Via2 = ....Segments.L4Seg.PsoasMajorL1_1Via2NodeR;
-    AnyRefNode &Via1 = ....Segments.L3Seg.PsoasMajorL1_1Via1NodeR;
-    AnyRefNode &Org = ....Segments.L1Seg.PsoasMajorL1_1NodeR;
+    AnyRefNode &Via4 = ....Segments.PelvisSeg.Nodes.Right.PsoasMajorL1_1Via4NodeR;
+    AnyRefNode &Via3 = ....Segments.L5Seg.Nodes.Right.PsoasMajorL1_1Via3NodeR;
+    AnyRefNode &Via2 = ....Segments.L4Seg.Nodes.Right.PsoasMajorL1_1Via2NodeR;
+    AnyRefNode &Via1 = ....Segments.L3Seg.Nodes.Right.PsoasMajorL1_1Via1NodeR;
+    AnyRefNode &Org = ....Segments.L1Seg.Nodes.Right.PsoasMajorL1_1NodeR;
 
     AnySurfCylinder &Surf1 =....Segments.PelvisSeg.Right.PsoasWrapSurf;
     SPLine.StringSurfaceMap = {{On},{Off},{Off},{Off},{Off}};
@@ -65,13 +65,13 @@ AnyFolder PsoasMajor = {
     #endif
 
     AnyRefNode &Ins = .PsoasMajorRightSegment.IliopsoasIns;
-    //AnyRefNode &Via6 = ....Segments.PelvisSeg.IliopubicEminenceViaNodeR;
-    AnyRefNode &Via5 = ....Segments.PelvisSeg.PsoasMajorL1_2Via5NodeR;
-    AnyRefNode &Via4 = ....Segments.L5Seg.PsoasMajorL1_2Via4NodeR;
-    AnyRefNode &Via3 = ....Segments.L4Seg.PsoasMajorL1_2Via3NodeR;
-    AnyRefNode &Via2 = ....Segments.L3Seg.PsoasMajorL1_2Via2NodeR;
-    AnyRefNode &Via1 = ....Segments.L2Seg.PsoasMajorL1_2Via1NodeR;
-    AnyRefNode &Org = ....Segments.L1Seg.PsoasMajorL1_2NodeR;
+    //AnyRefNode &Via6 = ....Segments.PelvisSeg.Nodes.Right.IliopubicEminenceViaNodeR;
+    AnyRefNode &Via5 = ....Segments.PelvisSeg.Nodes.Right.PsoasMajorL1_2Via5NodeR;
+    AnyRefNode &Via4 = ....Segments.L5Seg.Nodes.Right.PsoasMajorL1_2Via4NodeR;
+    AnyRefNode &Via3 = ....Segments.L4Seg.Nodes.Right.PsoasMajorL1_2Via3NodeR;
+    AnyRefNode &Via2 = ....Segments.L3Seg.Nodes.Right.PsoasMajorL1_2Via2NodeR;
+    AnyRefNode &Via1 = ....Segments.L2Seg.Nodes.Right.PsoasMajorL1_2Via1NodeR;
+    AnyRefNode &Org = ....Segments.L1Seg.Nodes.Right.PsoasMajorL1_2NodeR;
     AnySurfCylinder &Surf1 =....Segments.PelvisSeg.Right.PsoasWrapSurf;
     SPLine.StringSurfaceMap = {{On},{Off},{Off},{Off},{Off},{Off}};
     SPLine.StringMesh = {.StringMesh, 3, 3, 3, 3, 3};
@@ -87,11 +87,11 @@ AnyFolder PsoasMajor = {
     #endif
 
     AnyRefNode &Ins = .PsoasMajorRightSegment.IliopsoasIns;
-    //AnyRefNode &Via4 = ....Segments.PelvisSeg.IliopubicEminenceViaNodeR;
-    AnyRefNode &Via3 = ....Segments.PelvisSeg.PsoasMajorL2_1Via3NodeR;
-    AnyRefNode &Via2 = ....Segments.L5Seg.PsoasMajorL2_1Via2NodeR;
-    AnyRefNode &Via1 = ....Segments.L4Seg.PsoasMajorL2_1Via1NodeR;
-    AnyRefNode &Org = ....Segments.L2Seg.PsoasMajorL2_1NodeR;
+    //AnyRefNode &Via4 = ....Segments.PelvisSeg.Nodes.Right.IliopubicEminenceViaNodeR;
+    AnyRefNode &Via3 = ....Segments.PelvisSeg.Nodes.Right.PsoasMajorL2_1Via3NodeR;
+    AnyRefNode &Via2 = ....Segments.L5Seg.Nodes.Right.PsoasMajorL2_1Via2NodeR;
+    AnyRefNode &Via1 = ....Segments.L4Seg.Nodes.Right.PsoasMajorL2_1Via1NodeR;
+    AnyRefNode &Org = ....Segments.L2Seg.Nodes.Right.PsoasMajorL2_1NodeR;
     AnySurfCylinder &Surf1 =....Segments.PelvisSeg.Right.PsoasWrapSurf;
     SPLine.StringSurfaceMap = {{On},{Off},{Off},{Off}};
     SPLine.StringMesh = {.StringMesh, 3, 3, 3};
@@ -107,12 +107,12 @@ AnyFolder PsoasMajor = {
     #endif
 
     AnyRefNode &Ins = .PsoasMajorRightSegment.IliopsoasIns;
-    //AnyRefNode &Via5 = ....Segments.PelvisSeg.IliopubicEminenceViaNodeR;
-    AnyRefNode &Via4 = ....Segments.PelvisSeg.PsoasMajorL2_2Via4NodeR;
-    AnyRefNode &Via3 = ....Segments.L5Seg.PsoasMajorL2_2Via3NodeR;
-    AnyRefNode &Via2 = ....Segments.L4Seg.PsoasMajorL2_2Via2NodeR;
-    AnyRefNode &Via1 = ....Segments.L3Seg.PsoasMajorL2_2Via1NodeR;
-    AnyRefNode &Org = ....Segments.L2Seg.PsoasMajorL2_2NodeR;
+    //AnyRefNode &Via5 = ....Segments.PelvisSeg.Nodes.Right.IliopubicEminenceViaNodeR;
+    AnyRefNode &Via4 = ....Segments.PelvisSeg.Nodes.Right.PsoasMajorL2_2Via4NodeR;
+    AnyRefNode &Via3 = ....Segments.L5Seg.Nodes.Right.PsoasMajorL2_2Via3NodeR;
+    AnyRefNode &Via2 = ....Segments.L4Seg.Nodes.Right.PsoasMajorL2_2Via2NodeR;
+    AnyRefNode &Via1 = ....Segments.L3Seg.Nodes.Right.PsoasMajorL2_2Via1NodeR;
+    AnyRefNode &Org = ....Segments.L2Seg.Nodes.Right.PsoasMajorL2_2NodeR;
     AnySurfCylinder &Surf1 =....Segments.PelvisSeg.Right.PsoasWrapSurf;
     SPLine.StringSurfaceMap = {{On},{Off},{Off},{Off},{Off}};
     SPLine.StringMesh = {.StringMesh, 3, 3, 3, 3};
@@ -128,10 +128,10 @@ AnyFolder PsoasMajor = {
     #endif
 
     AnyRefNode &Ins = .PsoasMajorRightSegment.IliopsoasIns;
-    //AnyRefNode &Via3 = ....Segments.PelvisSeg.IliopubicEminenceViaNodeR;
-    AnyRefNode &Via2 = ....Segments.PelvisSeg.PsoasMajorL3_1Via2NodeR;
-    AnyRefNode &Via1 = ....Segments.L5Seg.PsoasMajorL3_1Via1NodeR;
-    AnyRefNode &Org = ....Segments.L3Seg.PsoasMajorL3_1NodeR;
+    //AnyRefNode &Via3 = ....Segments.PelvisSeg.Nodes.Right.IliopubicEminenceViaNodeR;
+    AnyRefNode &Via2 = ....Segments.PelvisSeg.Nodes.Right.PsoasMajorL3_1Via2NodeR;
+    AnyRefNode &Via1 = ....Segments.L5Seg.Nodes.Right.PsoasMajorL3_1Via1NodeR;
+    AnyRefNode &Org = ....Segments.L3Seg.Nodes.Right.PsoasMajorL3_1NodeR;
     AnySurfCylinder &Surf1 =....Segments.PelvisSeg.Right.PsoasWrapSurf;
     SPLine.StringSurfaceMap = {{On},{Off},{Off}};
     SPLine.StringMesh = {.StringMesh, 3, 3};
@@ -147,11 +147,11 @@ AnyFolder PsoasMajor = {
     #endif
 
     AnyRefNode &Ins = .PsoasMajorRightSegment.IliopsoasIns;
-    //AnyRefNode &Via4 = ....Segments.PelvisSeg.IliopubicEminenceViaNodeR;
-    AnyRefNode &Via3 = ....Segments.PelvisSeg.PsoasMajorL3_2Via3NodeR;
-    AnyRefNode &Via2 = ....Segments.L5Seg.PsoasMajorL3_2Via2NodeR;
-    AnyRefNode &Via1 = ....Segments.L4Seg.PsoasMajorL3_2Via1NodeR;
-    AnyRefNode &Org = ....Segments.L3Seg.PsoasMajorL3_2NodeR;
+    //AnyRefNode &Via4 = ....Segments.PelvisSeg.Nodes.Right.IliopubicEminenceViaNodeR;
+    AnyRefNode &Via3 = ....Segments.PelvisSeg.Nodes.Right.PsoasMajorL3_2Via3NodeR;
+    AnyRefNode &Via2 = ....Segments.L5Seg.Nodes.Right.PsoasMajorL3_2Via2NodeR;
+    AnyRefNode &Via1 = ....Segments.L4Seg.Nodes.Right.PsoasMajorL3_2Via1NodeR;
+    AnyRefNode &Org = ....Segments.L3Seg.Nodes.Right.PsoasMajorL3_2NodeR;
     AnySurfCylinder &Surf1 =....Segments.PelvisSeg.Right.PsoasWrapSurf;
     SPLine.StringSurfaceMap = {{On},{Off},{Off},{Off}};
     SPLine.StringMesh = {.StringMesh, 3, 3, 3};
@@ -168,9 +168,9 @@ AnyFolder PsoasMajor = {
 
 
     AnyRefNode &Ins = .PsoasMajorRightSegment.IliopsoasIns;
-    AnyRefNode &Via1 = ....Segments.PelvisSeg.PsoasMajorL4_1Via1NodeR;
+    AnyRefNode &Via1 = ....Segments.PelvisSeg.Nodes.Right.PsoasMajorL4_1Via1NodeR;
 
-    AnyRefNode &Org = ....Segments.L4Seg.PsoasMajorL4_1NodeR;
+    AnyRefNode &Org = ....Segments.L4Seg.Nodes.Right.PsoasMajorL4_1NodeR;
     AnySurfCylinder &Surf1 =....Segments.PelvisSeg.Right.PsoasWrapSurf;
     SPLine.StringSurfaceMap = {{On},{Off}};
     SPLine.StringMesh = {.StringMesh, 3};
@@ -186,11 +186,11 @@ AnyFolder PsoasMajor = {
     #endif
 
     AnyRefNode &Ins = .PsoasMajorRightSegment.IliopsoasIns;
-    //AnyRefNode &Via3 = ....Segments.PelvisSeg.IliopubicEminenceViaNodeR;
-    AnyRefNode &Via2 = ....Segments.PelvisSeg.PsoasMajorL4_2Via2NodeR;
-    AnyRefNode &Via1 = ....Segments.L5Seg.PsoasMajorL4_2Via1NodeR;
+    //AnyRefNode &Via3 = ....Segments.PelvisSeg.Nodes.Right.IliopubicEminenceViaNodeR;
+    AnyRefNode &Via2 = ....Segments.PelvisSeg.Nodes.Right.PsoasMajorL4_2Via2NodeR;
+    AnyRefNode &Via1 = ....Segments.L5Seg.Nodes.Right.PsoasMajorL4_2Via1NodeR;
 
-    AnyRefNode &Org = ....Segments.L4Seg.PsoasMajorL4_2NodeR;
+    AnyRefNode &Org = ....Segments.L4Seg.Nodes.Right.PsoasMajorL4_2NodeR;
     AnySurfCylinder &Surf1 =....Segments.PelvisSeg.Right.PsoasWrapSurf;
     SPLine.StringSurfaceMap = {{On},{Off},{Off}};
     SPLine.StringMesh = {.StringMesh, 3, 3};
@@ -206,9 +206,9 @@ AnyFolder PsoasMajor = {
     #endif
 
     AnyRefNode &Ins = .PsoasMajorRightSegment.IliopsoasIns;
-    //AnyRefNode &Via2 = ....Segments.PelvisSeg.IliopubicEminenceViaNodeR;
-    AnyRefNode &Via1 = ....Segments.PelvisSeg.PsoasMajorL5_1Via1NodeR;
-    AnyRefNode &Org = ....Segments.L5Seg.PsoasMajorL5_1NodeR;
+    //AnyRefNode &Via2 = ....Segments.PelvisSeg.Nodes.Right.IliopubicEminenceViaNodeR;
+    AnyRefNode &Via1 = ....Segments.PelvisSeg.Nodes.Right.PsoasMajorL5_1Via1NodeR;
+    AnyRefNode &Org = ....Segments.L5Seg.Nodes.Right.PsoasMajorL5_1NodeR;
     AnySurfCylinder &Surf1 =....Segments.PelvisSeg.Right.PsoasWrapSurf;
     SPLine.StringSurfaceMap = {{On},{Off}};
     SPLine.StringMesh = {.StringMesh, 3};
@@ -224,10 +224,10 @@ AnyFolder PsoasMajor = {
     #endif
 
     AnyRefNode &Ins = .PsoasMajorRightSegment.IliopsoasIns;
-    //AnyRefNode &Via2 = ....Segments.PelvisSeg.IliopubicEminenceViaNodeR;
-    AnyRefNode &Via1 = ....Segments.PelvisSeg.PsoasMajorL5_2Via1NodeR;
+    //AnyRefNode &Via2 = ....Segments.PelvisSeg.Nodes.Right.IliopubicEminenceViaNodeR;
+    AnyRefNode &Via1 = ....Segments.PelvisSeg.Nodes.Right.PsoasMajorL5_2Via1NodeR;
 
-    AnyRefNode &Org = ....Segments.L5Seg.PsoasMajorL5_2NodeR;
+    AnyRefNode &Org = ....Segments.L5Seg.Nodes.Right.PsoasMajorL5_2NodeR;
     AnySurfCylinder &Surf1 =....Segments.PelvisSeg.Right.PsoasWrapSurf;
     SPLine.StringSurfaceMap = {{On},{Off}};
     SPLine.StringMesh = {.StringMesh, 3};
