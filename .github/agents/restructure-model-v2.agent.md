@@ -1,7 +1,7 @@
 ---
 name: "Restructure Models - v2"
 description: "Use when creating, editing, or reviewing AnyScript (.any) example and application models in the AMMR. Describes the standard main-file layout, the purpose of each section and top-level folder, and basic AnyScript conventions."
-model: gpt-6-sol
+model: gpt-6.2-astra
 model-policy: required
 reasoning-effort: high
 ---
