@@ -2,11 +2,11 @@
 Definitions of the Joints of the cervical spine spine. From T1C7 to Skull
 */
 AnySphericalJoint T1C7 = {
-  AnyRefNode &T1Node = ...Segments.T1Seg.T1C7JntNode;
+  AnyRefNode &T1Node = ...Segments.T1Seg.Superior.ICR.deZee.Postural;
   AnyRefNode &C7Node = ...Segments.C7Seg.T1C7JntNode;
   //Joint reaction force transformed to the rotated reference node aligned with the vertebral body.
   AnyForceMomentMeasure2 ReactionForceRotated = {
-    RefPoint = &.T1Node.RotNode;
+    RefPoint = &....Segments.T1Seg.Superior.ICR.deZee.Anatomical;
     IncludeForces = {&.Constraints.Reaction};
     IncludeSegments = {
     #if BM_TRUNK_THORACIC_MODEL == _THORACIC_MODEL_RIGID_
@@ -15,7 +15,7 @@ AnySphericalJoint T1C7 = {
       &....Segments.T1Seg
     #endif
     };
-    AnyFloat Flocal = -F * .T1Node.RotNode.Axes;
+    AnyFloat Flocal = -F * ....Segments.T1Seg.Superior.ICR.deZee.Anatomical.Axes;
   };
 };
 

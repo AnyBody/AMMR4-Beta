@@ -1,15 +1,23 @@
 AnyFolder AlignmentParameters = {
 
-  // AnyFolder TK = {
-  //  AnyFolder ScaledBeforeAlignment = {
-  //       AnyFloat vec0 ??= {0.1,0,0}*...Segments.T1Seg.Superior.Endplate.AnatomicalFrame.ARel';
-  //       AnyFloat vec1 ??= {0.1,0,0}*...Segments.T12Seg.Superior.Endplate.AnatomicalFrame.ARel';
-  //       AnyFloat Value  ??=  acos(sum(mult(vec0,vec1))/(vnorm(vec0)*vnorm(vec1))) * 180 / pi; // in degrees
-  //   };
-  //    AnyFloat userValue  ??= ScaledBeforeAlignment.Value;  // in degrees for user info
-  //    AnyFloat deltaValue = userValue - ScaledBeforeAlignment.Value; // in degrees for user info
-  //    AnyFloat deltaValueRad = deltaValue * pi / 180; // in radians
-  // };
+  /// Thoracic kyphosis: angle between T1 superior and T12 inferior endplates
+  AnyFolder ThoracicKyphosis = {
+    AnyFolder ScaledBeforeAlignment = {
+      AnyFloat R = ....Segments.T1Seg.Superior.Endplate.AnatomicalFrame.ARel
+                 * ....Segments.T12Seg.Inferior.Endplate.AnatomicalFrame.ARel';
+      AnyVec3 alphaYZX = {
+        atan2(-R[2][0], R[0][0]),
+        atan2(R[1][0] * cos(atan2(-R[2][0], R[0][0])), R[0][0]),
+        atan2(-R[1][2], R[1][1])
+      } * 180 / pi;
+      AnyFloat Value = alphaYZX[1];
+    };
+
+    AnyFloat userValue ??= ScaledBeforeAlignment.Value;
+    AnyFloat deltaValue = userValue - ScaledBeforeAlignment.Value;
+    AnyFloat deltaValueRad = deltaValue * pi / 180;
+    AnyFloat deltaValueRadPerLevel = deltaValueRad / 12.0;
+  };
 
   /// Lumbar lordosis: computed as an angle between L1 and S1 endplates
   AnyFolder LumbarLordosis = {

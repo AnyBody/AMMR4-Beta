@@ -32,7 +32,7 @@ AnySeg ThoraxSeg = {
 
   AnyFolder &Data = ..Data.unscaled.ModelParameters;
 
-  r0 ??= ..Joints.Lumbar.T12L1.CaudalNode.sRel*.L1Seg.Axes0'+.L1Seg.r0-T12.T12L1JntNode.sRel*Axes0';
+  r0 ??= ..Joints.Lumbar.T12L1.CaudalNode.sRel*.L1Seg.Axes0'+.L1Seg.r0-T12.Inferior.ICR.deZee.Postural.sRel*Axes0';
 
   // This file includes the trunk specifc scaling function
   // and anatomical reference system
@@ -121,109 +121,173 @@ AnySeg ThoraxSeg = {
     AnyRefNode R1 = {#include "sharedSegmentalAttributes.any"};
   };
 
-  AnyRefNode T12 = {
-    #include "sharedSegmentalAttributes.any"
-    AnyRefNode T11T12JntNode = {sRel = .Scale(.Data.T12.T11T12JntNode_pos);};
-    AnyRefNode T12L1JntNode = {sRel = .Scale(.Data.T12.T12L1JntNode_pos);};
-    AnyRefNode Left = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = -1;};
-    AnyRefNode Right = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = 1;};
+  TrunkSegmentBase T12(
+    DATA = ...Data.unscaled,
+    SPINE = Thorax,
+    LEVEL = T12,
+    CAUDAL_NEIGHBOUR = L1,
+    CRANIAL_NEIGHBOUR = T11,
+    SAG_CORRECTION_FACTOR = ...Data.AlignmentParameters.ThoracicKyphosis.deltaValueRadPerLevel,
+    DEF_SCALING = 0,
+    DEF_CONTACTS = 0,
+    DEF_DRAWING = 0,
+    __CLASS__ = AnyRefNode,
+  ) = {
   };
-  AnyRefNode T11 = {
-    #include "sharedSegmentalAttributes.any"
-    AnyRefNode T10T11JntNode = {sRel = .Scale(.Data.T11.T10T11JntNode_pos);};
-    AnyRefNode T11T12JntNode = {sRel = .Scale(.Data.T11.T11T12JntNode_pos);};
-    AnyRefNode Left = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = -1;};
-    AnyRefNode Right = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = 1;};
+
+  TrunkSegmentBase T11(
+    DATA = ...Data.unscaled,
+    SPINE = Thorax,
+    LEVEL = T11,
+    CAUDAL_NEIGHBOUR = T12,
+    CRANIAL_NEIGHBOUR = T10,
+    SAG_CORRECTION_FACTOR = ...Data.AlignmentParameters.ThoracicKyphosis.deltaValueRadPerLevel,
+    DEF_SCALING = 0,
+    DEF_CONTACTS = 0,
+    DEF_DRAWING = 0,
+    __CLASS__ = AnyRefNode,
+  ) = {
   };
-  AnyRefNode T10 = {
-    #include "sharedSegmentalAttributes.any"
-    AnyRefNode T9T10JntNode = {sRel = .Scale(.Data.T10.T9T10JntNode_pos);};
-    AnyRefNode T10T11JntNode = {sRel = .Scale(.Data.T10.T10T11JntNode_pos);};
-    AnyRefNode Left = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = -1;};
-    AnyRefNode Right = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = 1;};
+
+  TrunkSegmentBase T10(
+    DATA = ...Data.unscaled,
+    SPINE = Thorax,
+    LEVEL = T10,
+    CAUDAL_NEIGHBOUR = T11,
+    CRANIAL_NEIGHBOUR = T9,
+    SAG_CORRECTION_FACTOR = ...Data.AlignmentParameters.ThoracicKyphosis.deltaValueRadPerLevel,
+    DEF_SCALING = 0,
+    DEF_CONTACTS = 0,
+    DEF_DRAWING = 0,
+    __CLASS__ = AnyRefNode,
+  ) = {
   };
-  AnyRefNode T9 = {
-    #include "sharedSegmentalAttributes.any"
-    AnyRefNode T8T9JntNode = {sRel = .Scale(.Data.T9.T8T9JntNode_pos);};
-    AnyRefNode T9T10JntNode = {sRel = .Scale(.Data.T9.T9T10JntNode_pos);};
-    AnyRefNode Left = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = -1;};
-    AnyRefNode Right = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = 1;};
+
+  TrunkSegmentBase T9(
+    DATA = ...Data.unscaled,
+    SPINE = Thorax,
+    LEVEL = T9,
+    CAUDAL_NEIGHBOUR = T10,
+    CRANIAL_NEIGHBOUR = T8,
+    SAG_CORRECTION_FACTOR = ...Data.AlignmentParameters.ThoracicKyphosis.deltaValueRadPerLevel,
+    DEF_SCALING = 0,
+    DEF_CONTACTS = 0,
+    DEF_DRAWING = 0,
+    __CLASS__ = AnyRefNode,
+  ) = {
   };
-  AnyRefNode T8 = {
-    #include "sharedSegmentalAttributes.any"
-    AnyRefNode T7T8JntNode = {sRel = .Scale(.Data.T8.T7T8JntNode_pos);};
-    AnyRefNode T8T9JntNode = {sRel = .Scale(.Data.T8.T8T9JntNode_pos);};
-    AnyRefNode Left = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = -1;};
-    AnyRefNode Right = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = 1;};
+
+  TrunkSegmentBase T8(
+    DATA = ...Data.unscaled,
+    SPINE = Thorax,
+    LEVEL = T8,
+    CAUDAL_NEIGHBOUR = T9,
+    CRANIAL_NEIGHBOUR = T7,
+    SAG_CORRECTION_FACTOR = ...Data.AlignmentParameters.ThoracicKyphosis.deltaValueRadPerLevel,
+    DEF_SCALING = 0,
+    DEF_CONTACTS = 0,
+    DEF_DRAWING = 0,
+    __CLASS__ = AnyRefNode,
+  ) = {
   };
-  AnyRefNode T7 = {
-    #include "sharedSegmentalAttributes.any"
-    AnyRefNode T6T7JntNode = {sRel = .Scale(.Data.T7.T6T7JntNode_pos);};
-    AnyRefNode T7T8JntNode = {sRel = .Scale(.Data.T7.T7T8JntNode_pos);};
-    AnyRefNode Left = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = -1;};
-    AnyRefNode Right = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = 1;};
+
+  TrunkSegmentBase T7(
+    DATA = ...Data.unscaled,
+    SPINE = Thorax,
+    LEVEL = T7,
+    CAUDAL_NEIGHBOUR = T8,
+    CRANIAL_NEIGHBOUR = T6,
+    SAG_CORRECTION_FACTOR = ...Data.AlignmentParameters.ThoracicKyphosis.deltaValueRadPerLevel,
+    DEF_SCALING = 0,
+    DEF_CONTACTS = 0,
+    DEF_DRAWING = 0,
+    __CLASS__ = AnyRefNode,
+  ) = {
   };
-  AnyRefNode T6 = {
-    #include "sharedSegmentalAttributes.any"
-    AnyRefNode T6T7JntNode = {sRel = .Scale(.Data.T6.T6T7JntNode_pos);};
-    AnyRefNode T5T6JntNode = {sRel = .Scale(.Data.T6.T5T6JntNode_pos);};
-    AnyRefNode Left = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = -1;};
-    AnyRefNode Right = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = 1;};
+
+  TrunkSegmentBase T6(
+    DATA = ...Data.unscaled,
+    SPINE = Thorax,
+    LEVEL = T6,
+    CAUDAL_NEIGHBOUR = T7,
+    CRANIAL_NEIGHBOUR = T5,
+    SAG_CORRECTION_FACTOR = ...Data.AlignmentParameters.ThoracicKyphosis.deltaValueRadPerLevel,
+    DEF_SCALING = 0,
+    DEF_CONTACTS = 0,
+    DEF_DRAWING = 0,
+    __CLASS__ = AnyRefNode,
+  ) = {
   };
-  AnyRefNode T5 = {
-    #include "sharedSegmentalAttributes.any"
-    AnyRefNode T4T5JntNode = {sRel = .Scale(.Data.T5.T4T5JntNode_pos);};
-    AnyRefNode T5T6JntNode = {sRel = .Scale(.Data.T5.T5T6JntNode_pos);};
-    AnyRefNode Left = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = -1;};
-    AnyRefNode Right = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = 1;};
+
+  TrunkSegmentBase T5(
+    DATA = ...Data.unscaled,
+    SPINE = Thorax,
+    LEVEL = T5,
+    CAUDAL_NEIGHBOUR = T6,
+    CRANIAL_NEIGHBOUR = T4,
+    SAG_CORRECTION_FACTOR = ...Data.AlignmentParameters.ThoracicKyphosis.deltaValueRadPerLevel,
+    DEF_SCALING = 0,
+    DEF_CONTACTS = 0,
+    DEF_DRAWING = 0,
+    __CLASS__ = AnyRefNode,
+  ) = {
   };
-  AnyRefNode T4 = {
-    #include "sharedSegmentalAttributes.any"
-    AnyRefNode T3T4JntNode = {sRel = .Scale(.Data.T4.T3T4JntNode_pos);};
-    AnyRefNode T4T5JntNode = {sRel = .Scale(.Data.T4.T4T5JntNode_pos);};
-    AnyRefNode Left = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = -1;};
-    AnyRefNode Right = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = 1;};
+
+  TrunkSegmentBase T4(
+    DATA = ...Data.unscaled,
+    SPINE = Thorax,
+    LEVEL = T4,
+    CAUDAL_NEIGHBOUR = T5,
+    CRANIAL_NEIGHBOUR = T3,
+    SAG_CORRECTION_FACTOR = ...Data.AlignmentParameters.ThoracicKyphosis.deltaValueRadPerLevel,
+    DEF_SCALING = 0,
+    DEF_CONTACTS = 0,
+    DEF_DRAWING = 0,
+    __CLASS__ = AnyRefNode,
+  ) = {
   };
-  AnyRefNode T3 = {
-    #include "sharedSegmentalAttributes.any"
-    AnyRefNode T3T4JntNode = {sRel = .Scale(.Data.T3.T3T4JntNode_pos);};
-    AnyRefNode T2T3JntNode = {sRel = .Scale(.Data.T3.T2T3JntNode_pos);};
-    AnyRefNode Left = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = -1;};
-    AnyRefNode Right = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = 1;};
+
+  TrunkSegmentBase T3(
+    DATA = ...Data.unscaled,
+    SPINE = Thorax,
+    LEVEL = T3,
+    CAUDAL_NEIGHBOUR = T4,
+    CRANIAL_NEIGHBOUR = T2,
+    SAG_CORRECTION_FACTOR = ...Data.AlignmentParameters.ThoracicKyphosis.deltaValueRadPerLevel,
+    DEF_SCALING = 0,
+    DEF_CONTACTS = 0,
+    DEF_DRAWING = 0,
+    __CLASS__ = AnyRefNode,
+  ) = {
   };
-  AnyRefNode T2 = {
-    #include "sharedSegmentalAttributes.any"
-    AnyRefNode T2T3JntNode = {sRel = .Scale(.Data.T2.T2T3JntNode_pos);};
-    AnyRefNode T1T2JntNode = {sRel = .Scale(.Data.T2.T1T2JntNode_pos);};
-    AnyRefNode Left = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = -1;};
-    AnyRefNode Right = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = 1;};
+
+  TrunkSegmentBase T2(
+    DATA = ...Data.unscaled,
+    SPINE = Thorax,
+    LEVEL = T2,
+    CAUDAL_NEIGHBOUR = T3,
+    CRANIAL_NEIGHBOUR = T1,
+    SAG_CORRECTION_FACTOR = ...Data.AlignmentParameters.ThoracicKyphosis.deltaValueRadPerLevel,
+    DEF_SCALING = 0,
+    DEF_CONTACTS = 0,
+    DEF_DRAWING = 0,
+    __CLASS__ = AnyRefNode,
+  ) = {
   };
-  AnyRefNode T1 = {
-    #include "sharedSegmentalAttributes.any"
+
+  TrunkSegmentBase T1(
+    DATA = ...Data.unscaled,
+    SPINE = Thorax,
+    LEVEL = T1,
+    CAUDAL_NEIGHBOUR = T2,
+    CRANIAL_NEIGHBOUR = C7,
+    SAG_CORRECTION_FACTOR = ...Data.AlignmentParameters.ThoracicKyphosis.deltaValueRadPerLevel,
+    DEF_SCALING = 0,
+    DEF_CONTACTS = 0,
+    DEF_DRAWING = 0,
+    __CLASS__ = AnyRefNode,
+  ) = {
     AnyRefNode &PosturalFrame = AnatomicalFrameTrunk;
-    AnyRefNode T1C7JntNode = {
-      sRel = .Scale(.Data.T1.T1C7JntNode_pos);
-      AnyRefNode RotNode = {
-        ARel = RotMat(
-          0.5*(..SuperiorEndplateAnteriorNode.sRel + ..SuperiorEndplatePosteriorNode.sRel),
-          ..SuperiorEndplateAnteriorNode.sRel,
-          0.5*(..SuperiorEndplateAnteriorNode.sRel + ..SuperiorEndplatePosteriorNode.sRel) + (..SuperiorEndplateNodeL.sRel - ..SuperiorEndplateNodeR.sRel)
-        )*RotMat(pi/2,x);
-      };
-    };
-
-    // Nodes at the anterior and posterior points on the superior endplate
-    AnyRefNode SuperiorEndplateAnteriorNode = {sRel = .Scale(.Data.T1.SuperiorEndplateAnteriorNode_pos);};
-    AnyRefNode SuperiorEndplatePosteriorNode = {sRel = .Scale(.Data.T1.SuperiorEndplatePosteriorNode_pos);};
-
-    // Nodes at the right and left points on the superior endplate
-    AnyRefNode SuperiorEndplateNodeR = {sRel = .Scale(.Data.T1.Right.SuperiorEndplateNode_pos);};
-    AnyRefNode SuperiorEndplateNodeL = {sRel = .Scale(.Data.T1.Left.SuperiorEndplateNode_pos);};
-
-
-    AnyRefNode T1T2JntNode = {sRel = .Scale(.Data.T1.T1T2JntNode_pos);};
-    AnyRefNode Left = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = -1;};
-    AnyRefNode Right = {AnyFunTransform3D& Scale = .Scale; AnyInt Sign = 1;};
   };
 
   AnyRefNode Sternum = {
