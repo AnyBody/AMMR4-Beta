@@ -5,11 +5,34 @@ applyTo: "Application/**/*.any, Tools/Templates/**/*.any"
 
 # Writing AMMR example models
 
-These guidelines apply to AnyScript application/example models (typically under `Application/` and `Tools/Templates/`). The [application.template.any](./application.template.any) file is the reference layout for new models. Do not restructure body model source code under `Body/` to follow this layout; it describes the models that *use* the body model.
+These guidelines apply to AnyScript application/example models (typically under `Application/` and `Tools/Templates/`). The [application.template.any](../../skills/create-application-model/assets/application.template.any) file is the reference layout for new models. Do not restructure body model source code under `Body/` to follow this layout; it describes the models that *use* the body model.
+
+- To create a new model, use the `create-application-model` skill.
+- To convert a legacy model to this layout, use the `restructure-application-model` skill.
+
+## Purpose of application models
+
+Application models are the top-level models users load and run. They contain one or more operations that analyse a
+specific task or scenario and are a starting point for users' own models. Each model should have a clear objective,
+typically one of:
+
+- **Data interfacing** – how to feed user data (motion capture, force plates, …) into the model.
+- **Output analysis** – how to obtain and analyse relevant outputs; the focus is on the method, not specific results.
+- **Implementation** – how to implement a method, e.g. environment modelling or human–environment connections.
+- **Use case** – a complete scenario that shows how a user question can be addressed and the outcomes interpreted.
+
+Design the model for readability by users: user-facing parts first, clear names, and documentation comments that
+explain what to change and what to expect.
+
+### Don'ts
+
+- Do not use `AnyProject` and related classes in application models.
+- Do not edit files under `Body/` to make an application work; use `BM_*` configuration and folder-reference overrides.
+- Do not copy code from `Tools/` into the application; include the tool instead.
 
 ## Using the template
 
-- [application.template.any](./application.template.any) shows the section order, the top-level folders, and how each part is documented. Read it before creating or restructuring a model.
+- [application.template.any](../../skills/create-application-model/assets/application.template.any) shows the section order, the top-level folders, and how each part is documented. Read it before creating or restructuring a model.
 - Comments starting with `// Instructions:` in the template are guidance for the agent only. Follow them, but do not copy them into models.
 - Copy the documentation (`///`, `///^`) and the section banners from the template, and adapt the text to the actual model.
 - Many existing models predate the template. When editing them, keep their structure unless asked to restructure; the legacy variants are noted below.
@@ -39,13 +62,13 @@ Application/Examples/<ModelName>/
 
 Before `Main`, include the library definition: `#include "libdef.any"` (or `"../libdef.any"`) is the first statement. Through the root `libdef.any` (which includes `Body/AAUHuman/HumanModel.defs.any`) it defines the path variables (`<ANYBODY_PATH_AMMR>`, `<ANYBODY_PATH_BODY>`, `<ANYBODY_PATH_MODELUTILS>`, …) used by all later includes. Class templates from AMMR tools that must be defined outside `Main` are included right after it.
 
-Inside `Main`, follow the section order of [application.template.any](./application.template.any). The user-facing parts come first so users can adapt and run the model without reading the mechanics:
+Inside `Main`, follow the section order of [application.template.any](../../skills/create-application-model/assets/application.template.any). The user-facing parts come first so users can adapt and run the model without reading the mechanics:
 
 1. **Parameters** – user-modifiable inputs.
 2. **Operations** – `RunApplication`, the operation the user runs.
 3. **Output** – results and post-processing.
 4. **Model**, split into subsections:
-   1. **Body Model** – `BM_*` configuration followed by `#include "<ANYBODY_PATH_BODY>/HumanModel.any"`.
+   1. **Body Model** – includes in this order: `Model/BodyModelConfiguration.any` (`BM_*` configuration), `Model/Mannequin.any` (if present), and `<ANYBODY_PATH_BODY>/HumanModel.any`.
    2. **Environment** – everything outside the human.
    3. **Model Assembly** – the `Model` folder that combines body model, environment, and their connections.
    4. **Study** – the `AnyBodyStudy` that analyses `Model`.
@@ -97,4 +120,4 @@ Test files in `Tests/Applications/` rely on `Main.RunApplication` and on the stu
 
 ## Minimal skeleton
 
-For a shorter starting point, use [application.minimal.template.any](./application.minimal.template.any). Both templates can be loaded from this folder using [libdef.any](./libdef.any), which points to the repository root. They are structural examples; to run inverse dynamics, add the necessary joints and drivers to the model.
+For a shorter starting point, use [application.minimal.template.any](../../skills/create-application-model/assets/application.minimal.template.any). Both templates can be loaded from their folder using its `libdef.any`, which points to the repository root, and are load-tested by `Tests/.github-instructions/`. They are structural examples; to run inverse dynamics, add the necessary joints and drivers to the model.
