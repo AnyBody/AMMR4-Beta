@@ -1,17 +1,22 @@
-/*
-  Basic Model template for the AMMR Models
-*/
+//  Basic Model template for the AMMR Models
+// Instructions: This template provides a basic structure for AMMR models.
+// Follow the guidelines below to define the main components of your model, including input parameters, human model, environment, model connections, outputs, and study setup.
 
-// libdef files are often included at the top of the file to define library dependencies
+// Instructions: libdef files are often included at the top of the file to define library dependencies
 #include "libdef.any"
 
 
-Main = {
-  ///^ The Main folder is auto generated and required for all AnyScript models
-  ///^ The top section of a model typically begins with an "Input" section - often named "Parameters"
-  ///^ This section is used to define all the input parameters for the model that are intended to be set by the user by modifying the values in the Parameters folder
-  // Instructions: This template provides a basic structure for AMMR models. Follow the guidelines below to define the main components of your model, including input parameters, human model, environment, model connections, outputs, and study setup.
+// Instructions: Each model should have a documentation comment at the beginning describing the model category, it's purpose, inputs, outputs, and model description.
+// All models should have a clear defined description and input.
+// Application/Usecase models are required to have clearly defined outputs.
 
+/// Basic Model template for the AMMR Models
+/// Category: Template (options: Application/Usecase, Tutorial, Research, Beta, Test)
+/// Purpose: Define the main structure of an AMMR model including inputs, outputs, human model, environment, and study setup.
+/// Model description: This model is just a template on how to build a model.
+/// Inputs: User-modifiable parameters defined in the Parameters folder.
+/// Outputs: Results, logs, and visualizations defined in the Output folder.
+Main = {
 
   // ******************************************************
   ///^ # Parameters Section
@@ -33,11 +38,11 @@ Main = {
   //******************************************************
   ///^ # Output Section
   // Instructions: Define all output elements for the model in this section.
-  // Typically organized in a folder called "Output" or similar.
+  // For some models the folder is not required or named "Output".
+  // It may be omitted or replaced with a different name depending on the model structure.
   //******************************************************
 
   /// The Output folder is used to define all output elements such as results, logs, and visualizations.
-  /// For some models the folder is not required or named "Output" - it may be omitted or replaced with a different name depending on the model structure.
   AnyFolder Output = {};
 
 
@@ -63,6 +68,8 @@ Main = {
   ///^ ## Environment Section
   // Instructions: Define all environmental elements for the model in this section.
   // Typically organized in a folder called "Environment" or similar.
+  // The environment folder can be defined in the main file if the contents is entered here.
+  // A self containing environment #include file may also define the folder.
   // --------------------------------
 
   /// The Environment folder is used to define all environmental elements such as ground, obstacles, and other external objects.
