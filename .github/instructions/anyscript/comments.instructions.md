@@ -19,7 +19,6 @@ Therefore, Documentation Comments should be used as much as possible to assist t
 ## Ordinary Code Comments
 
 - Ordinary code comments should be concise and focus on explaining the implementation details of the code.
-- Ordinary code comments should be concise and focus on explaining the implementation details of the code.
 - Use ordinary code comments to clarify complex logic or important decisions within the code.
 - Place ordinary code comments above the code they refer to, rather than at the end of the line, for better readability.
 - Avoid redundant comments; ensure that each comment adds value and clarity to the code.
@@ -132,6 +131,11 @@ All these comments can exists simultaneously and will appear in the generated do
 Include files typically introduce one or more objects in the scope they are included in. These objects should be documented as explained in the sections above. Note that a file included in multiple places will result in musltiple objects being created and also documented accordingly.
 
 An Include File itself can also have a Documentation Comment placed at the top or to indicate special sections. Such Documentation Comments must be scope-fixed, which implies that they will be associated with the object of the scope in which the file is included.
+
+Do not put a pre-fixed `///` comment immediately before an `#include`: an include is not an object and AnyScript rejects
+the comment (`SCR.SCN6`). Use `//` to explain the include, or put a `///^` comment in the enclosing folder to describe
+the section. Keep existing explanatory comments when reorganizing code; only convert a comment to `///` when it
+documents an object for the model user.
 
 An inlcude file can look like this:
 ```{code-block} AnyScriptDoc

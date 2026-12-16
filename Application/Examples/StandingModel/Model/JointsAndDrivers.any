@@ -7,7 +7,7 @@
    AnyKinDriver CenterOfMassDriver = {
      AnyKinMeasure& CoM = ..BodyModel.Interface.CenterOfMass;
      AnyFunConst Position = {
-       Value = Main.Model.CenterOfMassXZ;
+       Value = Main.Parameters.CenterOfMassXZ;
      };
      MeasureOrganizer = {0,2};  // Only the x and z directions
      Reaction.Type = {Off,Off};

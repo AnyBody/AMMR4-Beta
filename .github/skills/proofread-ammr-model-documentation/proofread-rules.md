@@ -1,8 +1,3 @@
----
-description: "Use when only proofreading and polishing an existing AMMR application/model description page under Docs/Applications/ is requested, without adding, removing, or changing information."
-applyTo: "Docs/Applications/**/*.md"
----
-
 # Application model documentation — proofreading only
 
 Use this guidance when the task is limited to improving the wording of an existing page under `Docs/Applications/` by making it clearer, more natural, and easier to read. The goal is to polish the text already present on the page, while allowing small added words or phrasing changes when they improve clarity without changing the underlying meaning.

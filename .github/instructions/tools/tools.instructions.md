@@ -1,5 +1,5 @@
 ---
-description: Instructions for making and maintainingAMMR tools
+description: Instructions for making and maintaining AMMR tools
 applyTo: "Tools/**"
 ---
 
@@ -58,7 +58,7 @@ This type of module is a single include file that contains reusable code or defi
 
 Class Template Modules are modules implemented as one or more class templates, allowing for flexible and reusable code with well-defined interfaces.
 
-- When creating a new Class Template, follow these guidelines and the general guidelines for Class Templates in `.github\instructions\ammr\anyscript-coding\classtemplates.instructions.md`.
+- When creating a new Class Template, follow these guidelines and the general guidelines for Class Templates in [classtemplates.instructions.md](../anyscript/classtemplates.instructions.md).
 - Implement all necessary class templates in a single file. Keep assisting Class Templates in the same file as the main ones to maintain a clear interface and reduce fragmentation.
 - **Naming convention:**
   - The filename is the module name with a `.any` extension and should reflect the main Class Template contained within the file. 
@@ -82,7 +82,7 @@ The external executable code is connected with a function hook object, see the A
 ## Documentation
 
 Guidelines for documenting modules:
-- Document the module script using code comments according to the instructions in `.github\instructions\ammr\anyscript-coding\comments.instructions.md`.
+- Document the module script using code comments according to the instructions in [comments.instructions.md](../anyscript/comments.instructions.md).
 
 - Document the library modules' function with a `readme.md` file. It should contain
   - Introduction including its purpose and general usage

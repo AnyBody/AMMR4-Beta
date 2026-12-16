@@ -1,13 +1,28 @@
 ---
 name: update-ammr-model-documentation
 description: "Update one or more AMMR model description pages under Docs/Applications using the repository documentation rules and verified model sources."
+argument-hint: "Comma-separated model names, e.g. LegPressMachine, Squat"
 disable-model-invocation: true
-argument-hint: "Change TARGET_MODELS below, then run this prompt"
 ---
-Update the AMMR model documentation for each model listed below.
 
-`TARGET_MODELS`: `LegPressMachine`
+# Update AMMR model documentation
 
-Read and follow [docs.instructions.md](../instructions/Application/docs.instructions.md) in full. `TARGET_MODELS` is a comma-separated list of one or more canonical model/application names; treat each entry as canonical and do not guess a different spelling. Process the models one at a time, in the order listed: for each, use the rules to locate its target page and verified model sources, make the smallest necessary documentation change, and validate the result before moving on to the next model.
+Update the model description pages for the models given as arguments (a comma-separated list of canonical
+model/application names). If no models are given, ask for them. Treat each name as canonical; do not guess a
+different spelling.
 
-Important compliance requirement: do not stop after fixing the first obvious error. Before considering a model done, audit the entire edited page for all required link forms and formatting rules, including Markdown links, HTML links, DOI URLs, Sphinx references, `{anylink-file}` entries, and links inside admonitions, figures, footnotes, and code-adjacent prose. Every link must use the required repository syntax and open in a new browser tab where required. If a person is named anywhere in the page or provenance, include a working public profile/contact link when one is available and keep it adjacent to the person’s name. Check the page against the instructions as a whole, not just the specific problem you noticed first. Only declare the model complete after the page passes this full compliance review.
+Read and follow [docs-applications.instructions.md](../../instructions/application/docs-applications.instructions.md) in full.
+
+For each model, one at a time and in the order given:
+
+1. Locate its page under `Docs/Applications/` and its model sources under `Application/` (main file and included files).
+2. Make the smallest necessary documentation change that brings the page in line with the rules and the verified model sources.
+3. Audit the **entire** page, not only the first problem found:
+   - every link form (Markdown, HTML, DOI URLs, Sphinx references, `{anylink-file}`, links in admonitions, figures,
+     footnotes, and code-adjacent prose) uses the required syntax and opens in a new tab where required;
+   - every named person has an adjacent, working public profile link when one is available;
+   - the page passes the "Before finishing" checklist of the rules.
+4. Only then move on to the next model.
+
+After all models are done, build the docs with `pixi run -e docs docs` when the environment is available and fix
+warnings and broken links.
