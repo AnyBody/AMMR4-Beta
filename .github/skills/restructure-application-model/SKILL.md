@@ -27,32 +27,30 @@ Never edit files under `Body/` or `Tools/`. Track progress in [progress.md](./pr
 
 ## 2. Propose the mapping (one approval per model)
 
-Present a table *old location → new section/folder* for every top-level item of `Main`, plus the list of files and
-references that need editing. Ask for one approval of the whole plan, then apply it without asking again per edit.
+Present a table *old location → new section/folder* for every top-level item of `Main`, following the layout in
+[application.instructions.md](../../instructions/application/application.instructions.md) and the documentation rules in
+[comments.instructions.md](../../instructions/anyscript/comments.instructions.md). Include the files and references
+that need editing. Ask for one approval of the whole plan, then apply it without asking again per edit.
 
-Mapping rules:
+Migration-specific checks:
 
-| Section | Rule |
-| --- | --- |
-| Before `Main` | `#include "../libdef.any"` (keep the existing relative path, but use `/`). Class-template includes from `Tools/` stay directly after it. |
-| **Parameters** | `AnyFolder Parameters = { #include "Input/Parameters.any" };` (or `Model/InputParameters.any` etc. – do not move the file). If the included file itself declares `AnyFolder Parameters = {…};`, remove that wrapper so there is exactly one `Main.Parameters`. If the model has no parameters, create the folder anyway with the values a user is expected to change, only if that does not change behaviour; otherwise leave it empty. `DrawSettings.any` (if present) goes in this section, **outside** the `Parameters` folder. |
-| **Operations** | `RunApplication` – either the existing `AnyOperation &RunApplication = …;` or the `#include "…/RunAppSequence.any"` (including model-local copies such as `Model/RunAppSequence.any`), moved from the end of `Main`. |
-| **Output** | Output measures, output files, plots. Omit the section when the model has none. |
-| **Body Model** | `#include` in this order: `Model/BodyModelConfiguration.any`, `Model/Mannequin.any`, `<ANYBODY_PATH_BODY>/HumanModel.any`. |
-| **Environment** | `AnyFolder Environment = { #include "Model/Environment.any" };` at `Main` level. If `Environment.any` declares `AnyFolder Environment` (or `EnvironmentModel`) itself, remove the wrapper. Rename `EnvironmentModel` to `Environment` and update all references. |
-| **Model Assembly** | `AnyFolder Model = { AnyFolder &BodyModel = .HumanModel.BodyModel; AnyFolder &Environment = .Environment; AnyFolder &Mannequin = .HumanModel.Mannequin; /* if used */ AnyFolder Connections = { … }; };`. Rename `ModelEnvironmentConnection` (or similar) to `Connections`. Keep other existing references (e.g. `&DefaultMannequinDrivers`) in `Model`. |
-| **Study** | Leave `AnyBodyStudy Study = {…};` unchanged. |
-
-Banners and documentation:
-
-- Add the `*`/`-` banners with `///^ # …` / `///^ ## …` headings exactly as in the template.
-- Add a one-line `///^` model description at the top of `Main` and a `///` comment above each top-level folder.
-- Never put `///` above an `#include` (load error `SCR.SCN6`); use `//`.
-- Keep existing explanatory comments; convert them to documentation comments only when they describe an object for the user.
+- Keep the existing `libdef.any` relative path (normalize separators to `/`) and leave class-template includes
+  before `Main`.
+- Move existing parameter definitions into `Main.Parameters` without changing values. Preserve a folder declared
+  inside `Parameters.any` when it owns the whole folder; use a wrapper in `Main` when grouping multiple includes.
+  For models with no parameters, add an empty folder rather than moving unrelated values just to fill it.
+- Move the existing `RunApplication` declaration or include to Operations, even when it uses a model-local sequence.
+- Move the existing environment folder to `Main`. Keep its declaration in `Environment.any` when that file owns the
+  whole folder; declare it in `Main` when grouping multiple files such as `Bike1.any` and `Bike2.any`. Do not
+  introduce a nested folder. When renaming `EnvironmentModel` to `Environment`, update its references.
+- Move existing connections into `Model.Connections` (formerly `ModelEnvironmentConnection` or similar); keep
+  other references in `Model`, including `&DefaultMannequinDrivers` when used.
+- Keep the study's contents unchanged and omit the Output section when no output objects exist.
 
 ## 3. Apply
 
-- Move code; do not rewrite it. Keep file names and locations; only remove folder wrappers as described above.
+- Move code; do not rewrite it. Keep file names and locations, and preserve the existing folder declaration when
+  it already yields the intended path under `Main`.
 - Fix **only references that break** because an object moved or was renamed. Prefer short relative references
   (`.`, `..`, `...`) within a section. References to a top-level section from deep inside another section may stay
   or become absolute (`Main.Parameters.X`, `Main.Environment.GlobalRef`); do not create long chains such as

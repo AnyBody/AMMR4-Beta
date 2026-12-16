@@ -89,17 +89,44 @@ Separate the sections with comment banners and a `///^` Markdown heading, as in 
 
 - Use `*` banners with a `#` heading for top-level sections and `-` banners with a `##` heading for subsections.
 - The `///^` headings become part of the `Main` folder's documentation, so they form an outline of the model in the model tree.
+- Add a short `///^` description of the model at the top of `Main`, and document each top-level folder with `///`
+  immediately above its declaration. Use `//`, not `///`, before `#include` statements.
+
+### Folder declarations and include files
+
+Define each folder once, in whichever location makes the model easiest to read:
+
+- When one file implements the whole folder, let that file declare it. For example, include
+  `Model/Environment.any` directly in `Main` if it contains `AnyFolder Environment = { ... };`. Naming the file
+  after the folder makes its purpose clear.
+- When a folder groups several files or has setup that belongs in the main file, declare the folder in `Main`
+  and include the files inside it. For example:
+
+  ```anyscript
+  AnyFolder Environment = {
+    #include "Model/Bike1.any"
+    #include "Model/Bike2.any"
+  };
+  ```
+
+  In this case the included files define the contents, not a second `Environment` folder. This also applies
+  to `Parameters` and `Output`: a single `Parameters.any` may declare `AnyFolder Parameters` itself, or
+  `Main` can declare the folder and include one or more files inside it.
+
+Both approaches must produce the intended `Main.Environment` (or `Main.Parameters`/`Main.Output`) path;
+do not nest a folder inside another folder of the same name. Put the include in the appropriate section,
+regardless of where the folder is declared.
 
 ### Purpose of each section and folder
 
 | Section / folder | Why it exists |
 | ---------------- | ------------- |
-| `Parameters` | Collects every input the user is expected to change (posture, loads, applied forces, …) in one place at the top of the model, so users do not have to search the model to adapt it. Inputs may be split into several folders by category. Older models may not use this concept, may name it `Input`, or may include it from `Input/Parameters.any`. Other folders should reference these values instead of hard-coding numbers. |
-| `RunApplication` | The single operation users run to execute the model in its intended sequence. Placed near the top so it is easy to find. Either reference an operation directly (e.g. `AnyOperation &RunApplication = Study.InverseDynamics;`) or include `<ANYBODY_PATH_MODELUTILS>/Operations/RunAppSequence.any`, which defines an `AnyOperationSequence RunApplication` that also runs muscle calibration. Older models include the run sequence at the end of `Main`. |
+| `Parameters` | Collects every input the user is expected to change (posture, loads, applied forces, …) in one place at the top of the model, so users do not have to search the model to adapt it. Inputs may be split into several folders by category. Declare one `Main.Parameters`, either here or in an included file. Include `DrawSettings.any`, when present, in the Parameters section but outside the `Parameters` folder. Other folders should reference these values instead of hard-coding numbers. Older models may call the folder `Input`. |
+| `RunApplication` | The single operation users run to execute the model in its intended sequence. Placed near the top so it is easy to find. Either reference an operation directly (e.g. `AnyOperation &RunApplication = Study.InverseDynamics;`) or include an operation-sequence file such as `<ANYBODY_PATH_MODELUTILS>/Operations/RunAppSequence.any` or a model-local `Model/RunAppSequence.any`. Older models include the run sequence at the end of `Main`. |
 | `Output` | Collects result-related objects: derived output measures, file outputs, plots, and visualisations. Keeping them separate from the mechanics makes it clear what is computed for post-processing. It may be omitted or named differently in simple models. Older models often omit this folder entirely. |
 | `HumanModel` | Created by `HumanModel.any` from the AMMR source. It holds the body model (`HumanModel.BodyModel`), anthropometrics/scaling, and default mannequin drivers. `BM_*` `#define` statements (usually in `Model/BodyModelConfiguration.any`) must come *before* `HumanModel.any` is included, since they control what the body model builds. Modify it from the application only through `BM_*` configuration and folder-reference overrides, never by editing files under `Body/`. |
-| `Environment` | Holds everything outside the human: global reference frame, ground, seats, tools, machines, and other external segments. Keeping it separate makes it easy to reuse or swap the surroundings. It may be omitted if not needed, or replaced by a descriptively named folder (e.g. `Bike`). Older models place it inside `Model`. |
-| `Model` | Composes the mechanical system that is analysed. It references the body model (`AnyFolder &BodyModel = .HumanModel.BodyModel;`) and the environment (`AnyFolder &Environment = .Environment;`). Joints, drivers, contacts, supports, and ground reaction force prediction connecting them go in the `Connections` subfolder. Older models use a `ModelEnvironmentConnection` subfolder for these connections. |
+| `Environment` | Holds everything outside the human: global reference frame, ground, seats, tools, machines, and other external segments. Declare it at `Main` level, either directly or in an included `Environment.any` file; use a wrapper in `Main` when composing several include files. It may be omitted if not needed, or replaced by a descriptively named folder (e.g. `Bike`). Older models place it inside `Model` or call it `EnvironmentModel`. |
+| `Model` | Composes the mechanical system that is analysed. It references the body model (`AnyFolder &BodyModel = .HumanModel.BodyModel;`) and the environment (`AnyFolder &Environment = .Environment;`) when present. Reference the mannequin (`AnyFolder &Mannequin = .HumanModel.Mannequin;`) when needed, and retain other required references such as `&DefaultMannequinDrivers`. Joints, drivers, contacts, supports, and ground reaction force prediction connecting them go in the `Connections` subfolder. Older models use a `ModelEnvironmentConnection` subfolder for these connections. |
 | `Study` | The `AnyBodyStudy` (or other `AnyStudy`-derived object) that runs the simulation on `Model`, with `AnyFolder &Model = .Model;`, `Gravity`, `tEnd`, and `nStep`. Simple models place a single study named `Study` directly in `Main`. Models with several studies may group them in a `Studies` folder. |
 
 ### Tests

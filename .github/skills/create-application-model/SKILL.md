@@ -40,11 +40,11 @@ before writing files.
 ```text
 Application/<Category>/<ModelName>/
 ├── <ModelName>.main.any            # Entry point, sections as in the template
-├── Input/Parameters.any            # Body of Main.Parameters (no AnyFolder wrapper inside)
+├── Input/Parameters.any            # Defines Main.Parameters, or its contents if wrapped in Main
 └── Model/
     ├── BodyModelConfiguration.any  # BM_* defines
     ├── Mannequin.any               # Posture/initial guess (if needed)
-    ├── Environment.any             # Body of Main.Environment
+    ├── Environment.any             # Defines Main.Environment, or its contents if wrapped in Main
     ├── JointsAndDrivers.any        # Included in Model.Connections
     └── ...                         # Further connection files (Supports.any, GRFPrediction.any, ...)
 ```
@@ -53,11 +53,14 @@ Application/<Category>/<ModelName>/
   do not add a local `libdef.any`). Class-template includes from `Tools/` follow directly after it, before `Main`.
 - Section order inside `Main`: Parameters → Operations → Output → Body Model → Environment → Model Assembly → Study,
   each with the `*`/`-` banner and `///^` heading from the template.
-- `Parameters`: `AnyFolder Parameters = { #include "Input/Parameters.any" };`. Every value a user is expected to
-  change lives here and is referenced from the rest of the model.
+- `Parameters`: include `Input/Parameters.any` in this section. Declare `AnyFolder Parameters` in that file if it
+  implements the whole folder, or wrap the include in `Main` if composing multiple input files. Every value a user
+  is expected to change lives here and is referenced from the rest of the model.
 - Operations: `AnyOperation &RunApplication = Study.InverseDynamics;` for simple models, or
   `#include "<ANYBODY_PATH_MODELUTILS>/Operations/RunAppSequence.any"` when muscle calibration is needed.
 - Omit `Output` only if the model has no output objects.
+- `Environment`: include `Model/Environment.any` directly in `Main` when that file declares and implements the
+  folder. Otherwise declare `AnyFolder Environment` in `Main` and include the environment components inside it.
 - Body Model: `Model/BodyModelConfiguration.any`, `Model/Mannequin.any` (if used), then
   `#include "<ANYBODY_PATH_BODY>/HumanModel.any"`. Start `BodyModelConfiguration.any` like existing examples
   (e.g. `Application/Examples/Squat/Model/BodyModelConfiguration.any`), including the `BM_CONFIG_PLUGIN` lines.

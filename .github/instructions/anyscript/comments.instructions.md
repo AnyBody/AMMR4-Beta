@@ -132,6 +132,11 @@ Include files typically introduce one or more objects in the scope they are incl
 
 An Include File itself can also have a Documentation Comment placed at the top or to indicate special sections. Such Documentation Comments must be scope-fixed, which implies that they will be associated with the object of the scope in which the file is included.
 
+Do not put a pre-fixed `///` comment immediately before an `#include`: an include is not an object and AnyScript rejects
+the comment (`SCR.SCN6`). Use `//` to explain the include, or put a `///^` comment in the enclosing folder to describe
+the section. Keep existing explanatory comments when reorganizing code; only convert a comment to `///` when it
+documents an object for the model user.
+
 An inlcude file can look like this:
 ```{code-block} AnyScriptDoc
 ///^ A scope-fixed Documentation Comment in the top explains the overall purpose for the included code.
