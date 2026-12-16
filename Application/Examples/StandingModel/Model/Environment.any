@@ -1,25 +1,21 @@
-AnyFolder Environment = {
-  //^ Environment files are used to include objects surrounding human,
-  //^ e.g. global reference frame
+//^ Environment files are used to include objects surrounding human,
+//^ e.g. global reference frame
 
-  AnyFixedRefFrame GlobalRef =
-  {
-    AnyDrawRefFrame drw={ScaleXYZ=0.3*{1,1,1};};
+AnyFixedRefFrame GlobalRef =
+{
+  AnyDrawRefFrame drw={ScaleXYZ=0.3*{1,1,1};};
 
-    AnyRefNode RightFootPrint = {
-      //^ Positioning of the right foot.
-      //^ Ground-foot constraints can be excluded with: #define EXCLUDE_FOOT_CONSTRAINTS
-      sRel = HeelPosition;
-      ARel = RotMat({0,0,0}, ToeDirection, {0,10,0});
-      AnyDrawRefFrame drw = {RGB = {0,0.7,0}; ScaleXYZ = 0.1*{1,1,1};};
-    };
+  AnyRefNode RightFootPrint = {
+    // Positioned by Main.Parameters.RightFootPrint
+    sRel = Main.Parameters.RightFootPrint.HeelPosition;
+    ARel = RotMat({0,0,0}, Main.Parameters.RightFootPrint.ToeDirection, {0,10,0});
+    AnyDrawRefFrame drw = {RGB = {0,0.7,0}; ScaleXYZ = 0.1*{1,1,1};};
+  };
 
-    AnyRefNode LeftFootPrint = {
-      //^ Positioning of the right foot.
-      //^ Ground-foot constraints can be excluded with: #define EXCLUDE_FOOT_CONSTRAINTS
-      sRel = HeelPosition;
-      ARel = RotMat({0,0,0}, ToeDirection, {0,10,0});
-      AnyDrawRefFrame drw = {RGB = {0,0.7,0}; ScaleXYZ = 0.1*{1,1,1};};
-    };
+  AnyRefNode LeftFootPrint = {
+    // Positioned by Main.Parameters.LeftFootPrint
+    sRel = Main.Parameters.LeftFootPrint.HeelPosition;
+    ARel = RotMat({0,0,0}, Main.Parameters.LeftFootPrint.ToeDirection, {0,10,0});
+    AnyDrawRefFrame drw = {RGB = {0,0.7,0}; ScaleXYZ = 0.1*{1,1,1};};
   };
 };

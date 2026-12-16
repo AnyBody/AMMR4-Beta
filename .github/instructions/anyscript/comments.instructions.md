@@ -19,7 +19,6 @@ Therefore, Documentation Comments should be used as much as possible to assist t
 ## Ordinary Code Comments
 
 - Ordinary code comments should be concise and focus on explaining the implementation details of the code.
-- Ordinary code comments should be concise and focus on explaining the implementation details of the code.
 - Use ordinary code comments to clarify complex logic or important decisions within the code.
 - Place ordinary code comments above the code they refer to, rather than at the end of the line, for better readability.
 - Avoid redundant comments; ensure that each comment adds value and clarity to the code.

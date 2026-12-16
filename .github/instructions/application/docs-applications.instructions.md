@@ -1,11 +1,11 @@
 ---
-description: "Use when creating or updating AMMR application and model description pages published from Docs/Applications/. Consult matching Application/**/*_notes.md files for suggested improvements."
+description: "Use when creating or updating AMMR application and model description pages published from Docs/Applications/. Consult a matching Application/**/*_notes.md file, if one exists, for suggested improvements."
 applyTo: "Docs/Applications/**/*.md"
 ---
 
 # Application model documentation
 
-Use this guidance for the Markdown model-description pages under `Docs/Applications/`, which are used to build the website. Keep the page concise and factual. The corresponding `Application/**/*_notes.md` file is a list of suggestions for improving the website description; it is not itself published documentation or an authoritative source. Verify suggestions against the current `.any` model files and existing documentation before applying them.
+Use this guidance for the Markdown model-description pages under `Docs/Applications/`, which are used to build the website. Keep the page concise and factual. A corresponding `Application/**/*_notes.md` file, if one exists, is a list of suggestions for improving the website description; it is not itself published documentation or an authoritative source. Verify suggestions against the current `.any` model files and existing documentation before applying them.
 
 ## Page structure
 
@@ -52,7 +52,7 @@ After the front matter:
 	:::
 	```
 
-	If several relevant `.any` files should be listed together, use the same folder-and-bullets format as in [Docs/Applications/Mocap/AnyMocapFeatures.md](Docs/Applications/Mocap/AnyMocapFeatures.md):
+	If several relevant `.any` files should be listed together, use the same folder-and-bullets format as in [Docs/Applications/Mocap/AnyMocapFeatures.md](../../../Docs/Applications/Mocap/AnyMocapFeatures.md):
 
 	```markdown
 	:::{admonition} In Model Repository:
@@ -106,7 +106,7 @@ After the front matter:
 - Choose a title that tells readers what the model is or demonstrates, not only the name of its source folder. Keep the gallery title short while making the page H1 specific.
 - Format model titles in title case, capitalizing the first letter of each word, consistently in the H1, `gallery_title`, and category gallery entry. Preserve established acronyms and technical names.
 - Include the word “model” in a title only when it is needed to make the subject clear. Since the documentation section already establishes that these entries describe models, omit “model” when the title sounds natural and remains unambiguous without it.
-- Read the relevant `.any` files, especially the main entry point, before writing the description. Use the matching `Application/**/*_notes.md` file to identify suggested changes, then verify each suggestion against the model implementation. Include useful details that exist in the `.any` files but are missing from the website page, such as available switches, inputs, outputs, studies, or analysis workflow.
+- Read the relevant `.any` files, especially the main entry point, before writing the description. If a matching `Application/**/*_notes.md` file exists, use it to identify suggested changes, then verify each suggestion against the model implementation. Include useful details that exist in the `.any` files but are missing from the website page, such as available switches, inputs, outputs, studies, or analysis workflow.
 - When you encounter multiline comments in the corresponding `.any` files, read and interpret them in context rather than treating them as text to copy. Identify the model purpose, assumptions, limitations, cause-and-effect relationships, trade-offs, and practical meaning described by the comments. If relevant information is missing from the page, express those conclusions naturally in the most appropriate section of the description, preserving important qualifications without copying irrelevant implementation detail or repeating existing content. Do not infer claims that the comments and model implementation do not support.
 - Keep every factual claim traceable to the current model files, reliable repository documentation, or verified metadata. Do not fill gaps with plausible scenarios or general knowledge: do not invent activities, use cases, user behavior, validation, outputs, performance, or measured outcomes. If a conclusion is only an interpretation, label it clearly as such; otherwise omit it.
 - Add the creator's name and contact information when it is available in the model metadata, notes, documentation, or repository history. If a person is named anywhere in the model description, provenance, or acknowledgments, include a working public profile/contact link such as a LinkedIn, institutional profile, ORCID, or other verified public profile when one is available. Place the link adjacent to the person’s name and do not invent contact details or expose private information; if no reliable contact is available, omit the section.
@@ -132,7 +132,7 @@ After the front matter:
 
 - Verify every file path, image path, AnyLink target, macro, and referenced study exists.
 - Before finishing, audit the entire edited page for every link form, including Markdown links, HTML links, DOI URLs, Sphinx references, `{anylink-file}` entries, and links inside admonitions, figures, footnotes, and code-adjacent prose. Verify that each link is working, uses the required repository syntax, and opens in a new browser tab where required. Do not limit this check to links added or modified during the current edit.
-- Treat the Markdown file under `Docs/Applications/` as the website description being edited. Compare it with the corresponding `.any` files and use the matching `Application/**/*_notes.md` file as a change checklist. Resolve conflicts in favor of the current model implementation and mention unresolved limitations rather than inventing details.
+- Treat the Markdown file under `Docs/Applications/` as the website description being edited. Compare it with the corresponding `.any` files and use the matching `Application/**/*_notes.md` file, if one exists, as a change checklist. Resolve conflicts in favor of the current model implementation and mention unresolved limitations rather than inventing details.
 - Preserve the local category's anchor and formatting pattern.
 - If adding or renaming an application page, update the appropriate `Docs/Applications/<category>/gallery.txt` entry and category index as needed.
 - Check the page at desktop and narrow viewport sizes: figures must fit without unwanted scrolling, captions and labels must remain readable, links must be distinguishable, and lists must render with the same style as neighboring pages.
