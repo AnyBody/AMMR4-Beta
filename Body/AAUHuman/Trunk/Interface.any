@@ -220,102 +220,102 @@ AnyFolder AngularVelocityMeasures = {
   };
 
 
-  //#if (BM_TRUNK_THORACIC_MODEL == _THORACIC_MODEL_RIGID_)
+  #if BM_TRUNK_THORACIC_MODEL == _THORACIC_MODEL_FLEXIBLE_ | BM_TRUNK_THORACIC_MODEL == _THORACIC_MODEL_FLEXIBLE_KINEMATIC_ONLY_
   AnyKinRotational T11T12JntMus =
   {
     Type = RotAxesAngles;
     AngVelOnOff = On;
-    AnyRefFrame &T12Node = ....Trunk.Segments.T12Seg.T11T12JntNode;
-    AnyRefFrame &T11Node = ....Trunk.Segments.T11Seg.T11T12JntNode;
+    AnyRefFrame &T12Node = ....Trunk.Joints.Thorax.T11T12.CaudalNode;
+    AnyRefFrame &T11Node = ....Trunk.Joints.Thorax.T11T12.CranialNode;
   };
 
   AnyKinRotational T10T11JntMus =
   {
     Type = RotAxesAngles;
     AngVelOnOff = On;
-    AnyRefFrame &T11Node = ....Trunk.Segments.T11Seg.T10T11JntNode;
-    AnyRefFrame &T10Node = ....Trunk.Segments.T10Seg.T10T11JntNode;
+    AnyRefFrame &T11Node = ....Trunk.Joints.Thorax.T10T11.CaudalNode;
+    AnyRefFrame &T10Node = ....Trunk.Joints.Thorax.T10T11.CranialNode;
   };
 
   AnyKinRotational T9T10JntMus =
   {
     Type = RotAxesAngles;
     AngVelOnOff = On;
-    AnyRefFrame &T10Node = ....Trunk.Segments.T10Seg.T9T10JntNode;
-    AnyRefFrame &T9Node = ....Trunk.Segments.T9Seg.T9T10JntNode;
+    AnyRefFrame &T10Node = ....Trunk.Joints.Thorax.T9T10.CaudalNode;
+    AnyRefFrame &T9Node = ....Trunk.Joints.Thorax.T9T10.CranialNode;
   };
 
   AnyKinRotational T8T9JntMus =
   {
     Type = RotAxesAngles;
     AngVelOnOff = On;
-    AnyRefFrame &T9Node = ....Trunk.Segments.T9Seg.T8T9JntNode;
-    AnyRefFrame &T8Node = ....Trunk.Segments.T8Seg.T8T9JntNode;
+    AnyRefFrame &T9Node = ....Trunk.Joints.Thorax.T8T9.CaudalNode;
+    AnyRefFrame &T8Node = ....Trunk.Joints.Thorax.T8T9.CranialNode;
   };
 
   AnyKinRotational T7T8JntMus =
   {
     Type = RotAxesAngles;
     AngVelOnOff = On;
-    AnyRefFrame &T8Node = ....Trunk.Segments.T8Seg.T7T8JntNode;
-    AnyRefFrame &T7Node = ....Trunk.Segments.T7Seg.T7T8JntNode;
+    AnyRefFrame &T8Node = ....Trunk.Joints.Thorax.T7T8.CaudalNode;
+    AnyRefFrame &T7Node = ....Trunk.Joints.Thorax.T7T8.CranialNode;
   };
 
   AnyKinRotational T6T7JntMus =
   {
     Type = RotAxesAngles;
     AngVelOnOff = On;
-    AnyRefFrame &T7Node = ....Trunk.Segments.T7Seg.T6T7JntNode;
-    AnyRefFrame &T6Node = ....Trunk.Segments.T6Seg.T6T7JntNode;
+    AnyRefFrame &T7Node = ....Trunk.Joints.Thorax.T6T7.CaudalNode;
+    AnyRefFrame &T6Node = ....Trunk.Joints.Thorax.T6T7.CranialNode;
   };
 
   AnyKinRotational T5T6JntMus =
   {
     Type = RotAxesAngles;
     AngVelOnOff = On;
-    AnyRefFrame &T6Node = ....Trunk.Segments.T6Seg.T5T6JntNode;
-    AnyRefFrame &T5Node = ....Trunk.Segments.T5Seg.T5T6JntNode;
+    AnyRefFrame &T6Node = ....Trunk.Joints.Thorax.T5T6.CaudalNode;
+    AnyRefFrame &T5Node = ....Trunk.Joints.Thorax.T5T6.CranialNode;
   };
 
   AnyKinRotational T4T5JntMus =
   {
     Type = RotAxesAngles;
     AngVelOnOff = On;
-    AnyRefFrame &T5Node = ....Trunk.Segments.T5Seg.T4T5JntNode;
-    AnyRefFrame &T4Node = ....Trunk.Segments.T4Seg.T4T5JntNode;
+    AnyRefFrame &T5Node = ....Trunk.Joints.Thorax.T4T5.CaudalNode;
+    AnyRefFrame &T4Node = ....Trunk.Joints.Thorax.T4T5.CranialNode;
   };
 
   AnyKinRotational T3T4JntMus =
   {
     Type = RotAxesAngles;
     AngVelOnOff = On;
-    AnyRefFrame &T4Node = ....Trunk.Segments.T4Seg.T3T4JntNode;
-    AnyRefFrame &T3Node = ....Trunk.Segments.T3Seg.T3T4JntNode;
+    AnyRefFrame &T4Node = ....Trunk.Joints.Thorax.T3T4.CaudalNode;
+    AnyRefFrame &T3Node = ....Trunk.Joints.Thorax.T3T4.CranialNode;
   };
 
   AnyKinRotational T2T3JntMus =
   {
     Type = RotAxesAngles;
     AngVelOnOff = On;
-    AnyRefFrame &T3Node = ....Trunk.Segments.T3Seg.T2T3JntNode;
-    AnyRefFrame &T2Node = ....Trunk.Segments.T2Seg.T2T3JntNode;
+    AnyRefFrame &T3Node = ....Trunk.Joints.Thorax.T2T3.CaudalNode;
+    AnyRefFrame &T2Node = ....Trunk.Joints.Thorax.T2T3.CranialNode;
   };
 
   AnyKinRotational T1T2JntMus =
   {
     Type = RotAxesAngles;
     AngVelOnOff = On;
-    AnyRefFrame &T2Node = ....Trunk.Segments.T2Seg.T1T2JntNode;
-    AnyRefFrame &T1Node = ....Trunk.Segments.T1Seg.T1T2JntNode;
+    AnyRefFrame &T2Node = ....Trunk.Joints.Thorax.T1T2.CaudalNode;
+    AnyRefFrame &T1Node = ....Trunk.Joints.Thorax.T1T2.CranialNode;
   };
-  //#endif
+  #endif
 
 
   AnyKinRotational T1C7JntMus =
   {
     Type = RotAxesAngles;
     AngVelOnOff = On;
-    AnyRefFrame &T1Node = ....Trunk.Segments.T1Seg.T1C7JntNode;
+    AnyRefFrame &T1Node = ....Trunk.Segments.T1Seg.Superior.ICR.deZee.Postural;
     AnyRefFrame &C7Node = ....Trunk.Segments.C7Seg.T1C7JntNode;
   };
 

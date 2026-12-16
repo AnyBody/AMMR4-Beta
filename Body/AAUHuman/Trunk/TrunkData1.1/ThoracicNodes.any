@@ -5,7 +5,7 @@ AnyFolder Skull = {
   AnyVar HeadHeight = HeadWithoutNeckHeight; ///<The height of the body parts from C7-T1 to ear canal
   AnyVar HeadDepth = 0.2299; ///<distance from most anterior point on the forehead to the most posterior point on the back of the head
   AnyVar HeadWidth = 0.1800; ///<distance from  most lateral point to most medial point on head
-  AnyVar NeckLength = 0.1390; ///<vertical distance from .Segments.ThoraxSeg.T1C7JntNode.sRel to Segments.C1Seg.C1C0JntNode.sRel
+  AnyVar NeckLength = 0.1390; ///<vertical distance from the C7/T1 joint to Segments.C1Seg.C1C0JntNode.sRel
 
   AnyFloat Jii                                     = {181.0,173.0,236.0}/10000;
   AnyFloat sCoM_pos                                = {0.0,0.0,0.0};
@@ -2474,7 +2474,7 @@ AnyFolder T2 = {
 
 AnyFolder T1 = {
   AnyFloat T1T2JntNode_pos = .T2.T1T2JntNode_pos;
-  AnyFloat T1C7JntNode_pos = {0.011, 0.461, 0.0};
+  AnyFloat C7T1JntNode_pos = {0.011, 0.461, 0.0};
   AnyFloat SpinalisL2T1NodeIns_pos =   {-0.039,0.438,0};
   AnyFloat SuperiorEndplateAnteriorNode_pos = {0.022700, 0.456400, 0.000000};
   AnyFloat SuperiorEndplatePosteriorNode_pos = {0.008600, 0.462600, 0.000000};

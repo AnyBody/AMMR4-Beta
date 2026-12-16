@@ -45,30 +45,11 @@ TrunkIVJointSpherical L1L2(
   VERSION = deZee,
 ) =  {};
 
-//TrunkIVJointSpherical T12L1(
-//  CRANIAL_SEG=T12,
-//  CAUDAL_SEG=L1,
-//  TYPE = Postural,
-//  VERSION = deZee,
-//) =  {};
-
-
-AnySphericalJoint T12L1 = {
-  AnyRefNode &CaudalNode = ...Segments.L1Seg.Superior.ICR.deZee.Postural;
-  AnyRefNode &CranialNode = ...Segments.T12Seg.T12L1JntNode;
-  AnyKinRotational rotAnatomical = {
-    AnyRefNode &CaudalNode = ....Segments.L1Seg.Superior.ICR.deZee.Anatomical;
-    AnyRefNode &CranialNode = ....Segments.T12Seg.AnatomicalFrameTrunkScaling; // TEMP. UNTIL THORACIC SPINE IS FIXED
-    Type = RotAxesAngles;
-  };
-  //Joint reaction force transformed to the rotated reference node aligned with the vertebral body.
-  AnyForceMomentMeasure2 ReactionForceRotated = {
-    RefPoint = &.CaudalNode;
-    IncludeForces = {&.Constraints.Reaction};
-    IncludeSegments = {&....Segments.L1Seg};
-    AnyFloat Flocal = -F * ....Segments.L1Seg.Superior.ICR.deZee.Anatomical.Axes;
-  };
-};
+TrunkIVJointSpherical T12L1(
+  CRANIAL_SEG = T12,
+  CAUDAL_SEG = L1,
+  VERSION = deZee
+) = {};
 
 #if BM_TRUNK_LUMBAR_RHYTHM != OFF
 
