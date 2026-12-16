@@ -1,5 +1,7 @@
 #if BM_TRUNK_THORACIC_MODEL != _THORACIC_MODEL_RIGID_
 
+  AnySphericalJoint &T12L1 = .Lumbar.T12L1;
+
   TrunkIVJointSpherical T11T12(
     CRANIAL_SEG = T11,
     CAUDAL_SEG = T12,

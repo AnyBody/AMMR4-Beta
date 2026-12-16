@@ -24,8 +24,10 @@ thoracic joints use `deZee.Postural`. For example, the T11/T12 joint uses
 The original thoracic joint and superior-endplate nodes at the root of each
 vertebra have been replaced by these nested paths. Update references to
 `TnSeg.TmTnJntNode` or `TnSeg.SuperiorEndplate*` accordingly. The T12/L1
-joint also uses the T12 inferior ICR; C7/T1 uses the T1 superior ICR while
-retaining the existing cervical-side node.
+joint also uses the T12 inferior ICR. In flexible models,
+`Joints.Thorax.T12L1` refers to the same joint as `Joints.Lumbar.T12L1`.
+C7/T1 uses the T1 superior ICR while retaining the existing cervical-side
+node.
 
 `Trunk.Data.AlignmentParameters.ThoracicKyphosis.userValue` specifies the
 angle in degrees between the T1 superior and T12 inferior anatomical

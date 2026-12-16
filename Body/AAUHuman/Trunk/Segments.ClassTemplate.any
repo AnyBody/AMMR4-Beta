@@ -17,16 +17,9 @@ SAG_CORRECTION_FACTOR,
 __CLASS__ = AnySeg
 ){
   #if __CLASS__ == AnySeg
-  #if SPINE == Thorax & CAUDAL_NEIGHBOUR == L1
-  AnySphericalJoint &CaudalJoint = ..Joints.Lumbar.LEVEL##CAUDAL_NEIGHBOUR;
-  #else
-  AnySphericalJoint &CaudalJoint = ..Joints.SPINE.LEVEL##CAUDAL_NEIGHBOUR;
-  #endif
-  AnyRefNode &CaudalJointNode = CaudalJoint.CaudalNode;
-  AnyVec3 CranialJointPosition = CaudalJoint.CranialNode.sRel;
-
-  r0 ??= CaudalJointNode.sRel * .CAUDAL_NEIGHBOUR##Seg.Axes0'
-          + .CAUDAL_NEIGHBOUR##Seg.r0 - CranialJointPosition * Axes0';
+  r0 ??= ..Joints.SPINE.LEVEL##CAUDAL_NEIGHBOUR.CaudalNode.sRel * .CAUDAL_NEIGHBOUR##Seg.Axes0'
+          + .CAUDAL_NEIGHBOUR##Seg.r0
+          - ..Joints.SPINE.LEVEL##CAUDAL_NEIGHBOUR.CranialNode.sRel * Axes0';
   #endif
   
   #if SPINE == Thorax
@@ -35,7 +28,6 @@ __CLASS__ = AnySeg
   AnyFolder &Data = DATA.ModelParameters.LEVEL;
   #endif
   AnyFolder &ModelParameters = DATA.ModelParameters;
-  AnyFolder &StdParameters = DATA.StandardParameters;
   
   /// Superior endplate landmarks and joint centers
   AnyRefNode Superior = {
@@ -210,7 +202,7 @@ __CLASS__ = AnySeg
   AnyInertiaMatrix InertiaObject = {
     Mass ??= 0; // should be overwritten
     BodyMassCorrectionCompatibility massCorrection() = {
-      DensityTheoretical = ..StdParameters.SPINE.LEVEL##Mass;
+      DensityTheoretical = ..DATA.StandardParameters.SPINE.LEVEL##Mass;
     };
     Jii = {0.001,0.001,0.001};
     #if SPINE == Thorax
@@ -235,7 +227,7 @@ __CLASS__ = AnySeg
   AnyRefNode Right = {AnyFunTransform3D &Scale = .Scale; AnyMat33 Mirror = {{1,0,0},{0,1,0},{0,0,1}}; AnyVar Sign = 1;}; ///< Right-side attachment container
   AnyRefNode Left = {AnyFunTransform3D &Scale = .Scale; AnyMat33 Mirror = {{1,0,0},{0,1,0},{0,0,-1}}; AnyVar Sign = -1;}; ///< Left-side attachment container
   
-  #if DEF_CONTACTS == 1
+  #if SPINE == Lumbar & DEF_CONTACTS != 0
   #if CRANIAL_NEIGHBOUR != None
   AnyRefNode MidPoint = {sRel = (.Superior.Endplate.AnatomicalFrame.sRel+.Inferior.Endplate.AnatomicalFrame.sRel)*0.5;}; ///< Midpoint of the superior and inferior endplate frames
   AnyRefNode &SupportNode = MidPoint; ///< Support node at the endplate midpoint
