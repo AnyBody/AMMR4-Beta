@@ -1,4 +1,9 @@
 # -- Project information -----------------------------------------------------
+import multiprocessing
+# Python 3.14 no longer defaults to "fork" on POSIX, which Sphinx's parallel build relies on.
+# Windows has no "fork" (and Sphinx builds serially there), so only force it where it exists.
+if "fork" in multiprocessing.get_all_start_methods():
+    multiprocessing.set_start_method("fork", force=True)
 import os
 import re
 import subprocess
@@ -382,7 +387,8 @@ generate_class_template_docs.run_all()
 # Browser-like strings are currently challenged by host anti-bot rules.
 user_agent = "Sphinx/9.1.0"
 # Zenodo and some other sites can be slow to respond, so increase the timeout for linkcheck.
-linkcheck_timeout = 45
+linkcheck_timeout = 30
+linkcheck_retries = 2
 
 
 linkcheck_ignore = [
@@ -395,6 +401,8 @@ linkcheck_ignore = [
     "https://dx.doi.org/10.1002/jor.20255",  # wiley.com prevents the linkcheck
     "https://doi.org/10.1016/j.clinbiomech.2006.10.003",  # clinbiomech.com prevents the linkcheck
     "https://doi.org/10.1002/jor.25267",  # wiley.com prevents the linkcheck
+    "https://grabcad.com/",  # grabcad.com prevents the linkcheck
+    r"https://vbn\.aau\.dk/.*",  # Cloudflare challenges automated link checks
     "https://web.archive.org*",  # web.archive.org is currently down due to hacking atacks
     "https://doi.org/10.5281/zenodo.17043944", # version not released yet
 ]
