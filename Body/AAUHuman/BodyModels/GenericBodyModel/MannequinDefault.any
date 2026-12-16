@@ -51,6 +51,8 @@ AnyFolder Mannequin =
     AnyVar T1SkullRotation ??= DesignVar(0);
 
     AnyVar NeckExtension ??= DesignVar(T1SkullExtension);
+    // Positive NeckFlexion is the negative of the legacy extension control.
+    AnyVar NeckFlexion ??= DesignVar(-NeckExtension);
     AnyVar NeckLateralBending ??= DesignVar(T1SkullLateralBending); // not used when neck is switched off
     AnyVar NeckRotation ??= DesignVar(T1SkullRotation);             // not used when neck is switched off
 
@@ -396,6 +398,7 @@ AnyFolder Mannequin =
     AnyVar T1SkullRotation ??= DesignVar(0);
 
     AnyVar NeckExtension ??= DesignVar(T1SkullExtension);
+    AnyVar NeckFlexion ??= DesignVar(-NeckExtension);
     AnyVar NeckLateralBending ??= DesignVar(T1SkullLateralBending); // not used when neck is switched off
     AnyVar NeckRotation ??= DesignVar(T1SkullRotation);             // not used when neck is switched off
 

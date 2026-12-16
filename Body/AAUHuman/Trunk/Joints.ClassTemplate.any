@@ -38,4 +38,26 @@
 
 };
 
+/// Cervical disc rotations use joint nodes, ordered for positive flexion.
+#class_template TrunkCervicalJoint(
+  CAUDAL_ROT_NODE,
+  CRANIAL_ROT_NODE,
+  REACTION_FRAME,
+  REACTION_SEGMENT,
+  __CLASS__ = AnySphericalJoint
+){
+  AnyKinRotational rotAnatomical = {
+    AnyRefNode &CranialNode = CRANIAL_ROT_NODE;
+    AnyRefNode &CaudalNode = CAUDAL_ROT_NODE;
+    Type = RotAxesAngles;
+  };
+
+  AnyForceMomentMeasure2 ReactionForceRotated = {
+    RefPoint = &REACTION_FRAME;
+    IncludeForces = {&.Constraints.Reaction};
+    IncludeSegments = {&REACTION_SEGMENT};
+    AnyFloat Flocal = -F * REACTION_FRAME.Axes;
+  };
+};
+
 #endif
