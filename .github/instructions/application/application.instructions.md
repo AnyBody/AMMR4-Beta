@@ -5,10 +5,10 @@ applyTo: "Application/**/*.any, Tools/Templates/**/*.any"
 
 # Writing AMMR example models
 
-These guidelines apply to AnyScript application/example models (typically under `Application/` and `Tools/Templates/`). The [application.template.any](../../skills/create-application-model/assets/application.template.any) file is the reference layout for new models. Do not restructure body model source code under `Body/` to follow this layout; it describes the models that *use* the body model.
+These guidelines apply to AnyScript application/example models (typically under `Application/` and `Tools/Templates/`). The [application.template.any](../../skills/ammr-app-create/assets/application.template.any) file is the reference layout for new models. Do not restructure body model source code under `Body/` to follow this layout; it describes the models that *use* the body model.
 
-- To create a new model, use the `create-application-model` skill.
-- To convert a legacy model to this layout, use the `restructure-application-model` skill.
+- To create a new model, use the `ammr-app-create` skill.
+- To convert a legacy model to this layout, use the `ammr-app-update` skill.
 
 ## Purpose of application models
 
@@ -32,7 +32,7 @@ explain what to change and what to expect.
 
 ## Using the template
 
-- [application.template.any](../../skills/create-application-model/assets/application.template.any) shows the section order, the top-level folders, and how each part is documented. Read it before creating or restructuring a model.
+- [application.template.any](../../skills/ammr-app-create/assets/application.template.any) shows the section order, the top-level folders, and how each part is documented. Read it before creating or restructuring a model.
 - Comments starting with `// Instructions:` in the template are guidance for the agent only. Follow them, but do not copy them into models.
 - Copy the documentation (`///`, `///^`) and the section banners from the template, and adapt the text to the actual model.
 - Many existing models predate the template. When editing them, keep their structure unless asked to restructure; the legacy variants are noted below.
@@ -62,7 +62,7 @@ Application/Examples/<ModelName>/
 
 Before `Main`, include the library definition: `#include "libdef.any"` (or `"../libdef.any"`) is the first statement. Through the root `libdef.any` (which includes `Body/AAUHuman/HumanModel.defs.any`) it defines the path variables (`<ANYBODY_PATH_AMMR>`, `<ANYBODY_PATH_BODY>`, `<ANYBODY_PATH_MODELUTILS>`, …) used by all later includes. Class templates from AMMR tools that must be defined outside `Main` are included right after it.
 
-Inside `Main`, follow the section order of [application.template.any](../../skills/create-application-model/assets/application.template.any). The user-facing parts come first so users can adapt and run the model without reading the mechanics:
+Inside `Main`, follow the section order of [application.template.any](../../skills/ammr-app-create/assets/application.template.any). The user-facing parts come first so users can adapt and run the model without reading the mechanics:
 
 1. **Parameters** – user-modifiable inputs.
 2. **Operations** – `RunApplication`, the operation the user runs.
@@ -147,4 +147,4 @@ Test files in `Tests/Applications/` rely on `Main.RunApplication` and on the stu
 
 ## Minimal skeleton
 
-For a shorter starting point, use [application.minimal.template.any](../../skills/create-application-model/assets/application.minimal.template.any). Both templates can be loaded from their folder using its `libdef.any`, which points to the repository root, and are load-tested by `Tests/.github-instructions/`. They are structural examples; to run inverse dynamics, add the necessary joints and drivers to the model.
+For a shorter starting point, use [application.minimal.template.any](../../skills/ammr-app-create/assets/application.minimal.template.any). Both templates can be loaded from their folder using its `libdef.any`, which points to the repository root, and are load-tested by `Tests/.github-instructions/`. They are structural examples; to run inverse dynamics, add the necessary joints and drivers to the model.

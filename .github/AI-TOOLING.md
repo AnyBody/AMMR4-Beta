@@ -43,12 +43,12 @@ Audience: **U** = useful for AMMR users (publishable), **M** = AMMR maintainers 
 
 | Skill | Audience | Status |
 | --- | --- | --- |
-| `create-application-model` | U | First version (assets: application templates, load-tested by `Tests/.github-instructions/`) |
-| `load-and-test-model` | U/M | Ready (`scripts/load_model.py`) |
-| `restructure-application-model` | M | Temporary – one-time migration; progress in `progress.md` |
-| `update-ammr-model-documentation` | M | Ready |
-| `proofread-ammr-model-documentation` | M | Ready |
-| `prepare-release` | M | Ready (manual only) |
+| `ammr-app-create` | U | First version (assets: application templates, load-tested by `Tests/.github-instructions/`) |
+| `ammr-run-model` | U/M | Ready (`scripts/load_model.py`) |
+| `ammr-app-update` | M | Temporary – one-time migration; progress in `progress.md` |
+| `ammr-docs-update` | M | Ready |
+| `ammr-docs-proofread` | M | Ready |
+| `ammr-prep-release` | M | Ready (manual only) |
 
 ### Agents
 

@@ -1,5 +1,5 @@
 ---
-name: prepare-release
+name: ammr-prep-release
 description: "Prepare a release of the AnyBody Managed Model Repository (AMMR): bump AMMR.version.any, update CHANGELOG.md, update the AnyBody version used in CI, tag, and draft the GitHub release. Maintainer-only."
 argument-hint: "New AMMR version, e.g. 4.1.0, and the associated AnyBody (AMS) version"
 disable-model-invocation: true

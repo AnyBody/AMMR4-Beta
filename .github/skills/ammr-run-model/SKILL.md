@@ -1,5 +1,5 @@
 ---
-name: load-and-test-model
+name: ammr-run-model
 description: "Load an AnyScript model or run its operations/tests with AnyBodyCon to verify that AMMR .any changes work. Use after creating, restructuring, or editing an application, tool, or body-model file, or when asked to load-test or run-test a model."
 argument-hint: "Path to a .main.any or test_*.any file"
 ---
@@ -17,7 +17,7 @@ Use this skill to verify AnyScript changes. Never claim a model works without lo
 ## 1. Load a model (fast structural check)
 
 ```powershell
-pixi run -e test python .github/skills/load-and-test-model/scripts/load_model.py <path/to/Model.main.any>
+pixi run -e test python .github/skills/ammr-run-model/scripts/load_model.py <path/to/Model.main.any>
 ```
 
 Prints `OK` or the AnyBody errors (with file and line) and exits non-zero on failure. On failure it also prints the
@@ -28,7 +28,7 @@ temporary folder with the full AnyBody log.
 Append operations to run after loading, for example the model's main operation:
 
 ```powershell
-pixi run -e test python .github/skills/load-and-test-model/scripts/load_model.py <path/to/Model.main.any> Main.RunApplication
+pixi run -e test python .github/skills/ammr-run-model/scripts/load_model.py <path/to/Model.main.any> Main.RunApplication
 ```
 
 Inverse dynamics on a full-body model can take minutes; run it in the background and wait for completion.

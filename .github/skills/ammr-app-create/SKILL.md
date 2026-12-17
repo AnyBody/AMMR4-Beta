@@ -1,5 +1,5 @@
 ---
-name: create-application-model
+name: ammr-app-create
 description: "Create a new AMMR application/example model (.main.any with Parameters, Operations, Output, Body Model, Environment, Model Assembly and Study sections) from the standard template, including its test file and optional documentation page. Use when asked to create, scaffold, or start a new application, example, or demo model."
 argument-hint: "Model name and a short description of what it should demonstrate"
 ---
@@ -90,7 +90,7 @@ Main =
 
 ## 4. Verify
 
-Use the `load-and-test-model` skill:
+Use the `ammr-run-model` skill:
 
 1. Load the main file. Fix all errors.
 2. Run `Main.RunApplication` (or the test file). If kinematics fail, fix joints/drivers before finishing; do not leave

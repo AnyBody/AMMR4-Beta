@@ -1,7 +1,7 @@
 """Load an AnyScript model with AnyBodyCon and optionally run operations.
 
 Usage (from the repository root):
-    pixi run -e test python .github/skills/load-and-test-model/scripts/load_model.py <main.any> [operation ...]
+    pixi run -e test python .github/skills/ammr-run-model/scripts/load_model.py <main.any> [operation ...]
 
 Example:
     ... load_model.py Application/Examples/Squat/Squat.main.any Main.RunApplication

@@ -1,5 +1,5 @@
 ---
-name: proofread-ammr-model-documentation
+name: ammr-docs-proofread
 description: "Correct grammar, spelling, and flow of one or more AMMR model description pages under Docs/Applications without changing information. Use only when a proofreading-only pass is requested."
 argument-hint: "Comma-separated model names, e.g. FreePosture, Squat"
 disable-model-invocation: true

@@ -34,11 +34,11 @@ AnyScript (`.any`) for the AnyBody Modeling System (AMS). It is distributed in t
 
 - Coding conventions load automatically from `.github/instructions/**` for matching paths
   (AnyScript comments and style, class templates, applications, body, tools, tests, docs).
-- Task workflows are skills in `.github/skills/`: `create-application-model`, `restructure-application-model`,
-  `load-and-test-model`, `update-ammr-model-documentation`, `proofread-ammr-model-documentation`, `prepare-release`.
+- Task workflows are skills in `.github/skills/`: `ammr-app-create`, `ammr-app-update`,
+  `ammr-run-model`, `ammr-docs-update`, `ammr-docs-proofread`, `ammr-prep-release`.
 
 ## General rules
 
 - Use `/` as path separator in `#include` and `#path` statements.
 - Prefer the AMMR path variables over long relative paths when referring to `Body/` or `Tools/`.
-- Verify AnyScript changes by loading the model (see the `load-and-test-model` skill); do not assume a model loads.
+- Verify AnyScript changes by loading the model (see the `ammr-run-model` skill); do not assume a model loads.

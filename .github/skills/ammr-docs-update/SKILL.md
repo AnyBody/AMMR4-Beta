@@ -1,5 +1,5 @@
 ---
-name: update-ammr-model-documentation
+name: ammr-docs-update
 description: "Update one or more AMMR model description pages under Docs/Applications using the repository documentation rules and verified model sources."
 argument-hint: "Comma-separated model names, e.g. LegPressMachine, Squat"
 disable-model-invocation: true

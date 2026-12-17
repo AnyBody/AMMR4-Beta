@@ -2,7 +2,7 @@
 
 One-time migration of application models to the standard layout. Update the status when a model is done
 (`todo` → `in progress` → `done`), and add notes for anything left unresolved. `done (review)` models were
-restructured before the `restructure-application-model` skill existed and should be checked against it.
+restructured before the `ammr-app-update` skill existed and should be checked against it.
 
 Regenerate the list (e.g. after adding models) by scanning `Application/**/*.main.any`; keep existing statuses.
 

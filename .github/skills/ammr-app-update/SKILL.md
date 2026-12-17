@@ -1,5 +1,5 @@
 ---
-name: restructure-application-model
+name: ammr-app-update
 description: "Restructure one existing (legacy) AMMR application model into the standard section layout (Parameters, Operations, Output, Body Model, Environment, Model Assembly, Study) without changing its behaviour. Use for the one-time migration of models under Application/ to the new template layout."
 argument-hint: "Path to the model's .main.any file"
 ---
@@ -8,7 +8,7 @@ argument-hint: "Path to the model's .main.any file"
 
 Converts **one** model per run to the layout in
 [application.instructions.md](../../instructions/application/application.instructions.md) and
-[application.template.any](../create-application-model/assets/application.template.any).
+[application.template.any](../ammr-app-create/assets/application.template.any).
 The goal is a pure structural refactoring: the model must load and give the same results as before.
 Also follow the [comments](../../instructions/anyscript/comments.instructions.md) and
 [style](../../instructions/anyscript/style.instructions.md) instructions for the lines you touch.
@@ -18,7 +18,7 @@ Never edit files under `Body/` or `Tools/`. Track progress in [progress.md](./pr
 ## 1. Baseline
 
 1. Read the main file and every file it includes from the model folder.
-2. Use the `load-and-test-model` skill to load the model and run `Main.RunApplication`. Dump one or two key results,
+2. Use the `ammr-run-model` skill to load the model and run `Main.RunApplication`. Dump one or two key results,
    typically `Main.Study.Output.MaxMuscleActivity`. Record the result (or the pre-existing error).
    Long runs: run in the background and continue with step 2 meanwhile.
 3. Find everything that refers to this model's objects from outside the model folder:
