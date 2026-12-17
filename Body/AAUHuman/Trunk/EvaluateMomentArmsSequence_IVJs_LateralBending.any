@@ -794,7 +794,7 @@ Trunk = {
     };
   };
   
-  AnyFolder T1C7LateralBending={   
+  AnyFolder C7T1LateralBending={
     // Change the following variables to adjust the moment arm study
     AnyVector RangeOfMotion ??= DesignVar({-5,5});
     
@@ -803,39 +803,39 @@ Trunk = {
     AnyFolder &TrunkHumanInterfaceRef = ...BodyModel.Interface.Trunk;
     #include "EvaluateMomentArmsStudy_IVJs.any"
     #include "IncludeArms_In_MomentArmStudy.any"
-    AnyString OutputFileName = "MomentArms_Trunk_T1C7LateralBending";
+    AnyString OutputFileName = "MomentArms_Trunk_C7T1LateralBending";
     Model.Drivers = {
       AnyKinEqSimpleDriver TrunkDriver= {
         AnyKinMeasure& TrunkMeasure = ....Measure_Spine;
         DriverPos = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          ...RangeOfMotion[0],0,0, //T1C7
-          0,0,0, //C7C6
-          0,0,0, //C6C5
-          0,0,0, //C5C4
-          0,0,0, //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          ...RangeOfMotion[0],0,0, //C7T1
+          0,0,0, //C6C7
+          0,0,0, //C5C6
+          0,0,0, //C4C5
+          0,0,0, //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;
         DriverVel = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          ...RangeOfMotion[1]-...RangeOfMotion[0],0,0, //T1C7
-          0,0,0, //C7C6
-          0,0,0, //C6C5
-          0,0,0, //C5C4
-          0,0,0, //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          ...RangeOfMotion[1]-...RangeOfMotion[0],0,0, //C7T1
+          0,0,0, //C6C7
+          0,0,0, //C5C6
+          0,0,0, //C4C5
+          0,0,0, //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;  
       };
     };
   };
   
-  AnyFolder C7C6LateralBending={   
+  AnyFolder C6C7LateralBending={
     // Change the following variables to adjust the moment arm study
     AnyVector RangeOfMotion ??= DesignVar({-5,5});
     
@@ -844,39 +844,39 @@ Trunk = {
     AnyFolder &TrunkHumanInterfaceRef = ...BodyModel.Interface.Trunk;
     #include "EvaluateMomentArmsStudy_IVJs.any"
     #include "IncludeArms_In_MomentArmStudy.any"
-    AnyString OutputFileName = "MomentArms_Trunk_C7C6LateralBending";
+    AnyString OutputFileName = "MomentArms_Trunk_C6C7LateralBending";
     Model.Drivers = {
       AnyKinEqSimpleDriver TrunkDriver= {
         AnyKinMeasure& TrunkMeasure = ....Measure_Spine;
         DriverPos = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          ...RangeOfMotion[0],0,0, //C7C6
-          0,0,0, //C6C5
-          0,0,0, //C5C4
-          0,0,0, //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,0, //C7T1
+          ...RangeOfMotion[0],0,0, //C6C7
+          0,0,0, //C5C6
+          0,0,0, //C4C5
+          0,0,0, //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;
         DriverVel = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          ...RangeOfMotion[1]-...RangeOfMotion[0],0,0, //C7C6
-          0,0,0, //C6C5
-          0,0,0, //C5C4
-          0,0,0, //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,0, //C7T1
+          ...RangeOfMotion[1]-...RangeOfMotion[0],0,0, //C6C7
+          0,0,0, //C5C6
+          0,0,0, //C4C5
+          0,0,0, //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;  
       };
     };
   };
 
-  AnyFolder C6C5LateralBending={   
+  AnyFolder C5C6LateralBending={
     // Change the following variables to adjust the moment arm study
     AnyVector RangeOfMotion ??= DesignVar({-5,5});
     
@@ -885,39 +885,39 @@ Trunk = {
     AnyFolder &TrunkHumanInterfaceRef = ...BodyModel.Interface.Trunk;
     #include "EvaluateMomentArmsStudy_IVJs.any"
     #include "IncludeArms_In_MomentArmStudy.any"
-    AnyString OutputFileName = "MomentArms_Trunk_C6C5LateralBending";
+    AnyString OutputFileName = "MomentArms_Trunk_C5C6LateralBending";
     Model.Drivers = {
       AnyKinEqSimpleDriver TrunkDriver= {
         AnyKinMeasure& TrunkMeasure = ....Measure_Spine;
         DriverPos = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          0,0,0, //C7C6
-          ...RangeOfMotion[0],0,0, //C6C5
-          0,0,0, //C5C4
-          0,0,0, //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,0, //C7T1
+          0,0,0, //C6C7
+          ...RangeOfMotion[0],0,0, //C5C6
+          0,0,0, //C4C5
+          0,0,0, //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;
         DriverVel = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          0,0,0, //C7C6
-          ...RangeOfMotion[1]-...RangeOfMotion[0],0,0, //C6C5
-          0,0,0, //C5C4
-          0,0,0, //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,0, //C7T1
+          0,0,0, //C6C7
+          ...RangeOfMotion[1]-...RangeOfMotion[0],0,0, //C5C6
+          0,0,0, //C4C5
+          0,0,0, //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;  
       };
     };
   };
 
-  AnyFolder C5C4LateralBending={   
+  AnyFolder C4C5LateralBending={
     // Change the following variables to adjust the moment arm study
     AnyVector RangeOfMotion ??= DesignVar({-5,5});
     
@@ -926,39 +926,39 @@ Trunk = {
     AnyFolder &TrunkHumanInterfaceRef = ...BodyModel.Interface.Trunk;
     #include "EvaluateMomentArmsStudy_IVJs.any"
     #include "IncludeArms_In_MomentArmStudy.any"
-    AnyString OutputFileName = "MomentArms_Trunk_C5C4LateralBending";
+    AnyString OutputFileName = "MomentArms_Trunk_C4C5LateralBending";
     Model.Drivers = {
       AnyKinEqSimpleDriver TrunkDriver= {
         AnyKinMeasure& TrunkMeasure = ....Measure_Spine;
         DriverPos = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          0,0,0, //C7C6
-          0,0,0, //C6C5
-          ...RangeOfMotion[0],0,0, //C5C4
-          0,0,0, //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,0, //C7T1
+          0,0,0, //C6C7
+          0,0,0, //C5C6
+          ...RangeOfMotion[0],0,0, //C4C5
+          0,0,0, //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;
         DriverVel = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          0,0,0, //C7C6
-          0,0,0, //C6C5
-          ...RangeOfMotion[1]-...RangeOfMotion[0],0,0, //C5C4
-          0,0,0, //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,0, //C7T1
+          0,0,0, //C6C7
+          0,0,0, //C5C6
+          ...RangeOfMotion[1]-...RangeOfMotion[0],0,0, //C4C5
+          0,0,0, //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;  
       };
     };
   };
 
-  AnyFolder C4C3LateralBending={   
+  AnyFolder C3C4LateralBending={
     // Change the following variables to adjust the moment arm study
     AnyVector RangeOfMotion ??= DesignVar({-5,5});
     
@@ -967,39 +967,39 @@ Trunk = {
     AnyFolder &TrunkHumanInterfaceRef = ...BodyModel.Interface.Trunk;
     #include "EvaluateMomentArmsStudy_IVJs.any"
     #include "IncludeArms_In_MomentArmStudy.any"
-    AnyString OutputFileName = "MomentArms_Trunk_C4C3LateralBending";
+    AnyString OutputFileName = "MomentArms_Trunk_C3C4LateralBending";
     Model.Drivers = {
       AnyKinEqSimpleDriver TrunkDriver= {
         AnyKinMeasure& TrunkMeasure = ....Measure_Spine;
         DriverPos = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          0,0,0, //C7C6
-          0,0,0, //C6C5
-          0,0,0, //C5C4
-          ...RangeOfMotion[0],0,0, //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,0, //C7T1
+          0,0,0, //C6C7
+          0,0,0, //C5C6
+          0,0,0, //C4C5
+          ...RangeOfMotion[0],0,0, //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;
         DriverVel = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          0,0,0, //C7C6
-          0,0,0, //C6C5
-          0,0,0, //C5C4
-          ...RangeOfMotion[1]-...RangeOfMotion[0],0,0, //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,0, //C7T1
+          0,0,0, //C6C7
+          0,0,0, //C5C6
+          0,0,0, //C4C5
+          ...RangeOfMotion[1]-...RangeOfMotion[0],0,0, //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;  
       };
     };
   };
 
-  AnyFolder C3C2LateralBending={   
+  AnyFolder C2C3LateralBending={
     // Change the following variables to adjust the moment arm study
     AnyVector RangeOfMotion ??= DesignVar({-5,5});
     
@@ -1008,33 +1008,33 @@ Trunk = {
     AnyFolder &TrunkHumanInterfaceRef = ...BodyModel.Interface.Trunk;
     #include "EvaluateMomentArmsStudy_IVJs.any"
     #include "IncludeArms_In_MomentArmStudy.any"
-    AnyString OutputFileName = "MomentArms_Trunk_C3C2LateralBending";
+    AnyString OutputFileName = "MomentArms_Trunk_C2C3LateralBending";
     Model.Drivers = {
       AnyKinEqSimpleDriver TrunkDriver= {
         AnyKinMeasure& TrunkMeasure = ....Measure_Spine;
         DriverPos = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          0,0,0, //C7C6
-          0,0,0, //C6C5
-          0,0,0, //C5C4
-          0,0,0, //C4C3
-          ...RangeOfMotion[0],0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,0, //C7T1
+          0,0,0, //C6C7
+          0,0,0, //C5C6
+          0,0,0, //C4C5
+          0,0,0, //C3C4
+          ...RangeOfMotion[0],0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;
         DriverVel = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          0,0,0, //C7C6
-          0,0,0, //C6C5
-          0,0,0, //C5C4
-          0,0,0, //C4C3
-          ...RangeOfMotion[1]-...RangeOfMotion[0],0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,0, //C7T1
+          0,0,0, //C6C7
+          0,0,0, //C5C6
+          0,0,0, //C4C5
+          0,0,0, //C3C4
+          ...RangeOfMotion[1]-...RangeOfMotion[0],0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;  
       };
     };
@@ -1064,11 +1064,11 @@ Run_all_studies ={
   AnyOperation &T3T4LateralBending = .Trunk.T3T4LateralBending.Run; 
   AnyOperation &T2T3LateralBending = .Trunk.T2T3LateralBending.Run; 
   AnyOperation &T1T2LateralBending = .Trunk.T1T2LateralBending.Run; 
-  AnyOperation &T1C7LateralBending = .Trunk.T1C7LateralBending.Run; 
-  AnyOperation &C7C6LateralBending = .Trunk.C7C6LateralBending.Run; 
-  AnyOperation &C6C5LateralBending = .Trunk.C6C5LateralBending.Run; 
-  AnyOperation &C5C4LateralBending = .Trunk.C5C4LateralBending.Run; 
-  AnyOperation &C4C3LateralBending = .Trunk.C4C3LateralBending.Run; 
-  AnyOperation &C3C2LateralBending = .Trunk.C3C2LateralBending.Run; 
+  AnyOperation &C7T1LateralBending = .Trunk.C7T1LateralBending.Run;
+  AnyOperation &C6C7LateralBending = .Trunk.C6C7LateralBending.Run;
+  AnyOperation &C5C6LateralBending = .Trunk.C5C6LateralBending.Run;
+  AnyOperation &C4C5LateralBending = .Trunk.C4C5LateralBending.Run;
+  AnyOperation &C3C4LateralBending = .Trunk.C3C4LateralBending.Run;
+  AnyOperation &C2C3LateralBending = .Trunk.C2C3LateralBending.Run;
 };
 

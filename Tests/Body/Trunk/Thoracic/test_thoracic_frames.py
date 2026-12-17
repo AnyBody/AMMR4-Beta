@@ -69,8 +69,8 @@ def test_thoracic_icr_and_kyphosis(thoracic_model):
     alignment = trunk + "Data.AlignmentParameters.ThoracicKyphosis."
     inferior = trunk + "Segments.T12Seg.Inferior.ICR.deZee.Postural.ARel"
     superior = trunk + "Segments.T1Seg.Superior.Endplate.AnatomicalFrame.ARel"
-    pearcy_bogduk = trunk + "Segments.T6Seg.Superior.ICR.PearcyBogduk.Postural.sRel"
-    de_zee = trunk + "Segments.T6Seg.Superior.ICR.deZee.Postural.sRel"
+    pearcy_bogduk = trunk + "Segments.L3Seg.Superior.ICR.PearcyBogduk.Postural.sRel"
+    de_zee = trunk + "Segments.L3Seg.Superior.ICR.deZee.Postural.sRel"
     interface_node = trunk + "InterfaceFolder.AngularVelocityMeasures.T11T12JntMus.T12Node.sRel"
     caudal_node = trunk + "Joints.Thorax.T11T12.CaudalNode.sRel"
     definitions = {

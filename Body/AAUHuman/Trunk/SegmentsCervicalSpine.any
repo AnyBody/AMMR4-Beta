@@ -1,61 +1,16 @@
 // Definition of the cervical spine
 #include "SkullSeg.any"
 
-AnySeg C1Seg = {
-
-  AnyFolder &Data = ..Data.unscaled.ModelParameters.C1;
-
-  r0 ??=  .C2Seg.C2C1JntNode.sRel*.C2Seg.Axes0'+.C2Seg.r0-C2C1JntNode.sRel*Axes0';
-
-  // Inertia properties for the segment
-  UseInertiaObjects = On;
-  #if (BM_TRUNK_CAVITY_MODEL == _CAVITY_MODEL_VOLUME_)
-    AnyInertiaSolid BoneInertiaObject = {
-      BodyMassCorrection massCorrection() = {
-        DensityTheoretical = ....Data.unscaled.ModelParameters.BoneDensity;
-        enableMassCorrection = Off;
-      };
-      AnySurfSTL surface = {
-        FileName = ..BoneDraw.FileName;
-        AnyFunTransform3D &scale = ..Scale;
-        viewSurface.RGB = {0,0,1};
-        ScaleXYZ = ..BoneDraw.ScaleXYZ;
-      };
-    };
-  #else
-    AnyInertiaMatrix InertiaObject = {
-      BodyMassCorrectionCompatibility massCorrection() = {
-        DensityTheoretical = ....Data.unscaled.StandardParameters.CervicalSpine.C1Mass;
-        enableMassCorrection = Off;
-      };
-      Jii = .Data.Jii;
-      JaboutCoMOnOff = On;
-      sCoM = .Scale(.Data.sCoM_pos);
-    };
-  #endif
-
-  // This file includes the trunk specifc scaling function
-  // and anatomical reference system
-  #include "TrunkAnatomicalFrame.any"
-
-  TrunkScaleWithInterfaceMorphing Scale(
-    GeomScale = ...Scaling.GeometricalScaling.C1Seg.ScaleFunction,
-    PelvisSeg = ..PelvisSeg,
-  ) = {};
-
-  AnyRefNode C2C1JntNode = {sRel = .Scale(.Data.C2C1JntNode_pos);};
-  AnyRefNode C1C0JntNode = {
-    sRel = .Scale(.Data.C1C0JntNode_pos);
-    //AnyDrawNodes DrwNode = {ScaleXYZ = 0.003*{1,1,1};RGB = {1, 0, 0};};
-    // Rotated node with x axis aligned with the superior articular facet
-    AnyRefNode RotNode = {
-      ARel = RotMat(0.25*(..SuperiorArticularFacetAnteriorNodeR.sRel + ..SuperiorArticularFacetPosteriorNodeR.sRel + ..SuperiorArticularFacetAnteriorNodeL.sRel + ..SuperiorArticularFacetPosteriorNodeL.sRel),
-                    0.5*(..SuperiorArticularFacetAnteriorNodeR.sRel + ..SuperiorArticularFacetAnteriorNodeL.sRel),
-                    0.25*(..SuperiorArticularFacetAnteriorNodeR.sRel + ..SuperiorArticularFacetPosteriorNodeR.sRel + ..SuperiorArticularFacetAnteriorNodeL.sRel + ..SuperiorArticularFacetPosteriorNodeL.sRel)
-                    + (..SuperiorArticularFacetAnteriorNodeL.sRel - ..SuperiorArticularFacetAnteriorNodeR.sRel))*RotMat(pi/2,x);
-    };
-  };
-
+TrunkSegmentBase C1Seg(
+  DATA = ..Data.unscaled,
+  SPINE = Cervical,
+  LEVEL = C1,
+  CAUDAL_NEIGHBOUR = C2,
+  CRANIAL_NEIGHBOUR = C0,
+  SAG_CORRECTION_FACTOR = 0,
+  DEF_CONTACTS = 0,
+  _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
+) = {
   // Nodes at the superior articular facet
   AnyRefNode SuperiorArticularFacetAnteriorNodeR = {sRel = .Scale(.Data.Right.SuperiorArticularFacetAnteriorNode_pos);};
   AnyRefNode SuperiorArticularFacetPosteriorNodeR = {sRel = .Scale(.Data.Right.SuperiorArticularFacetPosteriorNode_pos);};
@@ -73,72 +28,18 @@ AnySeg C1Seg = {
     };
   };
 
-  AnyDrawSurf BoneDraw = {
-    FileName = ...Data.unscaled.STL.FilenameC1Seg;
-    RGB = ...ColorRef.Segments;
-    Opacity = Main.DrawSettings.BonesOpacity.C1;
-    AnyFunTransform3D &Scale =.Scale;
-  };
-
-  AnyRefNode Right= {AnyFunTransform3D &Scale = .Scale;};
-  AnyRefNode Left= {AnyFunTransform3D &Scale = .Scale;};
 };
 
-AnySeg C2Seg = {
-
-  AnyFolder &Data = ..Data.unscaled.ModelParameters.C2;
-
-  r0 ??=  .C3Seg.C3C2JntNode.sRel*.C3Seg.Axes0'+.C3Seg.r0-C3C2JntNode.sRel*Axes0';
-
-  // This file includes the trunk specifc scaling function
-  // and anatomical reference system
-  #include "TrunkAnatomicalFrame.any"
-
-  TrunkScaleWithInterfaceMorphing Scale(
-    GeomScale = ...Scaling.GeometricalScaling.C2Seg.ScaleFunction,
-    PelvisSeg = ..PelvisSeg,
-  ) = {};
-
-  // Inertia properties for the segment
-  UseInertiaObjects = On;
-  #if (BM_TRUNK_CAVITY_MODEL == _CAVITY_MODEL_VOLUME_)
-    AnyInertiaSolid BoneInertiaObject = {
-      BodyMassCorrection massCorrection() = {
-        DensityTheoretical = ....Data.unscaled.ModelParameters.BoneDensity;
-        enableMassCorrection = Off;
-      };
-      AnySurfSTL surface = {
-        FileName = ..BoneDraw.FileName;
-        AnyFunTransform3D &scale = ..Scale;
-        viewSurface.RGB = {0,0,1};
-        ScaleXYZ = ..BoneDraw.ScaleXYZ;
-      };
-    };
-  #else
-    AnyInertiaMatrix InertiaObject = {
-      BodyMassCorrectionCompatibility massCorrection() = {
-        DensityTheoretical = ....Data.unscaled.StandardParameters.CervicalSpine.C2Mass;
-        enableMassCorrection = Off;
-      };
-      Jii = .Data.Jii;
-      JaboutCoMOnOff = On;
-      sCoM = .Scale(.Data.sCoM_pos);
-    };
-  #endif
-
-  AnyRefNode C3C2JntNode = {sRel = .Scale(.Data.C3C2JntNode_pos);};
-  AnyRefNode C2C1JntNode = {
-    sRel = .Scale(.Data.C2C1JntNode_pos);
-    // AnyDrawNodes DrwNode = {ScaleXYZ = 0.003*{1,1,1};RGB = {1, 0, 0};};
-    // Rotated node with x axis aligned with the superior articular facet
-    AnyRefNode RotNode = {
-      ARel = RotMat(0.25*(..SuperiorArticularFacetAnteriorNodeR.sRel + ..SuperiorArticularFacetPosteriorNodeR.sRel + ..SuperiorArticularFacetAnteriorNodeL.sRel + ..SuperiorArticularFacetPosteriorNodeL.sRel),
-                    0.5*(..SuperiorArticularFacetAnteriorNodeR.sRel + ..SuperiorArticularFacetAnteriorNodeL.sRel),
-                    0.25*(..SuperiorArticularFacetAnteriorNodeR.sRel + ..SuperiorArticularFacetPosteriorNodeR.sRel + ..SuperiorArticularFacetAnteriorNodeL.sRel + ..SuperiorArticularFacetPosteriorNodeL.sRel)
-                    + (..SuperiorArticularFacetAnteriorNodeL.sRel - ..SuperiorArticularFacetAnteriorNodeR.sRel))*RotMat(pi/2,x);
-    };
-  };
-
+TrunkSegmentBase C2Seg(
+  DATA = ..Data.unscaled,
+  SPINE = Cervical,
+  LEVEL = C2,
+  CAUDAL_NEIGHBOUR = C3,
+  CRANIAL_NEIGHBOUR = C1,
+  SAG_CORRECTION_FACTOR = 0,
+  DEF_CONTACTS = 0,
+  _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
+) = {
   // Nodes at the superior articular facet
   AnyRefNode SuperiorArticularFacetAnteriorNodeR = {sRel = .Scale(.Data.Right.SuperiorArticularFacetAnteriorNode_pos);};
   AnyRefNode SuperiorArticularFacetPosteriorNodeR = {sRel = .Scale(.Data.Right.SuperiorArticularFacetPosteriorNode_pos);};
@@ -166,81 +67,28 @@ AnySeg C2Seg = {
     };
   };
 
-  AnyDrawSurf BoneDraw = {
-    FileName = ...Data.unscaled.STL.FilenameC2Seg;
-    RGB = ...ColorRef.Segments;
-    Opacity = Main.DrawSettings.BonesOpacity.C2;
-    AnyFunTransform3D &Scale =.Scale;
-  };
-
-  AnyRefNode Right= {AnyFunTransform3D &Scale = .Scale;};
-  AnyRefNode Left= {AnyFunTransform3D &Scale = .Scale;};
 };
 
 
-AnySeg C3Seg = {
-
-  AnyFolder &Data = ..Data.unscaled.ModelParameters.C3;
-
-  r0 ??=  .C4Seg.C4C3JntNode.sRel*.C4Seg.Axes0'+.C4Seg.r0-C4C3JntNode.sRel*Axes0';
-
-  // Inertia properties for the segment
-  UseInertiaObjects = On;
-  #if (BM_TRUNK_CAVITY_MODEL == _CAVITY_MODEL_VOLUME_)
-    AnyInertiaSolid BoneInertiaObject = {
-      BodyMassCorrection massCorrection() = {
-        DensityTheoretical = ....Data.unscaled.ModelParameters.BoneDensity;
-        enableMassCorrection = Off;
-      };
-      AnySurfSTL surface = {
-        FileName = ..BoneDraw.FileName;
-        AnyFunTransform3D &scale = ..Scale;
-        viewSurface.RGB = {0,0,1};
-        ScaleXYZ = ..BoneDraw.ScaleXYZ;
-      };
-    };
-  #else
-    AnyInertiaMatrix InertiaObject = {
-      BodyMassCorrectionCompatibility massCorrection() = {
-        DensityTheoretical = ....Data.unscaled.StandardParameters.CervicalSpine.C3Mass;
-        enableMassCorrection = Off;
-      };
-      Jii = .Data.Jii;
-      JaboutCoMOnOff = On;
-      sCoM = .Scale(.Data.sCoM_pos);
-    };
-  #endif
-
-  // This file includes the trunk specific scaling function
-  // and anatomical reference system
-  #include "TrunkAnatomicalFrame.any"
-
-  TrunkScaleWithInterfaceMorphing Scale(
-    GeomScale = ...Scaling.GeometricalScaling.C3Seg.ScaleFunction,
-    PelvisSeg = ..PelvisSeg,
-  ) = {};
-
-  AnyRefNode C4C3JntNode = {sRel = .Scale(.Data.C4C3JntNode_pos);};
-  AnyRefNode C3C2JntNode = {
-    sRel = .Scale(.Data.C3C2JntNode_pos);
-    //AnyDrawNodes DrwNode = {ScaleXYZ = 0.003*{1,1,1};RGB = {1, 0, 0};};
-    // Rotated node with x axis parallel to the superior endplate surface
-    AnyRefNode RotNode = {
-      ARel = RotMat(
-           0.5*(..SuperiorEndplateAnteriorNode.sRel + ..SuperiorEndplatePosteriorNode.sRel),
-           ..SuperiorEndplateAnteriorNode.sRel,
-           0.5*(..SuperiorEndplateAnteriorNode.sRel + ..SuperiorEndplatePosteriorNode.sRel) + (..UncinateProcessNodeL.sRel - ..UncinateProcessNodeR.sRel)
-        )*RotMat(pi/2,x);
-    };
-  };
-
+TrunkSegmentBase C3Seg(
+  DATA = ..Data.unscaled,
+  SPINE = Cervical,
+  LEVEL = C3,
+  CAUDAL_NEIGHBOUR = C4,
+  CRANIAL_NEIGHBOUR = C2,
+  SAG_CORRECTION_FACTOR = 0,
+  DEF_CONTACTS = 0,
+  _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
+) = {
   // Nodes at the anterior and posterior points on the superior endplate
   AnyRefNode SuperiorEndplateAnteriorNode = {sRel = .Scale(.Data.SuperiorEndplateAnteriorNode_pos);};
   AnyRefNode SuperiorEndplatePosteriorNode = {sRel = .Scale(.Data.SuperiorEndplatePosteriorNode_pos);};
 
-  // Nodes at the right and left points on the superior endplate
-  AnyRefNode UncinateProcessNodeR = {sRel = .Scale(.Data.Right.UncinateProcessNode_pos);};
-  AnyRefNode UncinateProcessNodeL = {sRel = .Scale(.Data.Left.UncinateProcessNode_pos);};
+  // Temporary lateral endplate surrogates from the uncinate processes.
+  AnyRefNode SuperiorEndplateNodeR = {sRel = .Scale(.Data.Right.SuperiorEndplateNode_pos);};
+  AnyRefNode SuperiorEndplateNodeL = {sRel = .Scale(.Data.Left.SuperiorEndplateNode_pos);};
+  AnyRefNode &UncinateProcessNodeR = SuperiorEndplateNodeR;
+  AnyRefNode &UncinateProcessNodeL = SuperiorEndplateNodeL;
 
   AnyRefNode Nodes = {
     AnyRefNode Right = {
@@ -273,78 +121,27 @@ AnySeg C3Seg = {
     };
   };
 
-  AnyDrawSurf BoneDraw = {
-    FileName = ...Data.unscaled.STL.FilenameC3Seg;
-    RGB = ...ColorRef.Segments;
-    Opacity = Main.DrawSettings.BonesOpacity.C3;
-    AnyFunTransform3D &Scale =.Scale;
-  };
-
-  AnyRefNode Right= {AnyFunTransform3D &Scale = .Scale;};
-  AnyRefNode Left= {AnyFunTransform3D &Scale = .Scale;};
 };
 
-AnySeg C4Seg = {
-
-  AnyFolder &Data = ..Data.unscaled.ModelParameters.C4;
-
-  r0 ??=  .C5Seg.C5C4JntNode.sRel*.C5Seg.Axes0'+.C5Seg.r0-C5C4JntNode.sRel*Axes0';
-
-  // Inertia properties for the segment
-  UseInertiaObjects = On;
-  #if (BM_TRUNK_CAVITY_MODEL == _CAVITY_MODEL_VOLUME_)
-    AnyInertiaSolid BoneInertiaObject = {
-      BodyMassCorrection massCorrection() = {
-        DensityTheoretical = ....Data.unscaled.ModelParameters.BoneDensity;
-        enableMassCorrection = Off;
-      };
-      AnySurfSTL surface = {
-        FileName = ..BoneDraw.FileName;
-        AnyFunTransform3D &scale = ..Scale;
-        viewSurface.RGB = {0,0,1};
-        ScaleXYZ = ..BoneDraw.ScaleXYZ;
-      };
-    };
-  #else
-    AnyInertiaMatrix InertiaObject = {
-      BodyMassCorrectionCompatibility massCorrection() = {
-        DensityTheoretical = ....Data.unscaled.StandardParameters.CervicalSpine.C4Mass;
-        enableMassCorrection = Off;
-      };
-      Jii = .Data.Jii;
-      JaboutCoMOnOff = On;
-      sCoM = .Scale(.Data.sCoM_pos);
-    };
-  #endif
-
-  // This file includes the trunk specifc scaling function
-  // and anatomical reference system
-  #include "TrunkAnatomicalFrame.any"
-
-  TrunkScaleWithInterfaceMorphing Scale(
-    GeomScale = ...Scaling.GeometricalScaling.C4Seg.ScaleFunction,
-    PelvisSeg = ..PelvisSeg,
-  ) = {};
-
-  AnyRefNode C5C4JntNode = {sRel = .Scale(.Data.C5C4JntNode_pos);};
-  AnyRefNode C4C3JntNode = {
-    sRel = .Scale(.Data.C4C3JntNode_pos);
-    //AnyDrawNodes DrwNode = {ScaleXYZ = 0.003*{1,1,1};RGB = {1, 0, 0};};
-    // Rotated node with x axis parallel to the superior endplate surface
-    AnyRefNode RotNode = {
-      ARel = RotMat(0.5*(..SuperiorEndplateAnteriorNode.sRel + ..SuperiorEndplatePosteriorNode.sRel),
-                    ..SuperiorEndplateAnteriorNode.sRel,
-                    0.5*(..SuperiorEndplateAnteriorNode.sRel + ..SuperiorEndplatePosteriorNode.sRel) + (..UncinateProcessNodeL.sRel - ..UncinateProcessNodeR.sRel))*RotMat(pi/2,x);
-    };
-  };
-
+TrunkSegmentBase C4Seg(
+  DATA = ..Data.unscaled,
+  SPINE = Cervical,
+  LEVEL = C4,
+  CAUDAL_NEIGHBOUR = C5,
+  CRANIAL_NEIGHBOUR = C3,
+  SAG_CORRECTION_FACTOR = 0,
+  DEF_CONTACTS = 0,
+  _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
+) = {
   // Nodes at the anterior and posterior points on the superior endplate
   AnyRefNode SuperiorEndplateAnteriorNode = {sRel = .Scale(.Data.SuperiorEndplateAnteriorNode_pos);};
   AnyRefNode SuperiorEndplatePosteriorNode = {sRel = .Scale(.Data.SuperiorEndplatePosteriorNode_pos);};
 
-  // Nodes at the right and left points on the superior endplate
-  AnyRefNode UncinateProcessNodeR = {sRel = .Scale(.Data.Right.UncinateProcessNode_pos);};
-  AnyRefNode UncinateProcessNodeL = {sRel = .Scale(.Data.Left.UncinateProcessNode_pos);};
+  // Temporary lateral endplate surrogates from the uncinate processes.
+  AnyRefNode SuperiorEndplateNodeR = {sRel = .Scale(.Data.Right.SuperiorEndplateNode_pos);};
+  AnyRefNode SuperiorEndplateNodeL = {sRel = .Scale(.Data.Left.SuperiorEndplateNode_pos);};
+  AnyRefNode &UncinateProcessNodeR = SuperiorEndplateNodeR;
+  AnyRefNode &UncinateProcessNodeL = SuperiorEndplateNodeL;
 
   AnyRefNode Nodes = {
     AnyRefNode Right = {
@@ -381,78 +178,27 @@ AnySeg C4Seg = {
     };
   };
 
-  AnyDrawSurf BoneDraw = {
-    FileName = ...Data.unscaled.STL.FilenameC4Seg;
-    RGB = ...ColorRef.Segments;
-    Opacity = Main.DrawSettings.BonesOpacity.C4;
-    AnyFunTransform3D &Scale =.Scale;
-  };
-
-  AnyRefNode Right= {AnyFunTransform3D &Scale = .Scale;};
-  AnyRefNode Left= {AnyFunTransform3D &Scale = .Scale;};
 };
 
-AnySeg C5Seg = {
-
-  AnyFolder &Data = ..Data.unscaled.ModelParameters.C5;
-
-  r0 ??=  .C6Seg.C6C5JntNode.sRel*.C6Seg.Axes0'+.C6Seg.r0-C6C5JntNode.sRel*Axes0';
-
-  // Inertia properties for the segment
-  UseInertiaObjects = On;
-  #if (BM_TRUNK_CAVITY_MODEL == _CAVITY_MODEL_VOLUME_)
-    AnyInertiaSolid BoneInertiaObject = {
-      BodyMassCorrection massCorrection() = {
-        DensityTheoretical = ....Data.unscaled.ModelParameters.BoneDensity;
-        enableMassCorrection = Off;
-      };
-      AnySurfSTL surface = {
-        FileName = ..BoneDraw.FileName;
-        AnyFunTransform3D &scale = ..Scale;
-        viewSurface.RGB = {0,0,1};
-        ScaleXYZ = ..BoneDraw.ScaleXYZ;
-      };
-    };
-  #else
-    AnyInertiaMatrix InertiaObject = {
-      BodyMassCorrectionCompatibility massCorrection() = {
-        DensityTheoretical = ....Data.unscaled.StandardParameters.CervicalSpine.C5Mass;
-        enableMassCorrection = Off;
-      };
-      Jii = .Data.Jii;
-      JaboutCoMOnOff = On;
-      sCoM = .Scale(.Data.sCoM_pos);
-    };
-  #endif
-
-  // This file includes the trunk specifc scaling function
-  // and anatomical reference system
-  #include "TrunkAnatomicalFrame.any"
-
-  TrunkScaleWithInterfaceMorphing Scale(
-    GeomScale = ...Scaling.GeometricalScaling.C5Seg.ScaleFunction,
-    PelvisSeg = ..PelvisSeg,
-  ) = {};
-
-  AnyRefNode C6C5JntNode = {sRel = .Scale(.Data.C6C5JntNode_pos);};
-  AnyRefNode C5C4JntNode = {
-    sRel = .Scale(.Data.C5C4JntNode_pos);
-    //AnyDrawNodes DrwNode = {ScaleXYZ = 0.003*{1,1,1};RGB = {1, 0, 0};};
-    // Rotated node with x axis parallel to the superior endplate surface
-    AnyRefNode RotNode = {
-      ARel = RotMat(0.5*(..SuperiorEndplateAnteriorNode.sRel + ..SuperiorEndplatePosteriorNode.sRel),
-                    ..SuperiorEndplateAnteriorNode.sRel,
-                    0.5*(..SuperiorEndplateAnteriorNode.sRel + ..SuperiorEndplatePosteriorNode.sRel) + (..UncinateProcessNodeL.sRel - ..UncinateProcessNodeR.sRel))*RotMat(pi/2,x);
-    };
-  };
-
+TrunkSegmentBase C5Seg(
+  DATA = ..Data.unscaled,
+  SPINE = Cervical,
+  LEVEL = C5,
+  CAUDAL_NEIGHBOUR = C6,
+  CRANIAL_NEIGHBOUR = C4,
+  SAG_CORRECTION_FACTOR = 0,
+  DEF_CONTACTS = 0,
+  _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
+) = {
   // Nodes at the anterior and posterior points on the superior endplate
   AnyRefNode SuperiorEndplateAnteriorNode = {sRel = .Scale(.Data.SuperiorEndplateAnteriorNode_pos);};
   AnyRefNode SuperiorEndplatePosteriorNode = {sRel = .Scale(.Data.SuperiorEndplatePosteriorNode_pos);};
 
-  // Nodes at the right and left points on the superior endplate
-  AnyRefNode UncinateProcessNodeR = {sRel = .Scale(.Data.Right.UncinateProcessNode_pos);};
-  AnyRefNode UncinateProcessNodeL = {sRel = .Scale(.Data.Left.UncinateProcessNode_pos);};
+  // Temporary lateral endplate surrogates from the uncinate processes.
+  AnyRefNode SuperiorEndplateNodeR = {sRel = .Scale(.Data.Right.SuperiorEndplateNode_pos);};
+  AnyRefNode SuperiorEndplateNodeL = {sRel = .Scale(.Data.Left.SuperiorEndplateNode_pos);};
+  AnyRefNode &UncinateProcessNodeR = SuperiorEndplateNodeR;
+  AnyRefNode &UncinateProcessNodeL = SuperiorEndplateNodeL;
 
   AnyRefNode Nodes = {
     AnyRefNode Right = {
@@ -493,78 +239,27 @@ AnySeg C5Seg = {
     };
   };
 
-  AnyDrawSurf BoneDraw = {
-    FileName = ...Data.unscaled.STL.FilenameC5Seg;
-    RGB = ...ColorRef.Segments;
-    Opacity = Main.DrawSettings.BonesOpacity.C5;
-    AnyFunTransform3D &Scale =.Scale;
-  };
-
-  AnyRefNode Right= {AnyFunTransform3D &Scale = .Scale;};
-  AnyRefNode Left= {AnyFunTransform3D &Scale = .Scale;};
 };
 
-AnySeg C6Seg = {
-
-  AnyFolder &Data = ..Data.unscaled.ModelParameters.C6;
-
-  r0 ??=  .C7Seg.C7C6JntNode.sRel*.C7Seg.Axes0'+.C7Seg.r0-C7C6JntNode.sRel*Axes0';
-
-  // Inertia properties for the segment
-  UseInertiaObjects = On;
-  #if (BM_TRUNK_CAVITY_MODEL == _CAVITY_MODEL_VOLUME_)
-    AnyInertiaSolid BoneInertiaObject = {
-      BodyMassCorrection massCorrection() = {
-        DensityTheoretical = ....Data.unscaled.ModelParameters.BoneDensity;
-        enableMassCorrection = Off;
-      };
-      AnySurfSTL surface = {
-        FileName = ..BoneDraw.FileName;
-        AnyFunTransform3D &scale = ..Scale;
-        viewSurface.RGB = {0,0,1};
-        ScaleXYZ = ..BoneDraw.ScaleXYZ;
-      };
-    };
-  #else
-    AnyInertiaMatrix InertiaObject = {
-      BodyMassCorrectionCompatibility massCorrection() = {
-        DensityTheoretical = ....Data.unscaled.StandardParameters.CervicalSpine.C1Mass;
-        enableMassCorrection = Off;
-      };
-      Jii = .Data.Jii;
-      JaboutCoMOnOff = On;
-      sCoM = .Scale(.Data.sCoM_pos);
-    };
-  #endif
-
-  // This file includes the trunk specifc scaling function
-  // and anatomical reference system
-  #include "TrunkAnatomicalFrame.any"
-
-  TrunkScaleWithInterfaceMorphing Scale(
-    GeomScale = ...Scaling.GeometricalScaling.C6Seg.ScaleFunction,
-    PelvisSeg = ..PelvisSeg,
-  ) = {};
-
-  AnyRefNode C7C6JntNode = {sRel = .Scale(.Data.C7C6JntNode_pos);};
-  AnyRefNode C6C5JntNode = {
-    sRel = .Scale(.Data.C6C5JntNode_pos);
-    // AnyDrawNodes DrwNode = {ScaleXYZ = 0.003*{1,1,1};RGB = {1, 0, 0};};
-    // Rotated node with x axis parallel to the superior endplate surface
-    AnyRefNode RotNode = {
-      ARel = RotMat(0.5*(..SuperiorEndplateAnteriorNode.sRel + ..SuperiorEndplatePosteriorNode.sRel),
-                    ..SuperiorEndplateAnteriorNode.sRel,
-                    0.5*(..SuperiorEndplateAnteriorNode.sRel + ..SuperiorEndplatePosteriorNode.sRel) + (..UncinateProcessNodeL.sRel - ..UncinateProcessNodeR.sRel))*RotMat(pi/2,x);
-    };
-  };
-
+TrunkSegmentBase C6Seg(
+  DATA = ..Data.unscaled,
+  SPINE = Cervical,
+  LEVEL = C6,
+  CAUDAL_NEIGHBOUR = C7,
+  CRANIAL_NEIGHBOUR = C5,
+  SAG_CORRECTION_FACTOR = 0,
+  DEF_CONTACTS = 0,
+  _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
+) = {
   // Nodes at the anterior and posterior points on the superior endplate
   AnyRefNode SuperiorEndplateAnteriorNode = {sRel = .Scale(.Data.SuperiorEndplateAnteriorNode_pos);};
   AnyRefNode SuperiorEndplatePosteriorNode = {sRel = .Scale(.Data.SuperiorEndplatePosteriorNode_pos);};
 
-  // Nodes at the right and left points on the superior endplate
-  AnyRefNode UncinateProcessNodeR = {sRel = .Scale(.Data.Right.UncinateProcessNode_pos);};
-  AnyRefNode UncinateProcessNodeL = {sRel = .Scale(.Data.Left.UncinateProcessNode_pos);};
+  // Temporary lateral endplate surrogates from the uncinate processes.
+  AnyRefNode SuperiorEndplateNodeR = {sRel = .Scale(.Data.Right.SuperiorEndplateNode_pos);};
+  AnyRefNode SuperiorEndplateNodeL = {sRel = .Scale(.Data.Left.SuperiorEndplateNode_pos);};
+  AnyRefNode &UncinateProcessNodeR = SuperiorEndplateNodeR;
+  AnyRefNode &UncinateProcessNodeL = SuperiorEndplateNodeL;
 
   AnyRefNode Nodes = {
     AnyRefNode SemispinalisThoracisC6Spinous = {sRel = ..Scale(..Data.SemispinalisThoracisC6Spinous_pos);};
@@ -608,70 +303,18 @@ AnySeg C6Seg = {
     };
   };
 
-  AnyDrawSurf BoneDraw = {
-    FileName = ...Data.unscaled.STL.FilenameC6Seg;
-    RGB = ...ColorRef.Segments;
-    Opacity = Main.DrawSettings.BonesOpacity.C6;
-    AnyFunTransform3D &Scale =.Scale;
-  };
-
-  AnyRefNode Right= {AnyFunTransform3D &Scale = .Scale;};
-  AnyRefNode Left= {AnyFunTransform3D &Scale = .Scale;};
 };
 
-AnySeg C7Seg = {
-
-  AnyFolder &Data = ..Data.unscaled.ModelParameters.C7;
-
-  r0 ??=  ..Segments.T1Seg.Superior.ICR.deZee.Postural.sRel*..Segments.T1Seg.Axes0'+..Segments.T1Seg.r0-T1C7JntNode.sRel*Axes0';
-
-  // Inertia properties for the segment
-  UseInertiaObjects = On;
-  #if (BM_TRUNK_CAVITY_MODEL == _CAVITY_MODEL_VOLUME_)
-    AnyInertiaSolid BoneInertiaObject = {
-      BodyMassCorrection massCorrection() = {
-        DensityTheoretical = ....Data.unscaled.ModelParameters.BoneDensity;
-        enableMassCorrection = Off;
-      };
-      AnySurfSTL surface = {
-        FileName = ..BoneDraw.FileName;
-        AnyFunTransform3D &scale = ..Scale;
-        viewSurface.RGB = {0,0,1};
-        ScaleXYZ = ..BoneDraw.ScaleXYZ;
-      };
-    };
-  #else
-    AnyInertiaMatrix InertiaObject = {
-      BodyMassCorrectionCompatibility massCorrection() = {
-        DensityTheoretical = ....Data.unscaled.StandardParameters.CervicalSpine.C1Mass;
-        enableMassCorrection = Off;
-      };
-      Jii = .Data.Jii;
-      JaboutCoMOnOff = On;
-      sCoM = .Scale(.Data.sCoM_pos);
-    };
-  #endif
-
-  // This file includes the trunk specifc scaling function
-  // and anatomical reference system
-  #include "TrunkAnatomicalFrame.any"
-
-  TrunkScaleWithInterfaceMorphing Scale(
-    GeomScale = ...Scaling.GeometricalScaling.C7Seg.ScaleFunction,
-    PelvisSeg = ..PelvisSeg,
-  ) = {};
-
-  AnyRefNode T1C7JntNode = {sRel = .Scale(.Data.T1C7JntNode_pos);};
-  AnyRefNode C7C6JntNode = {
-    sRel = .Scale(.Data.C7C6JntNode_pos);
-    // Rotated node with x axis parallel to the superior endplate surface
-    AnyRefNode RotNode = {
-      ARel = RotMat(0.5*(..SuperiorEndplateAnteriorNode.sRel + ..SuperiorEndplatePosteriorNode.sRel),
-                    ..SuperiorEndplateAnteriorNode.sRel,
-                    0.5*(..SuperiorEndplateAnteriorNode.sRel + ..SuperiorEndplatePosteriorNode.sRel) + (..SuperiorEndplateNodeL.sRel - ..SuperiorEndplateNodeR.sRel))*RotMat(pi/2,x);
-    };
-  };
-
+TrunkSegmentBase C7Seg(
+  DATA = ..Data.unscaled,
+  SPINE = Cervical,
+  LEVEL = C7,
+  CAUDAL_NEIGHBOUR = T1,
+  CRANIAL_NEIGHBOUR = C6,
+  SAG_CORRECTION_FACTOR = 0,
+  DEF_CONTACTS = 0,
+  _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
+) = {
   // Nodes at the anterior and posterior points on the superior endplate
   AnyRefNode SuperiorEndplateAnteriorNode = {sRel = .Scale(.Data.SuperiorEndplateAnteriorNode_pos);};
   AnyRefNode SuperiorEndplatePosteriorNode = {sRel = .Scale(.Data.SuperiorEndplatePosteriorNode_pos);};
@@ -738,13 +381,4 @@ AnySeg C7Seg = {
     };
   };
 
-  AnyDrawSurf BoneDraw = {
-    FileName = ...Data.unscaled.STL.FilenameC7Seg;
-    RGB = ...ColorRef.Segments;
-    Opacity = Main.DrawSettings.BonesOpacity.C7;
-    AnyFunTransform3D &Scale =.Scale;
-  };
-
-  AnyRefNode Right= {AnyFunTransform3D &Scale = .Scale;};
-  AnyRefNode Left= {AnyFunTransform3D &Scale = .Scale;};
 };

@@ -1,0 +1,198 @@
+from pathlib import Path
+
+from anypytools import AnyPyProcess, macro_commands as mc
+import numpy as np
+import pytest
+
+
+@pytest.mark.parametrize(
+    "thoracic_model,cavity_model,custom_scaling",
+    [(0, 0, "0"), (0, 1, "0"), (1, 0, "0"), (1, 1, "0"), (0, 0, "1")],
+)
+def test_cervical_joint_centers_and_derived_endplates(thoracic_model, cavity_model, custom_scaling):
+    model = Path(__file__).parents[1] / "Thoracic" / "test_trunk_load_pos.any"
+    segments = "Main.HumanModel.BodyModel.Trunk.Segments."
+    cervical_joints = "Main.HumanModel.BodyModel.Trunk.Joints.Cervical."
+    joints = (
+        ("C1", "C0C1", "C1C2"),
+        ("C2", "C1C2", "C2C3"),
+        ("C3", "C2C3", "C3C4"),
+        ("C4", "C3C4", "C4C5"),
+        ("C5", "C4C5", "C5C6"),
+        ("C6", "C5C6", "C6C7"),
+        ("C7", "C6C7", "C7T1"),
+    )
+    names = []
+    for level, cranial, caudal in joints:
+        segment = segments + level + "Seg."
+        names.extend([
+            segment + "Superior.ICR.deZee.Postural.sRel",
+            segment + "Inferior.ICR.deZee.Postural.sRel",
+            segment + "Superior.ICR.deZee.Anatomical.ARel",
+            segment + "Superior.Endplate.AnatomicalFrame.ARel",
+            cervical_joints + cranial + ".CaudalNode.sRel",
+            cervical_joints + caudal + ".CranialNode.sRel",
+            segment + "Superior.Endplate.AnteriorNode.sRel",
+            segment + "Inferior.Endplate.AnteriorNode.sRel",
+        ])
+        for endpoint in ("PosteriorNode", "LeftNode", "RightNode"):
+            names.extend([
+                segment + "Superior.Endplate." + endpoint + ".sRel",
+                segment + "Inferior.Endplate." + endpoint + ".sRel",
+            ])
+    names.extend([
+        segments + "C1Seg.SuperiorArticularFacetAnteriorNodeR.sRel",
+        segments + "C1Seg.SuperiorArticularFacetAnteriorNodeL.sRel",
+        segments + "C1Seg.SuperiorArticularFacetPosteriorNodeR.sRel",
+        segments + "C1Seg.SuperiorArticularFacetPosteriorNodeL.sRel",
+        segments + "C1Seg.Superior.Endplate.RightNode.sRel",
+        segments + "C1Seg.Superior.Endplate.LeftNode.sRel",
+        segments + "C3Seg.SuperiorEndplateAnteriorNode.sRel",
+        segments + "C7Seg.SuperiorEndplateNodeR.sRel",
+        segments + "C7Seg.Superior.Endplate.RightNode.sRel",
+    ])
+    for level in ("C3", "C4", "C5", "C6"):
+        for side in ("R", "L"):
+            names.extend([
+                segments + level + "Seg.UncinateProcessNode" + side + ".sRel",
+                segments + level + "Seg.SuperiorEndplateNode" + side + ".sRel",
+                segments + level + "Seg.Superior.Endplate."
+                + ("RightNode" if side == "R" else "LeftNode") + ".sRel",
+            ])
+    commands = [
+        mc.Load(model, defs={
+            "TEST_NAME": '"test_cervical_segment_frames"',
+            "TEST_CUSTOM_SCALING": custom_scaling,
+            "BM_TRUNK_THORACIC_MODEL": str(thoracic_model),
+            "BM_TRUNK_CAVITY_MODEL": str(cavity_model),
+        }),
+        mc.OperationRun("Main.Study.Kinematics"),
+        *(mc.Dump(name) for name in names),
+    ]
+    result = AnyPyProcess(
+        num_processes=1, anybodycon_path=pytest.anytest.ams_path
+    ).start_macro([commands])[0]
+    assert "ERROR" not in result, result.get("ERROR")
+
+    for level, cranial, caudal in joints:
+        segment = segments + level + "Seg."
+        np.testing.assert_allclose(
+            result[segment + "Superior.ICR.deZee.Postural.sRel"],
+            result[cervical_joints + cranial + ".CaudalNode.sRel"],
+        )
+        np.testing.assert_allclose(
+            result[segment + "Inferior.ICR.deZee.Postural.sRel"],
+            result[cervical_joints + caudal + ".CranialNode.sRel"],
+        )
+        np.testing.assert_allclose(
+            result[segment + "Superior.ICR.deZee.Anatomical.ARel"],
+            result[segment + "Superior.Endplate.AnatomicalFrame.ARel"],
+        )
+        for endpoint in ("AnteriorNode", "PosteriorNode", "LeftNode", "RightNode"):
+            np.testing.assert_allclose(
+                result[segment + "Inferior.Endplate." + endpoint + ".sRel"]
+                - result[segment + "Superior.Endplate." + endpoint + ".sRel"],
+                result[segment + "Inferior.ICR.deZee.Postural.sRel"]
+                - result[segment + "Superior.ICR.deZee.Postural.sRel"],
+            )
+
+    np.testing.assert_allclose(
+        result[segments + "C1Seg.Superior.Endplate.AnteriorNode.sRel"],
+        0.5 * (
+            result[segments + "C1Seg.SuperiorArticularFacetAnteriorNodeR.sRel"]
+            + result[segments + "C1Seg.SuperiorArticularFacetAnteriorNodeL.sRel"]
+        ),
+    )
+    np.testing.assert_allclose(
+        result[segments + "C3Seg.Superior.Endplate.AnteriorNode.sRel"],
+        result[segments + "C3Seg.SuperiorEndplateAnteriorNode.sRel"],
+    )
+    for side, endpoint in (("R", "RightNode"), ("L", "LeftNode")):
+        np.testing.assert_allclose(
+            result[segments + "C1Seg.Superior.Endplate." + endpoint + ".sRel"],
+            0.5 * (
+                result[segments + "C1Seg.SuperiorArticularFacetAnteriorNode" + side + ".sRel"]
+                + result[segments + "C1Seg.SuperiorArticularFacetPosteriorNode" + side + ".sRel"]
+            ),
+        )
+    for level in ("C3", "C4", "C5", "C6"):
+        for side, endpoint in (("R", "RightNode"), ("L", "LeftNode")):
+            segment = segments + level + "Seg."
+            np.testing.assert_allclose(
+                result[segment + "SuperiorEndplateNode" + side + ".sRel"],
+                result[segment + "UncinateProcessNode" + side + ".sRel"],
+            )
+            np.testing.assert_allclose(
+                result[segment + "Superior.Endplate." + endpoint + ".sRel"],
+                result[segment + "SuperiorEndplateNode" + side + ".sRel"],
+            )
+    np.testing.assert_allclose(
+        result[segments + "C7Seg.Superior.Endplate.RightNode.sRel"],
+        result[segments + "C7Seg.SuperiorEndplateNodeR.sRel"],
+    )
+
+
+@pytest.mark.parametrize("thoracic_model", [0, 1])
+def test_cervical_joint_nodes_position_segments(thoracic_model):
+    model = Path(__file__).parents[1] / "Thoracic" / "test_trunk_load_pos.any"
+    trunk = "Main.HumanModel.BodyModel.Trunk."
+    joints = (
+        ("C0C1", "Skull", "C1"),
+        ("C1C2", "C1", "C2"),
+        ("C2C3", "C2", "C3"),
+        ("C3C4", "C3", "C4"),
+        ("C4C5", "C4", "C5"),
+        ("C5C6", "C5", "C6"),
+        ("C6C7", "C6", "C7"),
+        ("C7T1", "C7", "T1"),
+    )
+    names = []
+    for joint, cranial, caudal in joints:
+        for segment in (cranial, caudal):
+            names.extend([
+                trunk + "Segments." + segment + "Seg.r0",
+                trunk + "Segments." + segment + "Seg.Axes0",
+            ])
+        for end in ("CranialNode", "CaudalNode"):
+            names.append(trunk + "Joints.Cervical." + joint + "." + end + ".sRel")
+    for level in ("C1", "C6", "C7"):
+        names.append(
+            trunk + "Segments." + level + "Seg.InertiaObject.massCorrection.DensityTheoretical"
+        )
+    for level in ("C1", "C6", "C7"):
+        names.append(trunk + "Data.unscaled.StandardParameters.Cervical." + level + "Mass")
+    result = AnyPyProcess(
+        num_processes=1, anybodycon_path=pytest.anytest.ams_path
+    ).start_macro([[
+        mc.Load(model, defs={
+            "TEST_NAME": '"test_cervical_joint_origins"',
+            "TEST_CUSTOM_SCALING": "0",
+            "BM_TRUNK_THORACIC_MODEL": str(thoracic_model),
+            "BM_TRUNK_CAVITY_MODEL": "0",
+        }),
+        mc.OperationRun("Main.Study.Kinematics"),
+        *(mc.Dump(name) for name in dict.fromkeys(names)),
+    ]])[0]
+    assert "ERROR" not in result, result.get("ERROR")
+
+    for joint, cranial, caudal in joints:
+        cranial_segment = trunk + "Segments." + cranial + "Seg."
+        caudal_segment = trunk + "Segments." + caudal + "Seg."
+        joint_path = trunk + "Joints.Cervical." + joint + "."
+        np.testing.assert_allclose(
+            result[cranial_segment + "r0"]
+            + result[joint_path + "CranialNode.sRel"]
+            @ result[cranial_segment + "Axes0"].T,
+            result[caudal_segment + "r0"]
+            + result[joint_path + "CaudalNode.sRel"]
+            @ result[caudal_segment + "Axes0"].T,
+            atol=1e-8,
+        )
+    for level in ("C1", "C6", "C7"):
+        np.testing.assert_allclose(
+            result[trunk + "Segments." + level + "Seg.InertiaObject.massCorrection.DensityTheoretical"],
+            result[trunk + "Data.unscaled.StandardParameters.Cervical." + level + "Mass"],
+        )
+    assert result[trunk + "Data.unscaled.StandardParameters.Cervical.C6Mass"] != pytest.approx(
+        result[trunk + "Data.unscaled.StandardParameters.Cervical.C1Mass"]
+    )

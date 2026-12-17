@@ -125,7 +125,7 @@ Segments.C7Seg.Axes0  ??=  Segments.T1Seg.Axes0;
 //SkullSeg
 Segments.SkullSeg.Axes0  ??=
   Segments.C1Seg.Axes0*
-  Segments.C1Seg.C1C0JntNode.ARel*
+  Joints.Cervical.C0C1.CaudalNode.ARel*
   #ifdef BM_MANNEQUIN_FILE
   RotMat((pi/180 )*Joints.JointPos.NeckExtension,z)*
   #else

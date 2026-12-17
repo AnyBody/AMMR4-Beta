@@ -115,48 +115,48 @@ AnyFolder IntervertebralAngles =
        AnyKinMeasureOrg LateralBending = { _INTERFACE_DOF_SELECT_(0) };
     };
     #endif
-    AnyFolder T1C7 = {
-       AnyKinMeasureOrg &Jnt = ...Joints.Cervical.T1C7;
+    AnyFolder C7T1 = {
+       AnyKinMeasureOrg &Jnt = ...Joints.Cervical.C7T1;
        AnyKinMeasureOrg Extension = { _INTERFACE_DOF_SELECT_(2) };
        AnyKinMeasureOrg Rotation = { _INTERFACE_DOF_SELECT_(1)  };
        AnyKinMeasureOrg LateralBending = { _INTERFACE_DOF_SELECT_(0) };
     };
-    AnyFolder C7C6 = {
-       AnyKinMeasureOrg &Jnt = ...Joints.Cervical.C7C6;
+    AnyFolder C6C7 = {
+       AnyKinMeasureOrg &Jnt = ...Joints.Cervical.C6C7;
        AnyKinMeasureOrg Extension = { _INTERFACE_DOF_SELECT_(2) };
        AnyKinMeasureOrg Rotation = { _INTERFACE_DOF_SELECT_(1)  };
        AnyKinMeasureOrg LateralBending = { _INTERFACE_DOF_SELECT_(0) };
     };
-    AnyFolder C6C5 = {
-       AnyKinMeasureOrg &Jnt = ...Joints.Cervical.C6C5;
+    AnyFolder C5C6 = {
+       AnyKinMeasureOrg &Jnt = ...Joints.Cervical.C5C6;
        AnyKinMeasureOrg Extension = { _INTERFACE_DOF_SELECT_(2) };
        AnyKinMeasureOrg Rotation = { _INTERFACE_DOF_SELECT_(1)  };
        AnyKinMeasureOrg LateralBending = { _INTERFACE_DOF_SELECT_(0) };
     };
-    AnyFolder C5C4 = {
-       AnyKinMeasureOrg &Jnt = ...Joints.Cervical.C5C4;
+    AnyFolder C4C5 = {
+       AnyKinMeasureOrg &Jnt = ...Joints.Cervical.C4C5;
        AnyKinMeasureOrg Extension = { _INTERFACE_DOF_SELECT_(2) };
        AnyKinMeasureOrg Rotation = { _INTERFACE_DOF_SELECT_(1)  };
        AnyKinMeasureOrg LateralBending = { _INTERFACE_DOF_SELECT_(0) };
     };
-    AnyFolder C4C3 = {
-       AnyKinMeasureOrg &Jnt = ...Joints.Cervical.C4C3;
+    AnyFolder C3C4 = {
+       AnyKinMeasureOrg &Jnt = ...Joints.Cervical.C3C4;
        AnyKinMeasureOrg Extension = { _INTERFACE_DOF_SELECT_(2) };
        AnyKinMeasureOrg Rotation = { _INTERFACE_DOF_SELECT_(1)  };
        AnyKinMeasureOrg LateralBending = { _INTERFACE_DOF_SELECT_(0) };
     };
-    AnyFolder C3C2 = {
-       AnyKinMeasureOrg &Jnt = ...Joints.Cervical.C3C2;
+    AnyFolder C2C3 = {
+       AnyKinMeasureOrg &Jnt = ...Joints.Cervical.C2C3;
        AnyKinMeasureOrg Extension = { _INTERFACE_DOF_SELECT_(2) };
        AnyKinMeasureOrg Rotation = { _INTERFACE_DOF_SELECT_(1)  };
        AnyKinMeasureOrg LateralBending = { _INTERFACE_DOF_SELECT_(0) };
     };
-    AnyFolder C2C1 = {
-       AnyKinMeasureOrg &Jnt = ...Joints.Cervical.C2C1;
+    AnyFolder C1C2 = {
+       AnyKinMeasureOrg &Jnt = ...Joints.Cervical.C1C2;
        AnyKinMeasureOrg Rotation = { _INTERFACE_DOF_SELECT_(0)  };
     };
-    AnyFolder C1C0 = {
-       AnyKinMeasureOrg &Jnt = ...Joints.Cervical.C1C0;
+    AnyFolder C0C1 = {
+       AnyKinMeasureOrg &Jnt = ...Joints.Cervical.C0C1;
        AnyKinMeasureOrg Extension = { _INTERFACE_DOF_SELECT_(0) };
     };
     #undef _INTERFACE_DOF_SELECT_
@@ -311,75 +311,75 @@ AnyFolder AngularVelocityMeasures = {
   #endif
 
 
-  AnyKinRotational T1C7JntMus =
+  AnyKinRotational C7T1JntMus =
   {
     Type = RotAxesAngles;
     AngVelOnOff = On;
-    AnyRefFrame &T1Node = ....Trunk.Segments.T1Seg.Superior.ICR.deZee.Postural;
-    AnyRefFrame &C7Node = ....Trunk.Segments.C7Seg.T1C7JntNode;
+    AnyRefFrame &T1Node = ....Trunk.Joints.Cervical.C7T1.CaudalNode;
+    AnyRefFrame &C7Node = ....Trunk.Joints.Cervical.C7T1.CranialNode;
   };
 
 
-  AnyKinRotational C7C6JntMus =
+  AnyKinRotational C6C7JntMus =
   {
     Type = RotAxesAngles;
     AngVelOnOff = On;
-    AnyRefFrame &C7Node = ....Trunk.Segments.C7Seg.C7C6JntNode;
-    AnyRefFrame &C6Node = ....Trunk.Segments.C6Seg.C7C6JntNode;
+    AnyRefFrame &C7Node = ....Trunk.Joints.Cervical.C6C7.CaudalNode;
+    AnyRefFrame &C6Node = ....Trunk.Joints.Cervical.C6C7.CranialNode;
   };
 
 
-  AnyKinRotational C6C5JntMus =
+  AnyKinRotational C5C6JntMus =
   {
     Type = RotAxesAngles;
     AngVelOnOff = On;
-    AnyRefFrame &C6Node = ....Trunk.Segments.C6Seg.C6C5JntNode;
-    AnyRefFrame &C5Node = ....Trunk.Segments.C5Seg.C6C5JntNode;
+    AnyRefFrame &C6Node = ....Trunk.Joints.Cervical.C5C6.CaudalNode;
+    AnyRefFrame &C5Node = ....Trunk.Joints.Cervical.C5C6.CranialNode;
   };
 
 
-  AnyKinRotational C5C4JntMus =
+  AnyKinRotational C4C5JntMus =
   {
     Type = RotAxesAngles;
     AngVelOnOff = On;
-    AnyRefFrame &C5Node = ....Trunk.Segments.C5Seg.C5C4JntNode;
-    AnyRefFrame &C4Node = ....Trunk.Segments.C4Seg.C5C4JntNode;
+    AnyRefFrame &C5Node = ....Trunk.Joints.Cervical.C4C5.CaudalNode;
+    AnyRefFrame &C4Node = ....Trunk.Joints.Cervical.C4C5.CranialNode;
   };
 
 
-  AnyKinRotational C4C3JntMus =
+  AnyKinRotational C3C4JntMus =
   {
     Type = RotAxesAngles;
     AngVelOnOff = On;
-    AnyRefFrame &C4Node = ....Trunk.Segments.C4Seg.C4C3JntNode;
-    AnyRefFrame &C3Node = ....Trunk.Segments.C3Seg.C4C3JntNode;
+    AnyRefFrame &C4Node = ....Trunk.Joints.Cervical.C3C4.CaudalNode;
+    AnyRefFrame &C3Node = ....Trunk.Joints.Cervical.C3C4.CranialNode;
   };
 
 
-  AnyKinRotational C3C2JntMus =
+  AnyKinRotational C2C3JntMus =
   {
     Type = RotAxesAngles;
     AngVelOnOff = On;
-    AnyRefFrame &C3Node = ....Trunk.Segments.C3Seg.C3C2JntNode;
-    AnyRefFrame &C2Node = ....Trunk.Segments.C2Seg.C3C2JntNode;
+    AnyRefFrame &C3Node = ....Trunk.Joints.Cervical.C2C3.CaudalNode;
+    AnyRefFrame &C2Node = ....Trunk.Joints.Cervical.C2C3.CranialNode;
   };
 
 
-  AnyKinRotational C2C1JntMus =
+  AnyKinRotational C1C2JntMus =
   {
     Type = RotAxesAngles;
     AngVelOnOff = On;
-    AnyRefFrame &C2Node = ....Trunk.Segments.C2Seg.C2C1JntNode;
-    AnyRefFrame &C1Node = ....Trunk.Segments.C1Seg.C2C1JntNode;
+    AnyRefFrame &C2Node = ....Trunk.Joints.Cervical.C1C2.CaudalNode;
+    AnyRefFrame &C1Node = ....Trunk.Joints.Cervical.C1C2.CranialNode;
   };
 
 
-  AnyKinRotational C1C0JntMus =
+  AnyKinRotational C0C1JntMus =
   {
     Type = RotAxesAngles;
     AngVelOnOff = On;
-    AnyRefFrame &C1Node = ....Trunk.Segments.C1Seg.C1C0JntNode;
-    AnyRefFrame &C0Node = ....Trunk.Segments.SkullSeg.C1C0JntNode;
+    AnyRefFrame &C1Node = ....Trunk.Joints.Cervical.C0C1.CaudalNode;
+    AnyRefFrame &C0Node = ....Trunk.Joints.Cervical.C0C1.CranialNode;
   };
 
   // End of rotational measures used for joint nuscles

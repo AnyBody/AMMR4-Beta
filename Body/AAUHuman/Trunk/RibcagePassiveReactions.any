@@ -3,10 +3,10 @@
 
 // Lumabr and cervical regions have joint muscles, but thoracic does not have it yet. So we add the reactions on the intervertebral joints.
 //  Cervical.Flexion.rhythmC2C7 = { Reaction.Type = repmat(nDim, On); };
-//  Cervical.Flexion.rhythmC1C0SkullThoraxFlexion = { Reaction.Type = repmat(nDim, On); };
+//  Cervical.Flexion.rhythmC0C1SkullThoraxFlexion = { Reaction.Type = repmat(nDim, On); };
 //  Cervical.LateralBending.rhythmC2C7 = { Reaction.Type = repmat(nDim, On); };
 //  Cervical.Rotation.rhythmC2C7 = { Reaction.Type = repmat(nDim, On); };
-//  Cervical.Rotation.rhythmC2C1SkullThoraxRotation = { Reaction.Type = repmat(nDim, On); };
+//  Cervical.Rotation.rhythmC1C2SkullThoraxRotation = { Reaction.Type = repmat(nDim, On); };
 //  Lumbar.SpineRhythmDrvFlexion = { Reaction.Type = {Off, On, On, On, On, On}; };// SacrumPelvisReaction is always On, since we dont have the necessary musculature
 //  Lumbar.SpineRhythmDrvRotation = { Reaction.Type = {Off, On, On, On, On, On}; };// SacrumPelvisReaction is always On, since we dont have the necessary musculature
 //  Lumbar.SpineRhythmDrvLatBending = { Reaction.Type = {Off, On, On, On, On, On}; };// SacrumPelvisReaction is always On, since we dont have the necessary musculature

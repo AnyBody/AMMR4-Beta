@@ -2,7 +2,7 @@
 SelectedOutput.Trunk = {
 
   /// The joint reaction force is expressed in the local reference frame on the proximal segment in the joint.
-  /// This reference frame (RotNode) is located inside the joint node on the proximal segment and aligned with
+  /// This cervical anatomical reference frame is located at the joint on the proximal segment and aligned with
   /// the vertebral body of the vertebra to compute the compression and shear force on the vertebra.
   /// The force is acting on the distal segment due to the proximal segment.
   SelectedOutputGroup JointReactionForce = {
@@ -157,75 +157,75 @@ SelectedOutput.Trunk = {
     #endif
 
     /// Right positive
-    AnyVar C7T1MedioLateralShearForce = ...Trunk.Joints.Cervical.T1C7.ReactionForceRotated.Flocal[2];
+    AnyVar C7T1MedioLateralShearForce = ...Trunk.Joints.Cervical.C7T1.ReactionForceRotated.Flocal[2];
     /// Distal (superior) positive
-    AnyVar C7T1CompressionForce = ...Trunk.Joints.Cervical.T1C7.ReactionForceRotated.Flocal[1];
+    AnyVar C7T1CompressionForce = ...Trunk.Joints.Cervical.C7T1.ReactionForceRotated.Flocal[1];
     /// Anterior positive
-    AnyVar C7T1AnteroPosteriorShearForce = ...Trunk.Joints.Cervical.T1C7.ReactionForceRotated.Flocal[0];
+    AnyVar C7T1AnteroPosteriorShearForce = ...Trunk.Joints.Cervical.C7T1.ReactionForceRotated.Flocal[0];
     //Thorax ref
 
     /// Right positive
-    AnyVar C6C7MedioLateralShearForce = ...Trunk.Joints.Cervical.C7C6.ReactionForceRotated.Flocal[2];
+    AnyVar C6C7MedioLateralShearForce = ...Trunk.Joints.Cervical.C6C7.ReactionForceRotated.Flocal[2];
     /// Distal (superior) positive
-    AnyVar C6C7CompressionForce = ...Trunk.Joints.Cervical.C7C6.ReactionForceRotated.Flocal[1];
+    AnyVar C6C7CompressionForce = ...Trunk.Joints.Cervical.C6C7.ReactionForceRotated.Flocal[1];
     /// Anterior positive
-    AnyVar C6C7AnteroPosteriorShearForce = ...Trunk.Joints.Cervical.C7C6.ReactionForceRotated.Flocal[0];
+    AnyVar C6C7AnteroPosteriorShearForce = ...Trunk.Joints.Cervical.C6C7.ReactionForceRotated.Flocal[0];
     //C7 ref
 
     /// Right positive
-    AnyVar C5C6MedioLateralShearForce = ...Trunk.Joints.Cervical.C6C5.ReactionForceRotated.Flocal[2];
+    AnyVar C5C6MedioLateralShearForce = ...Trunk.Joints.Cervical.C5C6.ReactionForceRotated.Flocal[2];
     /// Distal (superior) positive
-    AnyVar C5C6CompressionForce = ...Trunk.Joints.Cervical.C6C5.ReactionForceRotated.Flocal[1];
+    AnyVar C5C6CompressionForce = ...Trunk.Joints.Cervical.C5C6.ReactionForceRotated.Flocal[1];
     /// Anterior positive
-    AnyVar C5C6AnteroPosteriorShearForce = ...Trunk.Joints.Cervical.C6C5.ReactionForceRotated.Flocal[0];
+    AnyVar C5C6AnteroPosteriorShearForce = ...Trunk.Joints.Cervical.C5C6.ReactionForceRotated.Flocal[0];
     //C6 ref
 
     /// Right positive
-    AnyVar C4C5MedioLateralShearForce = ...Trunk.Joints.Cervical.C5C4.ReactionForceRotated.Flocal[2];
+    AnyVar C4C5MedioLateralShearForce = ...Trunk.Joints.Cervical.C4C5.ReactionForceRotated.Flocal[2];
     /// Distal (superior) positive
-    AnyVar C4C5CompressionForce = ...Trunk.Joints.Cervical.C5C4.ReactionForceRotated.Flocal[1];
+    AnyVar C4C5CompressionForce = ...Trunk.Joints.Cervical.C4C5.ReactionForceRotated.Flocal[1];
     /// Anterior positive
-    AnyVar C4C5AnteroPosteriorShearForce = ...Trunk.Joints.Cervical.C5C4.ReactionForceRotated.Flocal[0];
+    AnyVar C4C5AnteroPosteriorShearForce = ...Trunk.Joints.Cervical.C4C5.ReactionForceRotated.Flocal[0];
     //C5 ref
 
     /// Right positive
-    AnyVar C3C4MedioLateralShearForce = ...Trunk.Joints.Cervical.C4C3.ReactionForceRotated.Flocal[2];
+    AnyVar C3C4MedioLateralShearForce = ...Trunk.Joints.Cervical.C3C4.ReactionForceRotated.Flocal[2];
     /// Distal (superior) positive
-    AnyVar C3C4CompressionForce = ...Trunk.Joints.Cervical.C4C3.ReactionForceRotated.Flocal[1];
+    AnyVar C3C4CompressionForce = ...Trunk.Joints.Cervical.C3C4.ReactionForceRotated.Flocal[1];
     /// Anterior positive
-    AnyVar C3C4AnteroPosteriorShearForce = ...Trunk.Joints.Cervical.C4C3.ReactionForceRotated.Flocal[0];
+    AnyVar C3C4AnteroPosteriorShearForce = ...Trunk.Joints.Cervical.C3C4.ReactionForceRotated.Flocal[0];
     //C4 ref
 
     /// Right positive
-    AnyVar C2C3MedioLateralShearForce = ...Trunk.Joints.Cervical.C3C2.ReactionForceRotated.Flocal[2];
+    AnyVar C2C3MedioLateralShearForce = ...Trunk.Joints.Cervical.C2C3.ReactionForceRotated.Flocal[2];
     /// Distal (superior) positive
-    AnyVar C2C3CompressionForce = ...Trunk.Joints.Cervical.C3C2.ReactionForceRotated.Flocal[1];
+    AnyVar C2C3CompressionForce = ...Trunk.Joints.Cervical.C2C3.ReactionForceRotated.Flocal[1];
     /// Anterior positive
-    AnyVar C2C3AnteroPosteriorShearForce = ...Trunk.Joints.Cervical.C3C2.ReactionForceRotated.Flocal[0];
+    AnyVar C2C3AnteroPosteriorShearForce = ...Trunk.Joints.Cervical.C2C3.ReactionForceRotated.Flocal[0];
     //C3 ref
 
     /// Right positive
-    AnyVar C1C2MedioLateralShearForce = ...Trunk.Joints.Cervical.C2C1.ReactionForceRotated.Flocal[2];
+    AnyVar C1C2MedioLateralShearForce = ...Trunk.Joints.Cervical.C1C2.ReactionForceRotated.Flocal[2];
     /// Distal (superior) positive
-    AnyVar C1C2CompressionForce = ...Trunk.Joints.Cervical.C2C1.ReactionForceRotated.Flocal[1];
+    AnyVar C1C2CompressionForce = ...Trunk.Joints.Cervical.C1C2.ReactionForceRotated.Flocal[1];
     /// Anterior positive
-    AnyVar C1C2AnteroPosteriorShearForce = ...Trunk.Joints.Cervical.C2C1.ReactionForceRotated.Flocal[0];
+    AnyVar C1C2AnteroPosteriorShearForce = ...Trunk.Joints.Cervical.C1C2.ReactionForceRotated.Flocal[0];
     /// Extension positive
-    AnyVar C1C2FlexionExtensionMoment = -1*(...Trunk.Joints.Cervical.C2C1.Constraints.Reaction.RefFrameOutput.M[0]*...Trunk.Joints.Cervical.C2C1.C2Node.RotNode.Axes)[2];
+    AnyVar C1C2FlexionExtensionMoment = -1*(...Trunk.Joints.Cervical.C1C2.Constraints.Reaction.RefFrameOutput.M[0]*...Trunk.Segments.C2Seg.Superior.ICR.deZee.Anatomical.Axes)[2];
     /// Right positive
-    AnyVar C1C2LateralMoment = -1*(...Trunk.Joints.Cervical.C2C1.Constraints.Reaction.RefFrameOutput.M[0]*...Trunk.Joints.Cervical.C2C1.C2Node.RotNode.Axes)[0];
+    AnyVar C1C2LateralMoment = -1*(...Trunk.Joints.Cervical.C1C2.Constraints.Reaction.RefFrameOutput.M[0]*...Trunk.Segments.C2Seg.Superior.ICR.deZee.Anatomical.Axes)[0];
     //C2 ref
 
     /// Right positive
-    AnyVar C0C1MedioLateralShearForce = ...Trunk.Joints.Cervical.C1C0.ReactionForceRotated.Flocal[2];
+    AnyVar C0C1MedioLateralShearForce = ...Trunk.Joints.Cervical.C0C1.ReactionForceRotated.Flocal[2];
     /// Distal (superior) positive
-    AnyVar C0C1CompressionForce = ...Trunk.Joints.Cervical.C1C0.ReactionForceRotated.Flocal[1];
+    AnyVar C0C1CompressionForce = ...Trunk.Joints.Cervical.C0C1.ReactionForceRotated.Flocal[1];
     /// Anterior positive
-    AnyVar C0C1AnteroPosteriorShearForce = ...Trunk.Joints.Cervical.C1C0.ReactionForceRotated.Flocal[0];
+    AnyVar C0C1AnteroPosteriorShearForce = ...Trunk.Joints.Cervical.C0C1.ReactionForceRotated.Flocal[0];
     /// Left positive
-    AnyVar C0C1AxialMoment = -1*(...Trunk.Joints.Cervical.C1C0.Constraints.Reaction.RefFrameOutput.M[0]*...Trunk.Joints.Cervical.C1C0.C1Node.RotNode.Axes)[1];
+    AnyVar C0C1AxialMoment = -1*(...Trunk.Joints.Cervical.C0C1.Constraints.Reaction.RefFrameOutput.M[0]*...Trunk.Segments.C1Seg.Superior.ICR.deZee.Anatomical.Axes)[1];
     /// Right positive
-    AnyVar C0C1LateralMoment = -1*(...Trunk.Joints.Cervical.C1C0.Constraints.Reaction.RefFrameOutput.M[0]*...Trunk.Joints.Cervical.C1C0.C1Node.RotNode.Axes)[0];
+    AnyVar C0C1LateralMoment = -1*(...Trunk.Joints.Cervical.C0C1.Constraints.Reaction.RefFrameOutput.M[0]*...Trunk.Segments.C1Seg.Superior.ICR.deZee.Anatomical.Axes)[0];
     //C1 ref
 
   }; //End JointReactionForce

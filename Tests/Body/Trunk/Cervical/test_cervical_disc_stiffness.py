@@ -15,7 +15,7 @@ def test_cervical_disc_moment_direction(
     model = Path(__file__).parents[1] / "Thoracic" / "test_trunk_load_pos.any"
     stiffness = "Main.HumanModel.BodyModel.Trunk.ElasticElements.CervicalDiscStiffness."
     joints = "Main.HumanModel.BodyModel.Trunk.Joints.Cervical."
-    joint_names = ("T1C7", "C7C6", "C6C5", "C5C4", "C4C3", "C3C2")
+    joint_names = ("C7T1", "C6C7", "C5C6", "C4C5", "C3C4", "C2C3")
     commands = [
         mc.Load(model, defs={
             "TEST_NAME": '"test_cervical_disc_stiffness"',
@@ -37,7 +37,7 @@ def test_cervical_disc_moment_direction(
             mc.Dump(stiffness + moment + ".rot.Pos"),
             mc.Dump(stiffness + moment + ".F"),
         ])
-    for joint in ("C2C1", "C1C0"):
+    for joint in ("C1C2", "C0C1"):
         commands.append(mc.Dump(joints + joint + ".rotAnatomical.Pos"))
 
     result = AnyPyProcess(
@@ -57,7 +57,7 @@ def test_cervical_disc_moment_direction(
         coefficient = result[stiffness + curve + ".PolyCoef"][0][1]
         assert force == pytest.approx(coefficient * angle * 180 / math.pi)
 
-    for joint in ("C2C1", "C1C0"):
+    for joint in ("C1C2", "C0C1"):
         assert all(
             math.isfinite(angle)
             for angle in result[joints + joint + ".rotAnatomical.Pos"]
@@ -75,7 +75,7 @@ def test_lumbar_and_cervical_disc_curves_follow_physical_flexion(flexion):
     neck_posture = -12 if flexion else 12
     regions = (
         (lumbar, "L4L5Moment", "Lumbar.L4L5", 1),
-        (cervical, "C7C6DiscMoment", "Cervical.C7C6", 1),
+        (cervical, "C6C7DiscMoment", "Cervical.C6C7", 1),
     )
     commands = [
         mc.Load(model, defs={
@@ -130,7 +130,7 @@ def test_lateral_disc_curve_follows_bending_not_axial_rotation(side):
     cervical = elastic + "CervicalDiscStiffness."
     regions = (
         (lumbar, "Lumbar.L4L5", "L4L5Moment", side > 0, 1),
-        (cervical, "Cervical.C7C6", "C7C6DiscMoment", side < 0, -1),
+        (cervical, "Cervical.C6C7", "C6C7DiscMoment", side < 0, -1),
     )
     commands = [
         mc.Load(model, defs={
@@ -194,7 +194,7 @@ def test_neck_flexion_and_legacy_extension_controls_agree(flexion_angle):
     posture = "Main.HumanModel.Mannequin.Posture."
     trunk = "Main.HumanModel.BodyModel.Trunk."
     flexion = "Main.HumanModel.BodyModel.Interface.Trunk.SkullThoraxFlexion.Pos"
-    rotation = trunk + "Joints.Cervical.C7C6.rotAnatomical.Pos"
+    rotation = trunk + "Joints.Cervical.C6C7.rotAnatomical.Pos"
     macros = []
     for control, value in (
         ("NeckFlexion", flexion_angle),

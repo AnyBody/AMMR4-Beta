@@ -5,11 +5,11 @@ AnyFolder Skull = {
   AnyVar HeadHeight = HeadWithoutNeckHeight; ///<The height of the body parts from C7-T1 to ear canal
   AnyVar HeadDepth = 0.2299; ///<distance from most anterior point on the forehead to the most posterior point on the back of the head
   AnyVar HeadWidth = 0.1800; ///<distance from  most lateral point to most medial point on head
-  AnyVar NeckLength = 0.1390; ///<vertical distance from the C7/T1 joint to Segments.C1Seg.C1C0JntNode.sRel
+  AnyVar NeckLength = 0.1390; ///<vertical distance from the C7/T1 joint to Joints.Cervical.C0C1.CaudalNode.sRel
 
   AnyFloat Jii                                     = {181.0,173.0,236.0}/10000;
   AnyFloat sCoM_pos                                = {0.0,0.0,0.0};
-  AnyFloat C1C0JntNode_pos                         = {0.0000000, 0.0000000, 0.0000000};
+  AnyFloat C0C1JntNode_pos                         = {0.0000000, 0.0000000, 0.0000000};
   AnyFloat NeckNode_pos                            = {0.0000000, 0.0000000, 0.0000000};
   AnyFloat TopOfHead_pos                           = {0.0000000, 0.1400000, 0.0000000};
   AnyFloat SkullContactNode_pos                    = {-0.1100000, 0.03000000, 0.0000000};
@@ -5743,7 +5743,7 @@ AnyFolder Thorax = {
   AnyVar BodyMass = 75;  ///< This is a body mass that the trunk dataset is based on
 
   AnyVar UBHeight =  0.50; //Upperbody height
-  AnyVar Height = vnorm( .C1.C1C0JntNode_pos - .L5.L5SacrumJntNode_pos);///< Height computed from the L5SacrumJnt to C1 node
+  AnyVar Height = vnorm( .C1.C0C1JntNode_pos - .L5.L5SacrumJntNode_pos);///< Height computed from the L5SacrumJnt to C1 node
   AnyVar Width = 0.3881839;///< Shoulder width
   AnyVar Depth = 0.1870;///< Horizontal distance between (midpoint of LongissimusThoracisT8S3Via3NodeL and LongissimusThoracisT8S3Via3NodeR) and (midpoint of RectusAbdominisCP_CO6ViaNodeR and RectusAbdominisCP_CO6ViaNodeL)
 

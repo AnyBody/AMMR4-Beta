@@ -1,100 +1,100 @@
 /**
-Definitions of the Joints of the cervical spine spine. From T1C7 to Skull
+Definitions of the Joints of the cervical spine spine. From C7T1 to Skull
 */
-TrunkCervicalJoint C7C6(
-  CAUDAL_ROT_NODE = ....Segments.C7Seg.C7C6JntNode,
-  CRANIAL_ROT_NODE = ....Segments.C6Seg.C7C6JntNode,
-  REACTION_FRAME = ....Segments.C7Seg.C7C6JntNode.RotNode,
+TrunkCervicalJoint C6C7(
+  CAUDAL_ROT_NODE = ....Segments.C7Seg.Superior.ICR.deZee.Postural,
+  CRANIAL_ROT_NODE = ....Segments.C6Seg.Inferior.ICR.deZee.Postural,
+  REACTION_FRAME = ....Segments.C7Seg.Superior.ICR.deZee.Anatomical,
   REACTION_SEGMENT = ....Segments.C7Seg
 ) = {
-  AnyRefNode &C7Node = ...Segments.C7Seg.C7C6JntNode;
-  AnyRefNode &C6Node = ...Segments.C6Seg.C7C6JntNode;
+  AnyRefNode &CaudalNode = ...Segments.C7Seg.Superior.ICR.deZee.Postural;
+  AnyRefNode &CranialNode = ...Segments.C6Seg.Inferior.ICR.deZee.Postural;
 };
 
 #if BM_TRUNK_THORACIC_MODEL == _THORACIC_MODEL_RIGID_
-  TrunkCervicalJoint T1C7(
+  TrunkCervicalJoint C7T1(
     CAUDAL_ROT_NODE = ....Segments.T1Seg.Superior.ICR.deZee.Postural,
-    CRANIAL_ROT_NODE = ....Segments.C7Seg.T1C7JntNode,
+    CRANIAL_ROT_NODE = ....Segments.C7Seg.Inferior.ICR.deZee.Postural,
     REACTION_FRAME = ....Segments.T1Seg.Superior.ICR.deZee.Anatomical,
     REACTION_SEGMENT = ....Segments.ThoraxSeg
   ) = {
-    AnyRefNode &T1Node = ...Segments.T1Seg.Superior.ICR.deZee.Postural;
-    AnyRefNode &C7Node = ...Segments.C7Seg.T1C7JntNode;
+    AnyRefNode &CaudalNode = ...Segments.T1Seg.Superior.ICR.deZee.Postural;
+    AnyRefNode &CranialNode = ...Segments.C7Seg.Inferior.ICR.deZee.Postural;
   };
 #else
-  TrunkCervicalJoint T1C7(
+  TrunkCervicalJoint C7T1(
     CAUDAL_ROT_NODE = ....Segments.T1Seg.Superior.ICR.deZee.Postural,
-    CRANIAL_ROT_NODE = ....Segments.C7Seg.T1C7JntNode,
+    CRANIAL_ROT_NODE = ....Segments.C7Seg.Inferior.ICR.deZee.Postural,
     REACTION_FRAME = ....Segments.T1Seg.Superior.ICR.deZee.Anatomical,
     REACTION_SEGMENT = ....Segments.T1Seg
   ) = {
-    AnyRefNode &T1Node = ...Segments.T1Seg.Superior.ICR.deZee.Postural;
-    AnyRefNode &C7Node = ...Segments.C7Seg.T1C7JntNode;
+    AnyRefNode &CaudalNode = ...Segments.T1Seg.Superior.ICR.deZee.Postural;
+    AnyRefNode &CranialNode = ...Segments.C7Seg.Inferior.ICR.deZee.Postural;
   };
 #endif
 
-TrunkCervicalJoint C6C5(
-  CAUDAL_ROT_NODE = ....Segments.C6Seg.C6C5JntNode,
-  CRANIAL_ROT_NODE = ....Segments.C5Seg.C6C5JntNode,
-  REACTION_FRAME = ....Segments.C6Seg.C6C5JntNode.RotNode,
+TrunkCervicalJoint C5C6(
+  CAUDAL_ROT_NODE = ....Segments.C6Seg.Superior.ICR.deZee.Postural,
+  CRANIAL_ROT_NODE = ....Segments.C5Seg.Inferior.ICR.deZee.Postural,
+  REACTION_FRAME = ....Segments.C6Seg.Superior.ICR.deZee.Anatomical,
   REACTION_SEGMENT = ....Segments.C6Seg
 ) = {
-  AnyRefNode &C6Node = ...Segments.C6Seg.C6C5JntNode;
-  AnyRefNode &C5Node = ...Segments.C5Seg.C6C5JntNode;
+  AnyRefNode &CaudalNode = ...Segments.C6Seg.Superior.ICR.deZee.Postural;
+  AnyRefNode &CranialNode = ...Segments.C5Seg.Inferior.ICR.deZee.Postural;
 };
 
-TrunkCervicalJoint C5C4(
-  CAUDAL_ROT_NODE = ....Segments.C5Seg.C5C4JntNode,
-  CRANIAL_ROT_NODE = ....Segments.C4Seg.C5C4JntNode,
-  REACTION_FRAME = ....Segments.C5Seg.C5C4JntNode.RotNode,
+TrunkCervicalJoint C4C5(
+  CAUDAL_ROT_NODE = ....Segments.C5Seg.Superior.ICR.deZee.Postural,
+  CRANIAL_ROT_NODE = ....Segments.C4Seg.Inferior.ICR.deZee.Postural,
+  REACTION_FRAME = ....Segments.C5Seg.Superior.ICR.deZee.Anatomical,
   REACTION_SEGMENT = ....Segments.C5Seg
 ) = {
-  AnyRefNode &C5Node = ...Segments.C5Seg.C5C4JntNode;
-  AnyRefNode &C4Node = ...Segments.C4Seg.C5C4JntNode;
+  AnyRefNode &CaudalNode = ...Segments.C5Seg.Superior.ICR.deZee.Postural;
+  AnyRefNode &CranialNode = ...Segments.C4Seg.Inferior.ICR.deZee.Postural;
 };
 
-TrunkCervicalJoint C4C3(
-  CAUDAL_ROT_NODE = ....Segments.C4Seg.C4C3JntNode,
-  CRANIAL_ROT_NODE = ....Segments.C3Seg.C4C3JntNode,
-  REACTION_FRAME = ....Segments.C4Seg.C4C3JntNode.RotNode,
+TrunkCervicalJoint C3C4(
+  CAUDAL_ROT_NODE = ....Segments.C4Seg.Superior.ICR.deZee.Postural,
+  CRANIAL_ROT_NODE = ....Segments.C3Seg.Inferior.ICR.deZee.Postural,
+  REACTION_FRAME = ....Segments.C4Seg.Superior.ICR.deZee.Anatomical,
   REACTION_SEGMENT = ....Segments.C4Seg
 ) = {
-  AnyRefNode &C4Node = ...Segments.C4Seg.C4C3JntNode;
-  AnyRefNode &C3Node = ...Segments.C3Seg.C4C3JntNode;
+  AnyRefNode &CaudalNode = ...Segments.C4Seg.Superior.ICR.deZee.Postural;
+  AnyRefNode &CranialNode = ...Segments.C3Seg.Inferior.ICR.deZee.Postural;
 };
 
-TrunkCervicalJoint C3C2(
-  CAUDAL_ROT_NODE = ....Segments.C3Seg.C3C2JntNode,
-  CRANIAL_ROT_NODE = ....Segments.C2Seg.C3C2JntNode,
-  REACTION_FRAME = ....Segments.C3Seg.C3C2JntNode.RotNode,
+TrunkCervicalJoint C2C3(
+  CAUDAL_ROT_NODE = ....Segments.C3Seg.Superior.ICR.deZee.Postural,
+  CRANIAL_ROT_NODE = ....Segments.C2Seg.Inferior.ICR.deZee.Postural,
+  REACTION_FRAME = ....Segments.C3Seg.Superior.ICR.deZee.Anatomical,
   REACTION_SEGMENT = ....Segments.C3Seg
 ) = {
-  AnyRefNode &C3Node = ...Segments.C3Seg.C3C2JntNode;
-  AnyRefNode &C2Node = ...Segments.C2Seg.C3C2JntNode;
+  AnyRefNode &CaudalNode = ...Segments.C3Seg.Superior.ICR.deZee.Postural;
+  AnyRefNode &CranialNode = ...Segments.C2Seg.Inferior.ICR.deZee.Postural;
 };
 
-TrunkCervicalJoint C2C1(
-  CAUDAL_ROT_NODE = ....Segments.C2Seg.C2C1JntNode,
-  CRANIAL_ROT_NODE = ....Segments.C1Seg.C2C1JntNode,
-  REACTION_FRAME = ....Segments.C2Seg.C2C1JntNode.RotNode,
+TrunkCervicalJoint C1C2(
+  CAUDAL_ROT_NODE = ....Segments.C2Seg.Superior.ICR.deZee.Postural,
+  CRANIAL_ROT_NODE = ....Segments.C1Seg.Inferior.ICR.deZee.Postural,
+  REACTION_FRAME = ....Segments.C2Seg.Superior.ICR.deZee.Anatomical,
   REACTION_SEGMENT = ....Segments.C2Seg,
   __CLASS__ = AnyRevoluteJoint
 ) = {
   Axis = y;
-  AnyRefNode &C2Node = ...Segments.C2Seg.C2C1JntNode;
-  AnyRefNode &C1Node = ...Segments.C1Seg.C2C1JntNode;
+  AnyRefNode &CaudalNode = ...Segments.C2Seg.Superior.ICR.deZee.Postural;
+  AnyRefNode &CranialNode = ...Segments.C1Seg.Inferior.ICR.deZee.Postural;
 };
 
-TrunkCervicalJoint C1C0(
-  CAUDAL_ROT_NODE = ....Segments.C1Seg.C1C0JntNode,
-  CRANIAL_ROT_NODE = ....Segments.SkullSeg.C1C0JntNode,
-  REACTION_FRAME = ....Segments.C1Seg.C1C0JntNode.RotNode,
+TrunkCervicalJoint C0C1(
+  CAUDAL_ROT_NODE = ....Segments.C1Seg.Superior.ICR.deZee.Postural,
+  CRANIAL_ROT_NODE = ....Segments.SkullSeg.C0C1JntNode,
+  REACTION_FRAME = ....Segments.C1Seg.Superior.ICR.deZee.Anatomical,
   REACTION_SEGMENT = ....Segments.C1Seg,
   __CLASS__ = AnyRevoluteJoint
 ) = {
   Axis = z;
-  AnyRefNode &C1Node = ...Segments.C1Seg.C1C0JntNode;
-  AnyRefNode &C0Node = ...Segments.SkullSeg.C1C0JntNode;
+  AnyRefNode &CaudalNode = ...Segments.C1Seg.Superior.ICR.deZee.Postural;
+  AnyRefNode &CranialNode = ...Segments.SkullSeg.C0C1JntNode;
 };
 
 
@@ -114,12 +114,12 @@ AnyFolder Flexion = {
   {
      AnyFloat RhythmCoefficients ??= {0.086, 0.175, 0.22, 0.223, 0.18, 0.116};
      Measures.Input  = {
-       AnyKinMeasure& ref1 = ....C3C2;
-       AnyKinMeasure& ref2 = ....C4C3;
-       AnyKinMeasure& ref3 = ....C5C4;
-       AnyKinMeasure& ref4 = ....C6C5;
-       AnyKinMeasure& ref5 = ....C7C6;
-       AnyKinMeasure& ref6 = ....T1C7;
+       AnyKinMeasure& ref1 = ....C2C3;
+       AnyKinMeasure& ref2 = ....C3C4;
+       AnyKinMeasure& ref3 = ....C4C5;
+       AnyKinMeasure& ref4 = ....C5C6;
+       AnyKinMeasure& ref5 = ....C6C7;
+       AnyKinMeasure& ref6 = ....C7T1;
        MeasureOrganizer = iarr(0, 3, 17)+2;
     };
 
@@ -129,14 +129,14 @@ AnyFolder Flexion = {
 
    };
 
-   RhythmDriverLinear rhythmC1C0SkullThoraxFlexion( _REDEFINE_VARIABLES=On) =
+   RhythmDriverLinear rhythmC0C1SkullThoraxFlexion( _REDEFINE_VARIABLES=On) =
    {
-     // The -1 is because C1C0Jnt is a revolute jnt and has the opposite signs for output.
+     // The -1 is because C0C1Jnt is a revolute jnt and has the opposite signs for output.
      AnyVector RhythmCoefficients ??= {122/40,-1};
 
      Measures.Input  = {
        AnyKinMeasure& ref = ...SkullThoraxFlexion;
-       AnyKinMeasure& u1 = ....C1C0;  // z direction
+       AnyKinMeasure& u1 = ....C0C1;  // z direction
        MeasureOrganizer = {0, 1};
      };
 
@@ -166,12 +166,12 @@ AnyFolder LateralBending = {
   {
      AnyVector RhythmCoefficients ??= {0.123, 0.164, 0.179, 0.19, 0.181, 0.163};
      Measures.Input  = {
-       AnyKinMeasure& ref1 = ....C3C2;
-       AnyKinMeasure& ref2 = ....C4C3;
-       AnyKinMeasure& ref3 = ....C5C4;
-       AnyKinMeasure& ref4 = ....C6C5;
-       AnyKinMeasure& ref5 = ....C7C6;
-       AnyKinMeasure& ref6 = ....T1C7;
+       AnyKinMeasure& ref1 = ....C2C3;
+       AnyKinMeasure& ref2 = ....C3C4;
+       AnyKinMeasure& ref3 = ....C4C5;
+       AnyKinMeasure& ref4 = ....C5C6;
+       AnyKinMeasure& ref5 = ....C6C7;
+       AnyKinMeasure& ref6 = ....C7T1;
        MeasureOrganizer = iarr(0, 3, 17)+0;
     };
 
@@ -196,12 +196,12 @@ AnyFolder Rotation = {
   {
      AnyVector RhythmCoefficients ??= {0.0722, 0.1413, 0.2175, 0.2337, 0.2175, 0.1179};
      Measures.Input  = {
-       AnyKinMeasure& ref1 = ....C3C2;
-       AnyKinMeasure& ref2 = ....C4C3;
-       AnyKinMeasure& ref3 = ....C5C4;
-       AnyKinMeasure& ref4 = ....C6C5;
-       AnyKinMeasure& ref5 = ....C7C6;
-       AnyKinMeasure& ref6 = ....T1C7;
+       AnyKinMeasure& ref1 = ....C2C3;
+       AnyKinMeasure& ref2 = ....C3C4;
+       AnyKinMeasure& ref3 = ....C4C5;
+       AnyKinMeasure& ref4 = ....C5C6;
+       AnyKinMeasure& ref5 = ....C6C7;
+       AnyKinMeasure& ref6 = ....C7T1;
        MeasureOrganizer = iarr(0, 3, 17)+1;
     };
      #if BM_TRUNK_CERVICAL_RHYTHM == _RHYTHM_SOFT_
@@ -209,13 +209,13 @@ AnyFolder Rotation = {
      #endif
    };
 
-   RhythmDriverLinear rhythmC2C1SkullThoraxRotation( _REDEFINE_VARIABLES=On) =
+   RhythmDriverLinear rhythmC1C2SkullThoraxRotation( _REDEFINE_VARIABLES=On) =
    {
      AnyVector RhythmCoefficients ??= {0.2721+0.3061, 0.2721};
 
      Measures.Input  = {
        AnyKinMeasure& ref = ...SkullThoraxRotation;
-       AnyKinMeasure& u1 = ....C2C1;  // y direction
+       AnyKinMeasure& u1 = ....C1C2;  // y direction
        MeasureOrganizer = {0, 1};
      };
 

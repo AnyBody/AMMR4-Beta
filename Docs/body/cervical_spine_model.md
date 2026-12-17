@@ -13,6 +13,50 @@ joints and kinematics are therefore included by default.
 The segments of the cervical spine model are always present, but the muscles are
 not enabled by default. 
 
+## Segment structure
+
+The C1-C7 vertebrae and the skull use the shared trunk segment template for
+their common segment structure. Each vertebra retains its own cervical
+joint-center frames, facet or endplate orientation, and muscle attachment nodes.
+The template positions cervical postural frames using the joint-center model
+parameters; their anatomical frames use superior articular facets on C1-C2 and
+endplate landmarks on C3-C7. The skull
+retains its separate head scaling, anatomical frame, inertia, and head-specific
+landmarks within its template instantiation.
+Matrix-based cervical inertia uses the corresponding vertebra's mass under
+`StandardParameters.Cervical`, including `C6Mass` for C6.
+
+Each vertebra exposes `Superior` and `Inferior` endplate and `ICR.deZee`
+joint-center frames. The name is shared with the lumbar frames, but the
+cervical positions use cervical joint-center data. C1-C2 use their superior
+articular facets as a surrogate for the superior
+endplate; C3-C6 use uncinate process landmarks as temporary lateral endplate
+surrogates, while C7 has lateral endplate landmarks. Because the
+dataset has no measured inferior endplate landmarks for C1-C7, the inferior
+footprint is an approximation: in the unscaled model parameters, the superior
+footprint is translated from the cranial to the caudal joint center. Like the
+other trunk endplate landmarks, these positions are then scaled by the segment
+transform. With nonlinear custom scaling, the scaled inferior footprint may
+not be an exact translation of the scaled superior footprint. These derived
+frames serve directly as the joint endpoints and anatomical reaction frames.
+All seven segments expose
+`SuperiorEndplateNodeR/L`; on C3-C6, the original
+`UncinateProcessNodeR/L` names remain available as references to those
+temporary lateral surrogates.
+
+The C1-C7 vertebrae and skull derive their segment origins from the
+`CaudalNode` and `CranialNode` of the joint connecting each segment to its
+caudal neighbor, matching the other trunk segments. Each cervical joint
+exposes these two endpoint references.
+
+At the T1-C7 and C1-skull transitions, each neighboring segment supplies its
+own joint frame. The T1-side frame is part of the thoracic segment, while the
+C7-side frame is on C7; likewise, C1 supplies a postural frame and the skull
+retains its `C0C1JntNode`. Cervical joint identifiers follow the
+cranial-to-caudal order used by lumbar joints: `C0C1`, `C1C2`, `C2C3`,
+`C3C4`, `C4C5`, `C5C6`, `C6C7`, and `C7T1`. External references to the
+previous caudal-to-cranial names must be updated.
+
 :::{note}
 Some of the neck muscles are defined by the shoulder
 model, so the muscles of the cervical spine model can only be enbled when both

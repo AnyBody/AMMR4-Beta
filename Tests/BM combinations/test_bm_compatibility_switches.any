@@ -18,7 +18,7 @@ Main = {
 
   AnyOperationDummy RunApplication = {};
 
-  AnyObjectPtr trunk_24_compatibility = ObjSearch("Main.HumanModel.BodyModel.SelectedOutput.Trunk.JointReactionForce.C2C1FlexionExtensionMoment");
+  AnyObjectPtr trunk_24_compatibility = ObjSearch("Main.HumanModel.BodyModel.SelectedOutput.Trunk.JointReactionForce.C1C2FlexionExtensionMoment");
 
   #if BM_COMPATIBILITY_24_TRUNK_SELECTED_OUTPUTS_JRF
     AnyInt ShouldNotExist = assert(eqfun(NumElemOf(trunk_24_compatibility),1));

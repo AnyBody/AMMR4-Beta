@@ -15,8 +15,8 @@ The individual T1-T12 vertebrae in the flexible thorax and their reference
 nodes in the rigid thorax share the trunk segment template. The rigid thorax
 remains one mechanical segment. Each vertebral reference exposes
 `Superior.Endplate` and `Inferior.Endplate` landmarks and anatomical frames,
-as well as `Superior.ICR` and `Inferior.ICR` joint centers with `deZee` and
-`PearcyBogduk` variants. Each ICR has `Postural` and `Anatomical` frames;
+as well as `Superior.ICR` and `Inferior.ICR` joint centers with `deZee` frames
+(`PearcyBogduk` is available for lumbar segments only). Each ICR has `Postural` and `Anatomical` frames;
 thoracic joints use `deZee.Postural`. For example, the T11/T12 joint uses
 `Segments.T12Seg.Superior.ICR.deZee.Postural` and
 `Segments.T11Seg.Inferior.ICR.deZee.Postural`.

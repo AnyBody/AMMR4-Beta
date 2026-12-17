@@ -8,6 +8,8 @@ CAUDAL_NEIGHBOUR = None,
 LEVEL=None,
 CRANIAL_NEIGHBOUR = None,
 SPINE = Lumbar,
+R0_JOINT_SPINE = None,
+R0_JOINT_LEVEL = None,
 COM_OFFSET = 0,
 _VOLUMETRIC_CAVITY = 1,
 DEF_SCALING = 1,
@@ -17,9 +19,16 @@ SAG_CORRECTION_FACTOR,
 __CLASS__ = AnySeg
 ){
   #if __CLASS__ == AnySeg
-  r0 ??= ..Joints.SPINE.LEVEL##CAUDAL_NEIGHBOUR.CaudalNode.sRel * .CAUDAL_NEIGHBOUR##Seg.Axes0'
+  #if R0_JOINT_LEVEL == None
+  AnyRefNode &OriginCaudalNode = ..Joints.SPINE.LEVEL##CAUDAL_NEIGHBOUR.CaudalNode;
+  AnyRefNode &OriginCranialNode = ..Joints.SPINE.LEVEL##CAUDAL_NEIGHBOUR.CranialNode;
+  #else
+  AnyRefNode &OriginCaudalNode = ..Joints.R0_JOINT_SPINE.R0_JOINT_LEVEL##CAUDAL_NEIGHBOUR.CaudalNode;
+  AnyRefNode &OriginCranialNode = ..Joints.R0_JOINT_SPINE.R0_JOINT_LEVEL##CAUDAL_NEIGHBOUR.CranialNode;
+  #endif
+  r0 ??= OriginCaudalNode.sRel * .CAUDAL_NEIGHBOUR##Seg.Axes0'
           + .CAUDAL_NEIGHBOUR##Seg.r0
-          - ..Joints.SPINE.LEVEL##CAUDAL_NEIGHBOUR.CranialNode.sRel * Axes0';
+          - OriginCranialNode.sRel * Axes0';
   #endif
   
   #if SPINE == Thorax
@@ -29,6 +38,7 @@ __CLASS__ = AnySeg
   #endif
   AnyFolder &ModelParameters = DATA.ModelParameters;
   
+  #if SPINE != Head
   /// Superior endplate landmarks and joint centers
   AnyRefNode Superior = {
     /// Superior endplate landmarks and anatomical frame
@@ -36,10 +46,17 @@ __CLASS__ = AnySeg
       /// Frame centered between the anterior and posterior endplate landmarks
       AnyRefNode AnatomicalFrame = {
         sRel = 0.5 * (.AnteriorNode.sRel + .PosteriorNode.sRel);
+        #if SPINE == Cervical & (LEVEL == C1 | LEVEL == C2)
+        ARel = RotMat(0.25*(...SuperiorArticularFacetAnteriorNodeR.sRel + ...SuperiorArticularFacetPosteriorNodeR.sRel + ...SuperiorArticularFacetAnteriorNodeL.sRel + ...SuperiorArticularFacetPosteriorNodeL.sRel),
+                      0.5*(...SuperiorArticularFacetAnteriorNodeR.sRel + ...SuperiorArticularFacetAnteriorNodeL.sRel),
+                      0.25*(...SuperiorArticularFacetAnteriorNodeR.sRel + ...SuperiorArticularFacetPosteriorNodeR.sRel + ...SuperiorArticularFacetAnteriorNodeL.sRel + ...SuperiorArticularFacetPosteriorNodeL.sRel)
+                      + (...SuperiorArticularFacetAnteriorNodeL.sRel - ...SuperiorArticularFacetAnteriorNodeR.sRel))*RotMat(pi/2,x);
+        #else
         ARel = RotMat(
         0.5*(.AnteriorNode.sRel + .PosteriorNode.sRel),
         .AnteriorNode.sRel,
         0.5*(.AnteriorNode.sRel + .PosteriorNode.sRel) + (.LeftNode.sRel - .RightNode.sRel))*RotMat(pi/2,x);
+        #endif
         DrawSettingsAnatomicalFrame viewRefFrame() = {};
       };
       AnyRefNode AnteriorNode  = {sRel = ...Scale(...ModelParameters.LEVEL.SuperiorEndplateAnteriorNode_pos);  ARel = .AnatomicalFrame.ARel;}; ///< Anterior superior endplate landmark
@@ -50,6 +67,7 @@ __CLASS__ = AnySeg
     
     /// Instantaneous Centers of Rotation (ICR) between cranial vertebrae and the superior endplate
     AnyRefNode ICR = {
+      #if SPINE == Lumbar
       /// ICR defined approximately according to the paper by Pearcy and Bogduk:
       /// https://pubmed.ncbi.nlm.nih.gov/3206297/
       AnyRefNode PearcyBogduk = {
@@ -71,16 +89,18 @@ __CLASS__ = AnySeg
           DrawSettingsAnatomicalFrame viewRefFrame() = {};
         };
       };
-      /// Legacy joint center from the original lumbar spine model by de Zee et al.
-      /// https://pubmed.ncbi.nlm.nih.gov/16901492/
+      #endif
+      /// Joint center using the level-specific de Zee position
       AnyRefNode deZee = {
         /// Postural orientation at the de Zee joint center
         AnyRefNode Postural = {
           sRel = ....Scale(....ModelParameters.LEVEL.CRANIAL_NEIGHBOUR##LEVEL##JntNode_pos);
+          #if SPINE != Cervical
           #if CAUDAL_NEIGHBOUR != Pelvis
           ARel = ....Inferior.ICR.deZee.Postural.ARel;
           #else
           ARel = .....PelvisSeg.PosturalFrame.ARel;
+          #endif
           #endif
           DrawSettingsPosturalFrame viewRefFrame() = {};
         };
@@ -91,7 +111,6 @@ __CLASS__ = AnySeg
           DrawSettingsAnatomicalFrame viewRefFrame() = {};
         };
       };
-      
     };
   };
   #if CAUDAL_NEIGHBOUR != Pelvis
@@ -107,35 +126,51 @@ __CLASS__ = AnySeg
       /// Frame centered between the anterior and posterior endplate landmarks
       AnyRefNode AnatomicalFrame = {
         sRel = 0.5 * (.AnteriorNode.sRel + .PosteriorNode.sRel);
+        #if SPINE == Cervical
+        ARel = ...Superior.Endplate.AnatomicalFrame.ARel;
+        #else
         ARel = RotMat(0.5*(.AnteriorNode.sRel + .PosteriorNode.sRel),
         .AnteriorNode.sRel,
         0.5*(.AnteriorNode.sRel + .PosteriorNode.sRel) + (.LeftNode.sRel - .RightNode.sRel))*RotMat(pi/2,x);
+        #endif
         DrawSettingsAnatomicalFrame viewRefFrame() = {};
       };
     };
     
     /// Joint centers matching the superior ICR of the caudal neighbor
     AnyRefNode ICR = {
+      #if SPINE != Cervical
       #if __CLASS__ == AnyRefNode
       AnyRefNode &CaudalSuperiorICR = ....CAUDAL_NEIGHBOUR##Seg.Superior.ICR;
       #else
       AnyRefNode &CaudalSuperiorICR = ...CAUDAL_NEIGHBOUR##Seg.Superior.ICR;
       #endif
-      /// de Zee joint center with sagittal orientation correction
+      #endif
+      /// de Zee joint center
       AnyRefNode deZee = {
-        /// Postural orientation inherited from the caudal neighbor
+        /// Postural orientation at the joint center
         AnyRefNode Postural = {
+          #if SPINE == Cervical
+          sRel = ....Scale(....Data.LEVEL##CAUDAL_NEIGHBOUR##JntNode_pos);
+          #else
           sRel = ..CaudalSuperiorICR.deZee.Postural.sRel;
           ARel = ..CaudalSuperiorICR.deZee.Postural.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
+          #endif
           DrawSettingsPosturalFrame viewRefFrame() = {};
         };
-        /// Anatomical orientation inherited from the caudal neighbor
+        /// Anatomical orientation at the joint center
         AnyRefNode Anatomical = {
+          #if SPINE == Cervical
+          sRel = .Postural.sRel;
+          ARel = ...Endplate.AnatomicalFrame.ARel;
+          #else
           sRel = ..CaudalSuperiorICR.deZee.Anatomical.sRel;
           ARel = ..CaudalSuperiorICR.deZee.Anatomical.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
+          #endif
           DrawSettingsAnatomicalFrame viewRefFrame() = {};
         };
       };
+      #if SPINE == Lumbar
       /// Pearcy-Bogduk joint center with sagittal orientation correction
       AnyRefNode PearcyBogduk = {
         /// Postural orientation inherited from the caudal neighbor
@@ -151,8 +186,10 @@ __CLASS__ = AnySeg
           DrawSettingsAnatomicalFrame viewRefFrame() = {};
         };
       };
+      #endif
     };
   };
+  #endif
   #endif
   
   #if DEF_SCALING
@@ -183,7 +220,7 @@ __CLASS__ = AnySeg
   AnyRefNode &ScalingNode = .ScalingNode;
   #endif
   
-  #if __CLASS__ == AnySeg
+  #if __CLASS__ == AnySeg & SPINE != Head
   UseInertiaObjects = On;
   #if (_VOLUMETRIC_CAVITY == 1)
   /// Bone inertia computed from the scaled segment surface
@@ -197,6 +234,10 @@ __CLASS__ = AnySeg
     AnySurfSTL surface = {
       FileName = ..DATA.STL.Filename##LEVEL##Seg;
       AnyFunTransform3D &scale = ..Scale;
+      #if SPINE == Cervical
+      viewSurface.RGB = {0,0,1};
+      ScaleXYZ = ..BoneDraw.ScaleXYZ;
+      #endif
     };
   };
   #else
@@ -205,7 +246,15 @@ __CLASS__ = AnySeg
     Mass ??= 0; // should be overwritten
     BodyMassCorrectionCompatibility massCorrection() = {
       DensityTheoretical = ..DATA.StandardParameters.SPINE.LEVEL##Mass;
+      #if SPINE == Cervical
+      enableMassCorrection = Off;
+      #endif
     };
+    #if SPINE == Cervical
+    Jii = .Data.Jii;
+    JaboutCoMOnOff = On;
+    sCoM = .Scale(.Data.sCoM_pos);
+    #else
     Jii = {0.001,0.001,0.001};
     #if SPINE == Thorax
     JaboutCoMOnOff = On;
@@ -220,6 +269,7 @@ __CLASS__ = AnySeg
     sCoM = .Scale(.ModelParameters.LEVEL.sCoM_pos);
     #else
     massCorrection.enableMassCorrection = Off;
+    #endif
     #endif
     #endif
   };

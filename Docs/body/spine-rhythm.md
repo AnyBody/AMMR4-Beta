@@ -95,10 +95,10 @@ exist in the following places in the model:
 Main.HumanModel.BodyModel.Trunk.Joints.Cervical = 
 {
   Flexion.rhythmC2C7 = { };
-  Flexion.rhythmC1C0SkullThoraxFlexion = { };
+  Flexion.rhythmC0C1SkullThoraxFlexion = { };
   LateralBending.rhythmC2C7 = { };
   Rotation.rhythmC2C7 = { };
-  Rotation.rhythmC2C1SkullThoraxRotation = { };
+  Rotation.rhythmC1C2SkullThoraxRotation = { };
 
   CervicalThroacicRotationLinkDriver = { };
   CervicalThroacicLatBendingLinkDriver = { };
