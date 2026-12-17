@@ -1,3 +1,4 @@
+import math
 from pathlib import Path
 
 from anypytools import AnyPyProcess, macro_commands as mc
@@ -14,20 +15,21 @@ def test_cervical_joint_centers_and_derived_endplates(thoracic_model, cavity_mod
     segments = "Main.HumanModel.BodyModel.Trunk.Segments."
     cervical_joints = "Main.HumanModel.BodyModel.Trunk.Joints.Cervical."
     joints = (
-        ("C1", "C0C1", "C1C2"),
-        ("C2", "C1C2", "C2C3"),
-        ("C3", "C2C3", "C3C4"),
-        ("C4", "C3C4", "C4C5"),
-        ("C5", "C4C5", "C5C6"),
-        ("C6", "C5C6", "C6C7"),
-        ("C7", "C6C7", "C7T1"),
+        ("C1", "C0C1", "C1C2", "C2"),
+        ("C2", "C1C2", "C2C3", "C3"),
+        ("C3", "C2C3", "C3C4", "C4"),
+        ("C4", "C3C4", "C4C5", "C5"),
+        ("C5", "C4C5", "C5C6", "C6"),
+        ("C6", "C5C6", "C6C7", "C7"),
+        ("C7", "C6C7", "C7T1", "T1"),
     )
     names = []
-    for level, cranial, caudal in joints:
+    for level, cranial, caudal, neighbor in joints:
         segment = segments + level + "Seg."
         names.extend([
             segment + "Superior.ICR.deZee.Postural.sRel",
             segment + "Inferior.ICR.deZee.Postural.sRel",
+            segments + neighbor + "Seg.Superior.ICR.deZee.Postural.sRel",
             segment + "Superior.ICR.deZee.Anatomical.ARel",
             segment + "Superior.Endplate.AnatomicalFrame.ARel",
             cervical_joints + cranial + ".CaudalNode.sRel",
@@ -74,7 +76,7 @@ def test_cervical_joint_centers_and_derived_endplates(thoracic_model, cavity_mod
     ).start_macro([commands])[0]
     assert "ERROR" not in result, result.get("ERROR")
 
-    for level, cranial, caudal in joints:
+    for level, cranial, caudal, neighbor in joints:
         segment = segments + level + "Seg."
         np.testing.assert_allclose(
             result[segment + "Superior.ICR.deZee.Postural.sRel"],
@@ -83,6 +85,10 @@ def test_cervical_joint_centers_and_derived_endplates(thoracic_model, cavity_mod
         np.testing.assert_allclose(
             result[segment + "Inferior.ICR.deZee.Postural.sRel"],
             result[cervical_joints + caudal + ".CranialNode.sRel"],
+        )
+        np.testing.assert_allclose(
+            result[segment + "Inferior.ICR.deZee.Postural.sRel"],
+            result[segments + neighbor + "Seg.Superior.ICR.deZee.Postural.sRel"],
         )
         np.testing.assert_allclose(
             result[segment + "Superior.ICR.deZee.Anatomical.ARel"],
@@ -196,3 +202,62 @@ def test_cervical_joint_nodes_position_segments(thoracic_model):
     assert result[trunk + "Data.unscaled.StandardParameters.Cervical.C6Mass"] != pytest.approx(
         result[trunk + "Data.unscaled.StandardParameters.Cervical.C1Mass"]
     )
+
+
+@pytest.mark.parametrize("thoracic_model", [0, 1])
+def test_cervical_lordosis_distributes_postural_rotation(thoracic_model):
+    model = Path(__file__).parents[1] / "Thoracic" / "test_trunk_load_pos.any"
+    trunk = "Main.HumanModel.BodyModel.Trunk."
+    alignment = trunk + "Data.AlignmentParameters.CervicalLordosis."
+    t1 = trunk + "Segments.T1Seg.Superior.ICR.deZee.Postural.ARel"
+    c7 = trunk + "Segments.C7Seg.Inferior.ICR.deZee.Postural.ARel"
+    c1 = trunk + "Segments.C1Seg.Superior.ICR.deZee.Postural.ARel"
+    c7_position = trunk + "Segments.C7Seg.Inferior.ICR.deZee.Postural.sRel"
+    c1_position = trunk + "Segments.C1Seg.Superior.ICR.deZee.Postural.sRel"
+    definitions = {
+        "TEST_NAME": '"test_cervical_lordosis"',
+        "TEST_CUSTOM_SCALING": "0",
+        "BM_TRUNK_THORACIC_MODEL": str(thoracic_model),
+        "BM_TRUNK_CAVITY_MODEL": "0",
+    }
+    macros = [
+        [
+            mc.Load(model, defs=definitions),
+            mc.Dump(alignment + "ScaledBeforeAlignment.Value"),
+            mc.Dump(t1), mc.Dump(c7), mc.Dump(c1),
+            mc.Dump(c7_position), mc.Dump(c1_position),
+        ],
+        [
+            mc.Load(model, defs=definitions),
+            mc.SetValue(alignment + "userValue", 25),
+            mc.UpdateValues(),
+            mc.Dump(alignment + "deltaValueRadPerLevel"),
+            mc.Dump(t1), mc.Dump(c7), mc.Dump(c1),
+            mc.Dump(c7_position), mc.Dump(c1_position),
+        ],
+    ]
+    default, aligned = AnyPyProcess(
+        num_processes=2, anybodycon_path=pytest.anytest.ams_path
+    ).start_macro(macros)
+    for result in (default, aligned):
+        assert "ERROR" not in result, result.get("ERROR")
+
+    correction = math.radians(25 - default[alignment + "ScaledBeforeAlignment.Value"])
+    assert aligned[alignment + "deltaValueRadPerLevel"] == pytest.approx(correction / 7)
+    np.testing.assert_allclose(default[c7], default[t1])
+    np.testing.assert_allclose(default[c1], default[t1])
+    np.testing.assert_allclose(aligned[t1], default[t1])
+    np.testing.assert_allclose(aligned[c7_position], default[c7_position])
+    np.testing.assert_allclose(aligned[c1_position], default[c1_position])
+    for frame, levels in ((c7, 1), (c1, 7)):
+        angle = -levels * correction / 7
+        expected = np.array([
+            [math.cos(angle), -math.sin(angle), 0],
+            [math.sin(angle), math.cos(angle), 0],
+            [0, 0, 1],
+        ])
+        np.testing.assert_allclose(
+            np.asarray(aligned[t1]).T @ np.asarray(aligned[frame]),
+            expected,
+            atol=1e-8,
+        )

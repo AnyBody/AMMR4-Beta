@@ -28,16 +28,22 @@ Matrix-based cervical inertia uses the corresponding vertebra's mass under
 
 Each vertebra exposes `Superior` and `Inferior` endplate and `ICR.deZee`
 joint-center frames. The name is shared with the lumbar frames, but the
-cervical positions use cervical joint-center data. C1-C2 use their superior
+cervical superior positions use cervical joint-center data; inferior postural
+frames inherit the corresponding caudal neighbor's superior joint-center
+position. C1-C2 use their superior
 articular facets as a surrogate for the superior
 endplate; C3-C6 use uncinate process landmarks as temporary lateral endplate
-surrogates, while C7 has lateral endplate landmarks. Because the
+surrogates, while C7 has lateral endplate landmarks. The postural orientations
+propagate from T1, so `CervicalLordosis.userValue` can
+adjust their sagittal alignment without moving the joint-center landmarks.
+Because the
 dataset has no measured inferior endplate landmarks for C1-C7, the inferior
 footprint is an approximation: in the unscaled model parameters, the superior
 footprint is translated from the cranial to the caudal joint center. Like the
 other trunk endplate landmarks, these positions are then scaled by the segment
-transform. With nonlinear custom scaling, the scaled inferior footprint may
-not be an exact translation of the scaled superior footprint. These derived
+transform. With nonlinear or differing region-specific scaling, the scaled
+inferior footprint may not be an exact translation of the scaled superior
+footprint or coincide with the inherited inferior postural frame. These derived
 frames serve directly as the joint endpoints and anatomical reaction frames.
 All seven segments expose
 `SuperiorEndplateNodeR/L`; on C3-C6, the original

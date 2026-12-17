@@ -1,5 +1,24 @@
 AnyFolder AlignmentParameters = {
 
+  /// Cervical lordosis: angle between C1 and T1 superior endplates
+  AnyFolder CervicalLordosis = {
+    AnyFolder ScaledBeforeAlignment = {
+      AnyFloat R = ....Segments.C1Seg.Superior.Endplate.AnatomicalFrame.ARel
+                 * ....Segments.T1Seg.Superior.Endplate.AnatomicalFrame.ARel';
+      AnyVec3 alphaYZX = {
+        atan2(-R[2][0], R[0][0]),
+        atan2(R[1][0] * cos(atan2(-R[2][0], R[0][0])), R[0][0]),
+        atan2(-R[1][2], R[1][1])
+      } * 180 / pi;
+      AnyFloat Value = alphaYZX[1];
+    };
+
+    AnyFloat userValue ??= ScaledBeforeAlignment.Value;
+    AnyFloat deltaValue = userValue - ScaledBeforeAlignment.Value;
+    AnyFloat deltaValueRad = deltaValue * pi / 180;
+    AnyFloat deltaValueRadPerLevel = deltaValueRad / 7.0;
+  };
+
   /// Thoracic kyphosis: angle between T1 superior and T12 inferior endplates
   AnyFolder ThoracicKyphosis = {
     AnyFolder ScaledBeforeAlignment = {

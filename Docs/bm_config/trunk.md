@@ -34,3 +34,9 @@ angle in degrees between the T1 superior and T12 inferior anatomical
 endplates. It defaults to the scaled model's angle. A different value
 distributes the sagittal postural-frame correction equally across the
 twelve thoracic levels, analogous to `LumbarLordosis.userValue`.
+
+`Trunk.Data.AlignmentParameters.CervicalLordosis.userValue` specifies the
+angle in degrees between the C1 superior and T1 superior anatomical endplates.
+It defaults to the scaled model's angle. A different value distributes the
+sagittal postural-frame correction across the seven cervical levels, starting
+from the T1 superior postural frame.

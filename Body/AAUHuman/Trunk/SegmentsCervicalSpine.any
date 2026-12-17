@@ -7,7 +7,7 @@ TrunkSegmentBase C1Seg(
   LEVEL = C1,
   CAUDAL_NEIGHBOUR = C2,
   CRANIAL_NEIGHBOUR = C0,
-  SAG_CORRECTION_FACTOR = 0,
+  SAG_CORRECTION_FACTOR = ..Data.AlignmentParameters.CervicalLordosis.deltaValueRadPerLevel,
   DEF_CONTACTS = 0,
   _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
 ) = {
@@ -36,7 +36,7 @@ TrunkSegmentBase C2Seg(
   LEVEL = C2,
   CAUDAL_NEIGHBOUR = C3,
   CRANIAL_NEIGHBOUR = C1,
-  SAG_CORRECTION_FACTOR = 0,
+  SAG_CORRECTION_FACTOR = ..Data.AlignmentParameters.CervicalLordosis.deltaValueRadPerLevel,
   DEF_CONTACTS = 0,
   _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
 ) = {
@@ -76,7 +76,7 @@ TrunkSegmentBase C3Seg(
   LEVEL = C3,
   CAUDAL_NEIGHBOUR = C4,
   CRANIAL_NEIGHBOUR = C2,
-  SAG_CORRECTION_FACTOR = 0,
+  SAG_CORRECTION_FACTOR = ..Data.AlignmentParameters.CervicalLordosis.deltaValueRadPerLevel,
   DEF_CONTACTS = 0,
   _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
 ) = {
@@ -129,7 +129,7 @@ TrunkSegmentBase C4Seg(
   LEVEL = C4,
   CAUDAL_NEIGHBOUR = C5,
   CRANIAL_NEIGHBOUR = C3,
-  SAG_CORRECTION_FACTOR = 0,
+  SAG_CORRECTION_FACTOR = ..Data.AlignmentParameters.CervicalLordosis.deltaValueRadPerLevel,
   DEF_CONTACTS = 0,
   _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
 ) = {
@@ -186,7 +186,7 @@ TrunkSegmentBase C5Seg(
   LEVEL = C5,
   CAUDAL_NEIGHBOUR = C6,
   CRANIAL_NEIGHBOUR = C4,
-  SAG_CORRECTION_FACTOR = 0,
+  SAG_CORRECTION_FACTOR = ..Data.AlignmentParameters.CervicalLordosis.deltaValueRadPerLevel,
   DEF_CONTACTS = 0,
   _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
 ) = {
@@ -247,7 +247,7 @@ TrunkSegmentBase C6Seg(
   LEVEL = C6,
   CAUDAL_NEIGHBOUR = C7,
   CRANIAL_NEIGHBOUR = C5,
-  SAG_CORRECTION_FACTOR = 0,
+  SAG_CORRECTION_FACTOR = ..Data.AlignmentParameters.CervicalLordosis.deltaValueRadPerLevel,
   DEF_CONTACTS = 0,
   _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
 ) = {
@@ -311,7 +311,7 @@ TrunkSegmentBase C7Seg(
   LEVEL = C7,
   CAUDAL_NEIGHBOUR = T1,
   CRANIAL_NEIGHBOUR = C6,
-  SAG_CORRECTION_FACTOR = 0,
+  SAG_CORRECTION_FACTOR = ..Data.AlignmentParameters.CervicalLordosis.deltaValueRadPerLevel,
   DEF_CONTACTS = 0,
   _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
 ) = {

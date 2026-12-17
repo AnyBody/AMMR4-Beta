@@ -95,12 +95,10 @@ __CLASS__ = AnySeg
         /// Postural orientation at the de Zee joint center
         AnyRefNode Postural = {
           sRel = ....Scale(....ModelParameters.LEVEL.CRANIAL_NEIGHBOUR##LEVEL##JntNode_pos);
-          #if SPINE != Cervical
           #if CAUDAL_NEIGHBOUR != Pelvis
           ARel = ....Inferior.ICR.deZee.Postural.ARel;
           #else
           ARel = .....PelvisSeg.PosturalFrame.ARel;
-          #endif
           #endif
           DrawSettingsPosturalFrame viewRefFrame() = {};
         };
@@ -139,23 +137,17 @@ __CLASS__ = AnySeg
     
     /// Joint centers matching the superior ICR of the caudal neighbor
     AnyRefNode ICR = {
-      #if SPINE != Cervical
       #if __CLASS__ == AnyRefNode
       AnyRefNode &CaudalSuperiorICR = ....CAUDAL_NEIGHBOUR##Seg.Superior.ICR;
       #else
       AnyRefNode &CaudalSuperiorICR = ...CAUDAL_NEIGHBOUR##Seg.Superior.ICR;
       #endif
-      #endif
       /// de Zee joint center
       AnyRefNode deZee = {
         /// Postural orientation at the joint center
         AnyRefNode Postural = {
-          #if SPINE == Cervical
-          sRel = ....Scale(....Data.LEVEL##CAUDAL_NEIGHBOUR##JntNode_pos);
-          #else
           sRel = ..CaudalSuperiorICR.deZee.Postural.sRel;
           ARel = ..CaudalSuperiorICR.deZee.Postural.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
-          #endif
           DrawSettingsPosturalFrame viewRefFrame() = {};
         };
         /// Anatomical orientation at the joint center
