@@ -72,11 +72,11 @@ AnyFolder Drivers = {
   AnyKinEqSimpleDriver PelvisGroundDriver ={
     AnyKinLinear lin ={
       AnyRefFrame &ref1 =....EnvironmentModel.GlobalRef;
-      AnyRefFrame &ref2 =....BodyModel.Trunk.Segments.PelvisSeg.AnatomicalFrameTrunk;
+      AnyRefFrame &ref2 =....BodyModel.Trunk.Segments.PelvisSeg.PosturalFrame;
     };
     AnyKinRotational rot ={
       AnyRefFrame &ref1 =....EnvironmentModel.GlobalRef;
-      AnyRefFrame &ref2 =....BodyModel.Trunk.Segments.PelvisSeg.AnatomicalFrameTrunk;
+      AnyRefFrame &ref2 =....BodyModel.Trunk.Segments.PelvisSeg.PosturalFrame;
       Type=RotAxesAngles;
     };
     DriverPos={
