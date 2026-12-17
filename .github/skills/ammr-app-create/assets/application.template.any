@@ -1,0 +1,113 @@
+//  Basic Model template for the AMMR Models
+// Instructions: This template provides a basic structure for AMMR models.
+// Follow the guidelines below to define the main components of your model, including input parameters, human model, environment, model connections, outputs, and study setup.
+
+// Instructions: libdef files are often included at the top of the file to define library dependencies
+#include "libdef.any"
+
+
+// Instructions: Each model should have a documentation comment at the beginning describing the model category, it's purpose, inputs, outputs, and model description.
+// All models should have a clear defined description and input.
+// Application/Usecase models are required to have clearly defined outputs.
+
+/// Basic Model template for the AMMR Models
+/// Category: Template (options: Application/Usecase, Tutorial, Research, Beta, Test)
+/// Purpose: Define the main structure of an AMMR model including inputs, outputs, human model, environment, and study setup.
+/// Model description: This model is just a template on how to build a model.
+/// Inputs: User-modifiable parameters defined in the Parameters folder.
+/// Outputs: Results, logs, and visualizations defined in the Output folder.
+Main = {
+
+  // ******************************************************
+  ///^ # Parameters Section
+  // Instructions: Define all user-modifiable input parameters for the model in this section.
+  // Typically organized in a folder called "Parameters" or "Inputs" or even multiple folders with different categories of parameters.
+  // ******************************************************
+
+  /// The Parameters folder is where all user-modifiable input parameters are defined
+  AnyFolder Parameters = {};
+
+  // ******************************************************
+  ///^ # Operations Section
+  // Instructions: Define all operation sequences for the model in this section.
+  // Typically organized as a single operation named "RunApplication"
+  // ******************************************************
+
+  AnyOperation &RunApplication = Study.InverseDynamics;
+
+  //******************************************************
+  ///^ # Output Section
+  // Instructions: Define all output elements for the model in this section.
+  // For some models the folder is not required or named "Output".
+  // It may be omitted or replaced with a different name depending on the model structure.
+  //******************************************************
+
+  /// The Output folder is used to define all output elements such as results, logs, and visualizations.
+  AnyFolder Output = {};
+
+
+  // ******************************************************
+  ///^ # Model Section
+  // Instructions: Define all model components for the model in this section.
+  // Typically organized in a folder called "Model" or similar.
+  // ******************************************************
+
+  // --------------------------------
+  ///^ ## Body Model Section
+  // Instructions: Define the body model for the model in this section by including it from the AMMR source code.
+  // --------------------------------
+
+  // Include the body model configuration before the human model, if needed for custom body model settings
+  // It can be in a separate file or included directly in this section as needed.
+  //#include "<Model-folder>/BodyModelConfiguration.any"
+
+  // Models that use the AMMR body model will have this include statement
+  #include "<ANYBODY_PATH_BODY>/HumanModel.any"
+
+  // --------------------------------
+  ///^ ## Environment Section
+  // Instructions: Define all environmental elements for the model in this section.
+  // Typically organized in a folder called "Environment" or similar.
+  // The environment folder can be defined in the main file if the contents is entered here.
+  // A self containing environment #include file may also define the folder.
+  // --------------------------------
+
+  /// The Environment folder is used to define all environmental elements such as ground, obstacles, and other external objects.
+  /// The folder might be omitted for some models if no environmental elements are needed or if the Environment is just one other folder e.g. "Bike"
+  AnyFolder Environment = {};
+
+  // --------------------------------
+  ///^ ## Model Assembly Section
+  // Instructions: Define the assembly of the model components in this section.
+  // Typically organized in a folder called "Model" or similar.
+  // --------------------------------
+
+  /// The Model folder is used to define what elements make up the model. It typiclly include the HumanModel and Environment folders.
+  /// connections between model components are typically defined within this folder.
+  /// Older models might use the name "ModelEnvironmentConnection" instead of "Model" for this folder.
+  /// Older models might define the "Environment" folder inside the "Model" folder instead of having it as a separate top-level folder.
+  AnyFolder Model = {
+    AnyFolder &BodyModel = .HumanModel.BodyModel;
+    AnyFolder &Environment = .Environment;
+    AnyFolder Connections = {
+      // Define connections between the body model and the environment here.
+      // For example, joint constraints, contact points, or other interaction elements.
+    };
+  };
+
+  // --------------------------------
+  ///^ ## Study Section
+  // Instructions: Define the main study for the model in this section.
+  // Typically organized in a folder called "Study" or similar.
+  // --------------------------------
+
+  /// The Study object is used to define the main study for the model, such as simulations, analyses, and experiments.
+  /// For simple models this object is located directly inside the Main folder.
+  /// For some models the Study object might be located inside a "Studies" folder instead of directly in the Main folder.
+  AnyBodyStudy Study = {
+    AnyFolder &Model = .Model;
+    Gravity = {0.0, -9.81, 0.0};
+    nStep = 10;
+  };
+
+};
