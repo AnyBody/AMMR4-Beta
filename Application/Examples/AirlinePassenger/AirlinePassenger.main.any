@@ -31,62 +31,74 @@ inclination to a 30 degree backward inclination, which
 is on the very upper limit of coach class passenger seats.
 -------------------------------------------------------- */
 Main = {
+  ///^ A coach-class passenger seat model for assessing muscle effort and seat shear force.
 
-  // ----------------------------------------------------------
-  // Model input parameters
-  // ----------------------------------------------------------
-  #include "Model/InputParameters.any"
+  // ******************************************************
+  ///^ # Parameters Section
+  // ******************************************************
 
-  // ----------------------------------------------------------
-  // Path to draw settings
-  // ----------------------------------------------------------
+  /// User-adjustable posture, chair dimensions, and support settings
+  AnyFolder Parameters = {
+    #include "Model/InputParameters.any"
+  };
+
   #include "Model/DrawSettings.any"
 
-  // ----------------------------------------------------------
-  // Body Model Configuration
-  // ----------------------------------------------------------
+  // ******************************************************
+  ///^ # Operations Section
+  // ******************************************************
+
+  #include "<ANYBODY_PATH_MODELUTILS>/Operations/RunAppSequence.any"
+
+  // ******************************************************
+  ///^ # Model Section
+  // ******************************************************
+
+  // --------------------------------
+  ///^ ## Body Model Section
+  // --------------------------------
+
   #include "Model/BodyModelConfiguration.any"
 
-  // The Mannequin file specifies load-time positions for all the segments
-  // in the HumanModel. This is important for the model's ablity to resolve
-  // all the kinematic constraints when the model is analyzed.
-  // The mannequin file also drives those degrees of freedom of the human
-  // model that are not governed by problem-specific drivers at run time.
   #include "Model/Mannequin.any"
-
-  // Model of the human body to be used for the analysis
   #include "<ANYBODY_PATH_BODY>/HumanModel.any"
 
-  // ----------------------------------------------------------
-  // Model
-  // ----------------------------------------------------------
+  // --------------------------------
+  ///^ ## Environment Section
+  // --------------------------------
+
+  /// The seat and its mechanical support
+  AnyFolder Environment = {
+    #include "Model/Environment.any"
+  };
+
+  // --------------------------------
+  ///^ ## Model Assembly Section
+  // --------------------------------
+
+  /// The passenger and the surrounding seat
   AnyFolder Model = {
     /// Body model without default drivers
-    AnyFolder &BodyModel=.HumanModel.BodyModel;
+    AnyFolder &BodyModel = .HumanModel.BodyModel;
+    AnyFolder &Environment = .Environment;
     /// Reference to the mannequin folder (used by drivers)
-    AnyFolder &Mannequin =.HumanModel.Mannequin;
-
-    /// This folder contains the seat and other support conditions
-    AnyFolder EnvironmentModel = {
-      #include "Model/Environment.any"
-    };
+    AnyFolder &Mannequin = .HumanModel.Mannequin;
 
     /// Connections between the Body model and the seat.
-    AnyFolder ModelEnvironmentConnection = {
-
+    AnyFolder Connections = {
       #include "Model/ConnectionSegments.any"
       #include "Model/JointsAndDrivers.any"
 
-      AnyFolder &RefPM=Main.Model.EnvironmentModel;
+      AnyFolder &RefPM = .Environment;
       #include "Model/InitialPositionsEnvironment.any"
       #include "Model/Support.any"
-    }; // ModelEnvironmentConnection
-  }; // Model
+    };
+  };
 
+  // --------------------------------
+  ///^ ## Study Section
+  // --------------------------------
 
-  // --------------------------------------------------------------
-  // Studies
-  // --------------------------------------------------------------
   AnyBodyStudy Study = {
     AnyFolder &Model = .Model;
 
@@ -104,7 +116,7 @@ Main = {
     /** This variable collects the shear force between the buttocks and the seat
     by means of the shear reaction between the seat in the environment. Shear
     force on the buttocks is known to cause discomfort. */
-    AnyVar ShearForce = -Main.Study.Model.EnvironmentModel.Jnt.SeatSupport.Fout[1];
+    AnyVar ShearForce = -.Model.Environment.Jnt.SeatSupport.Fout[1];
 
     /** The maximum muscle activity is the percentage of maximum voluntary
     contraction necessary to maintain the posture. You cannot sleep unless
@@ -112,8 +124,5 @@ Main = {
     AnyOutputFun MaxAct = { Val = .MaxMuscleActivity; };
 
   };
-
-  // Include an operation sequence to run all required steps of your application (see Operations tab)
-  #include "<ANYBODY_PATH_MODELUTILS>\Operations\RunAppSequence.any"
 
 };// Main

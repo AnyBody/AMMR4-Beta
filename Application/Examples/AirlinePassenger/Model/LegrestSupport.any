@@ -1,8 +1,8 @@
 AnyFolder LegRestSupport = {
   AnyComponentDefinition obj = {};
 
-    AnyVar   Strength=....SupportSettings.FootrestSupportStrength;
-  AnyVar   StaticFrictionCoefficient=....SupportSettings.StaticFrictionFootrest;
+    AnyVar   Strength=....Parameters.SupportSettings.FootrestSupportStrength;
+  AnyVar   StaticFrictionCoefficient=....Parameters.SupportSettings.StaticFrictionFootrest;
 
 
   AnyFolder &ShankR = ...BodyModel.Right.Leg.Segments.Shank;
@@ -19,7 +19,7 @@ AnyFolder LegRestSupport = {
   };
 
   AnyFolder ShankSupportR={
-    AnyRefFrame &BaseObject =....EnvironmentModel.Seg.LegRest;
+    AnyRefFrame &BaseObject =....Environment.Seg.LegRest;
     AnyRefFrame &TargetObject =....BodyModel.Right.Leg.Segments.Shank.SupportNode;
      AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
 
@@ -42,7 +42,7 @@ AnyFolder LegRestSupport = {
   };
 
   AnyFolder ShankSupportL={
-    AnyRefFrame &BaseObject=....EnvironmentModel.Seg.LegRest;
+    AnyRefFrame &BaseObject=....Environment.Seg.LegRest;
     AnyRefFrame &TargetObject=....BodyModel.Left.Leg.Segments.Shank.SupportNode;
     AnyRefFrame &StrengthObject=TargetObject; //Node used for strength measurement, occasionally this is different from the target object
 

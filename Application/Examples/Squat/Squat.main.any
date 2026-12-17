@@ -1,39 +1,70 @@
-#include "..\libdef.any"
+#include "../libdef.any"
 
-#include "<ANYBODY_PATH_MODELUTILS>\FootConnections\CreateFootPrintClass.any"
-#include "<ANYBODY_PATH_MODELUTILS>\FootConnections\CreateFootConnectionClasses.any"
-#include "<ANYBODY_PATH_AMMR>\Tools\GRFPrediction\FootPlateConditionalContact.any"
+#include "<ANYBODY_PATH_MODELUTILS>/FootConnections/CreateFootPrintClass.any"
+#include "<ANYBODY_PATH_MODELUTILS>/FootConnections/CreateFootConnectionClasses.any"
+#include "<ANYBODY_PATH_AMMR>/Tools/GRFPrediction/FootPlateConditionalContact.any"
 
 Main = {
+  ///^ A squat exercise with prescribed knee flexion and ground contact.
 
-  // ----------------------------------------------------------
-  // Body Model Configuration
-  // ----------------------------------------------------------
+  // ******************************************************
+  ///^ # Parameters Section
+  // ******************************************************
+
+  /// User-adjustable squat motion and ground support
+  AnyFolder Parameters = {
+    #include "Input/Parameters.any"
+  };
+
+  // ******************************************************
+  ///^ # Operations Section
+  // ******************************************************
+
+  // Run the squat analysis
+  #include "<ANYBODY_PATH_MODELUTILS>/Operations/RunAppSequence.any"
+
+  // ******************************************************
+  ///^ # Model Section
+  // ******************************************************
+
+  // --------------------------------
+  ///^ ## Body Model Section
+  // --------------------------------
+
   #include "Model/BodyModelConfiguration.any"
+  #include "Model/Mannequin.any"
+  #include "<ANYBODY_PATH_BODY>/HumanModel.any"
 
-  #include "Input\Parameters.any"
+  // --------------------------------
+  ///^ ## Environment Section
+  // --------------------------------
 
-  #include "Model\Mannequin.any"
+  /// Ground reference and footprint placement
+  AnyFolder Environment = {
+    #include "Model/Environment.any"
+  };
 
-  // Include default human model
-  #include "<ANYBODY_PATH_BODY>\HumanModel.any"
+  // --------------------------------
+  ///^ ## Model Assembly Section
+  // --------------------------------
 
-  AnyFolder Model =
-  {
-    // A link to the human model
+  /// Body model, environment, and their connections
+  AnyFolder Model = {
     AnyFolder &BodyModel = .HumanModel.BodyModel;
+    AnyFolder &Environment = .Environment;
+    AnyFolder &Mannequin = .HumanModel.Mannequin;
 
-    // Environment files are used to include objects surrounding human
-    #include "Model\Environment.any"
-
-    AnyFolder ModelEnvironmentConnection =
-    {
-      //'JointsAndDrivers.any' file can include all kinematic constraints such as joints and drivers
-      #include "Model\JointsAndDrivers.any"
-      #include "Model\FootPrintGeneration.any"
-      #include "Model\Supports.any"
+    /// Drivers, footprints, and ground support
+    AnyFolder Connections = {
+      #include "Model/JointsAndDrivers.any"
+      #include "Model/FootPrintGeneration.any"
+      #include "Model/Supports.any"
     };
   };
+
+  // --------------------------------
+  ///^ ## Study Section
+  // --------------------------------
 
   AnyBodyStudy Study =
   {
@@ -48,5 +79,4 @@ Main = {
     #include "Model/CreateVideo.any"
   };
 
-  #include "<ANYBODY_PATH_MODELUTILS>\Operations\RunAppSequence.any"
 }; //Main

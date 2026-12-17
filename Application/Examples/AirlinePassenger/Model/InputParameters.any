@@ -16,14 +16,37 @@
   /// Driver Velocities - in degrees per second
   /// --------------------------------------------------------
   AnyFolder DrvVel = {
-    AnyVar PelvisSeatLinXVel = 0.0/Main.Study.tEnd;
-    AnyVar SeatGlobalLinYVel = 0/Main.Study.tEnd;
-    AnyVar SeatGlobalRotZVel = 0/Main.Study.tEnd;
-    AnyVar SeatInclVel = 0/Main.Study.tEnd;
-    AnyVar GlobalBackRestRotZVel = 40/Main.Study.tEnd;
-    AnyVar GlobalLegRestRotZVel = 0/Main.Study.tEnd;
-    AnyVar LegRestFootRestLinYVel = 0/Main.Study.tEnd;
+    AnyVar PelvisSeatLinXVel = 0.0/..Study.tEnd;
+    AnyVar SeatGlobalLinYVel = 0/..Study.tEnd;
+    AnyVar SeatGlobalRotZVel = 0/..Study.tEnd;
+    AnyVar SeatInclVel = 0/..Study.tEnd;
+    AnyVar GlobalBackRestRotZVel = 40/..Study.tEnd;
+    AnyVar GlobalLegRestRotZVel = 0/..Study.tEnd;
+    AnyVar LegRestFootRestLinYVel = 0/..Study.tEnd;
   }; // DrvVel
+
+  /// Chair geometry in meters
+  AnyFolder ChairDimensions = {
+    AnyVar FootRestLength = 0.50;
+    AnyVar FootRestWidth = 0.40;
+    AnyVar FootRestThickness = 0.05;
+    AnyVar BackRestHeight = 0.90;
+    AnyVar BackRestWidth = 0.40;
+    AnyVar BackRestThickness = 0.05;
+    AnyVar SeatLength = 0.50;
+    AnyVar SeatWidth = 0.40;
+    AnyVar SeatThickness = 0.05;
+    AnyVar HeadRestHeight = 0.2;
+    AnyVar HeadRestWidth = 0.2;
+    AnyVar HeadRestThickness = 0.05;
+    AnyVar LegRestLength = 0.6;
+    AnyVar LegRestWidth = 0.3;
+    AnyVar LegRestThickness = 0.05;
+    AnyVar ArmRestX = 0.30;
+    AnyVar ArmRestY = 0.3;
+    AnyVar ArmRestZ = 0.05;
+    AnyVar ArmRestHeight = 0.32;
+  };
 
   // --------------------------------------------------------
   // Support settings

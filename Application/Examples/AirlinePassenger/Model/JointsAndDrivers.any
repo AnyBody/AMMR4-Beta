@@ -1,6 +1,6 @@
 AnyFolder Jnt={
 
-  AnyFolder &RefP=..EnvironmentModel;
+  AnyFolder &RefP=..Environment;
   AnyFolder &RefS=.Segments;
   AnyFolder &RefH = ..BodyModel;
 
@@ -312,10 +312,10 @@ AnyFolder Jnt={
 
 AnyFolder Drivers = {
 
-  AnyFolder &RefHM = Main.Model.BodyModel;
-  AnyFolder &RefPM = Main.Model.EnvironmentModel;
-  AnyFolder &DrvPos = Main.DrvPos;
-  AnyFolder &DrvVel = Main.DrvVel;
+  AnyFolder &RefHM = ..BodyModel;
+  AnyFolder &RefPM = ..Environment;
+  AnyFolder &DrvPos = ...Parameters.DrvPos;
+  AnyFolder &DrvVel = ...Parameters.DrvVel;
   AnyFolder &JntPos=..Mannequin.Posture;
   AnyFolder &JntVel=..Mannequin.PostureVel;
 
@@ -395,8 +395,8 @@ AnyFolder Drivers = {
   //      Coef = {{1/(0.0533), -1/(0.0533)}};
   //      Const = {-(0.6665/(-0.1433))};
   //    }; // Measure
-  //    DriverPos = {180*pi/180+Main.DrvPos.GlobalBackRestRotZPos};
-  //    DriverVel = {Main.DrvVel.GlobalBackRestRotZVel};
+  //    DriverPos = {180*pi/180+Main.Parameters.DrvPos.GlobalBackRestRotZPos};
+  //    DriverVel = {Main.Parameters.DrvVel.GlobalBackRestRotZVel};
   //    Reaction.Type = {Off};
   //  }; // SeatBackRestDrv
 

@@ -2,9 +2,9 @@ AnyFolder FootPrintGeneration =
 {
   #if BM_LEG_RIGHT == ON
   FootPrint FootPrintRight(
-  BaseNode = Main.Model.Environment.GlobalRef.FootPrintBase_Right,
+  BaseNode = ...Environment.GlobalRef.FootPrintBase_Right,
   FootPrintSubNodeName = FP1,
-  Limb = Main.HumanModel.BodyModel.Right.Leg.Segments.Foot
+  Limb = ...BodyModel.Right.Leg.Segments.Foot
   )=
   {
     FootPrintVisible = On;
@@ -15,9 +15,9 @@ AnyFolder FootPrintGeneration =
 
   #if BM_LEG_LEFT == ON
   FootPrint FootPrintLeft(
-  BaseNode = Main.Model.Environment.GlobalRef.FootPrintBase_Left,
+  BaseNode = ...Environment.GlobalRef.FootPrintBase_Left,
   FootPrintSubNodeName = FP1,
-  Limb = Main.HumanModel.BodyModel.Left.Leg.Segments.Foot
+  Limb = ...BodyModel.Left.Leg.Segments.Foot
   )=
   {
     FootPrintVisible = On;
