@@ -1,100 +1,68 @@
 /**
 Definitions of the Joints of the cervical spine spine. From C7T1 to Skull
 */
-TrunkCervicalJoint C6C7(
-  CAUDAL_ROT_NODE = ....Segments.C7Seg.Superior.ICR.deZee.Postural,
-  CRANIAL_ROT_NODE = ....Segments.C6Seg.Inferior.ICR.deZee.Postural,
-  REACTION_FRAME = ....Segments.C7Seg.Superior.ICR.deZee.Anatomical,
-  REACTION_SEGMENT = ....Segments.C7Seg
-) = {
-  AnyRefNode &CaudalNode = ...Segments.C7Seg.Superior.ICR.deZee.Postural;
-  AnyRefNode &CranialNode = ...Segments.C6Seg.Inferior.ICR.deZee.Postural;
-};
+TrunkIVJoint C6C7(
+  CAUDAL_SEG = C7,
+  CRANIAL_SEG = C6,
+  ROTATION_FRAME = Postural
+) = {};
 
 #if BM_TRUNK_THORACIC_MODEL == _THORACIC_MODEL_RIGID_
-  TrunkCervicalJoint C7T1(
-    CAUDAL_ROT_NODE = ....Segments.T1Seg.Superior.ICR.deZee.Postural,
-    CRANIAL_ROT_NODE = ....Segments.C7Seg.Inferior.ICR.deZee.Postural,
-    REACTION_FRAME = ....Segments.T1Seg.Superior.ICR.deZee.Anatomical,
-    REACTION_SEGMENT = ....Segments.ThoraxSeg
-  ) = {
-    AnyRefNode &CaudalNode = ...Segments.T1Seg.Superior.ICR.deZee.Postural;
-    AnyRefNode &CranialNode = ...Segments.C7Seg.Inferior.ICR.deZee.Postural;
-  };
+  TrunkIVJoint C7T1(
+    CAUDAL_SEG = T1,
+    CRANIAL_SEG = C7,
+    ROTATION_FRAME = Postural,
+    REACTION_SEGMENT = Thorax
+  ) = {};
 #else
-  TrunkCervicalJoint C7T1(
-    CAUDAL_ROT_NODE = ....Segments.T1Seg.Superior.ICR.deZee.Postural,
-    CRANIAL_ROT_NODE = ....Segments.C7Seg.Inferior.ICR.deZee.Postural,
-    REACTION_FRAME = ....Segments.T1Seg.Superior.ICR.deZee.Anatomical,
-    REACTION_SEGMENT = ....Segments.T1Seg
-  ) = {
-    AnyRefNode &CaudalNode = ...Segments.T1Seg.Superior.ICR.deZee.Postural;
-    AnyRefNode &CranialNode = ...Segments.C7Seg.Inferior.ICR.deZee.Postural;
-  };
+  TrunkIVJoint C7T1(
+    CAUDAL_SEG = T1,
+    CRANIAL_SEG = C7,
+    ROTATION_FRAME = Postural
+  ) = {};
 #endif
 
-TrunkCervicalJoint C5C6(
-  CAUDAL_ROT_NODE = ....Segments.C6Seg.Superior.ICR.deZee.Postural,
-  CRANIAL_ROT_NODE = ....Segments.C5Seg.Inferior.ICR.deZee.Postural,
-  REACTION_FRAME = ....Segments.C6Seg.Superior.ICR.deZee.Anatomical,
-  REACTION_SEGMENT = ....Segments.C6Seg
-) = {
-  AnyRefNode &CaudalNode = ...Segments.C6Seg.Superior.ICR.deZee.Postural;
-  AnyRefNode &CranialNode = ...Segments.C5Seg.Inferior.ICR.deZee.Postural;
-};
+TrunkIVJoint C5C6(
+  CAUDAL_SEG = C6,
+  CRANIAL_SEG = C5,
+  ROTATION_FRAME = Postural
+) = {};
 
-TrunkCervicalJoint C4C5(
-  CAUDAL_ROT_NODE = ....Segments.C5Seg.Superior.ICR.deZee.Postural,
-  CRANIAL_ROT_NODE = ....Segments.C4Seg.Inferior.ICR.deZee.Postural,
-  REACTION_FRAME = ....Segments.C5Seg.Superior.ICR.deZee.Anatomical,
-  REACTION_SEGMENT = ....Segments.C5Seg
-) = {
-  AnyRefNode &CaudalNode = ...Segments.C5Seg.Superior.ICR.deZee.Postural;
-  AnyRefNode &CranialNode = ...Segments.C4Seg.Inferior.ICR.deZee.Postural;
-};
+TrunkIVJoint C4C5(
+  CAUDAL_SEG = C5,
+  CRANIAL_SEG = C4,
+  ROTATION_FRAME = Postural
+) = {};
 
-TrunkCervicalJoint C3C4(
-  CAUDAL_ROT_NODE = ....Segments.C4Seg.Superior.ICR.deZee.Postural,
-  CRANIAL_ROT_NODE = ....Segments.C3Seg.Inferior.ICR.deZee.Postural,
-  REACTION_FRAME = ....Segments.C4Seg.Superior.ICR.deZee.Anatomical,
-  REACTION_SEGMENT = ....Segments.C4Seg
-) = {
-  AnyRefNode &CaudalNode = ...Segments.C4Seg.Superior.ICR.deZee.Postural;
-  AnyRefNode &CranialNode = ...Segments.C3Seg.Inferior.ICR.deZee.Postural;
-};
+TrunkIVJoint C3C4(
+  CAUDAL_SEG = C4,
+  CRANIAL_SEG = C3,
+  ROTATION_FRAME = Postural
+) = {};
 
-TrunkCervicalJoint C2C3(
-  CAUDAL_ROT_NODE = ....Segments.C3Seg.Superior.ICR.deZee.Postural,
-  CRANIAL_ROT_NODE = ....Segments.C2Seg.Inferior.ICR.deZee.Postural,
-  REACTION_FRAME = ....Segments.C3Seg.Superior.ICR.deZee.Anatomical,
-  REACTION_SEGMENT = ....Segments.C3Seg
-) = {
-  AnyRefNode &CaudalNode = ...Segments.C3Seg.Superior.ICR.deZee.Postural;
-  AnyRefNode &CranialNode = ...Segments.C2Seg.Inferior.ICR.deZee.Postural;
-};
+TrunkIVJoint C2C3(
+  CAUDAL_SEG = C3,
+  CRANIAL_SEG = C2,
+  ROTATION_FRAME = Postural
+) = {};
 
-TrunkCervicalJoint C1C2(
-  CAUDAL_ROT_NODE = ....Segments.C2Seg.Superior.ICR.deZee.Postural,
-  CRANIAL_ROT_NODE = ....Segments.C1Seg.Inferior.ICR.deZee.Postural,
-  REACTION_FRAME = ....Segments.C2Seg.Superior.ICR.deZee.Anatomical,
-  REACTION_SEGMENT = ....Segments.C2Seg,
+TrunkIVJoint C1C2(
+  CAUDAL_SEG = C2,
+  CRANIAL_SEG = C1,
+  ROTATION_FRAME = Postural,
   __CLASS__ = AnyRevoluteJoint
 ) = {
   Axis = y;
-  AnyRefNode &CaudalNode = ...Segments.C2Seg.Superior.ICR.deZee.Postural;
-  AnyRefNode &CranialNode = ...Segments.C1Seg.Inferior.ICR.deZee.Postural;
 };
 
-TrunkCervicalJoint C0C1(
-  CAUDAL_ROT_NODE = ....Segments.C1Seg.Superior.ICR.deZee.Postural,
-  CRANIAL_ROT_NODE = ....Segments.SkullSeg.C0C1JntNode,
-  REACTION_FRAME = ....Segments.C1Seg.Superior.ICR.deZee.Anatomical,
-  REACTION_SEGMENT = ....Segments.C1Seg,
+TrunkIVJoint C0C1(
+  CAUDAL_SEG = C1,
+  CRANIAL_SEG = Skull,
+  CRANIAL_NODE = C0C1JntNode,
+  ROTATION_FRAME = Postural,
   __CLASS__ = AnyRevoluteJoint
 ) = {
   Axis = z;
-  AnyRefNode &CaudalNode = ...Segments.C1Seg.Superior.ICR.deZee.Postural;
-  AnyRefNode &CranialNode = ...Segments.SkullSeg.C0C1JntNode;
 };
 
 

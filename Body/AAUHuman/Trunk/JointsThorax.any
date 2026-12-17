@@ -2,70 +2,59 @@
 
   AnySphericalJoint &T12L1 = .Lumbar.T12L1;
 
-  TrunkIVJointSpherical T11T12(
+  TrunkIVJoint T11T12(
     CRANIAL_SEG = T11,
-    CAUDAL_SEG = T12,
-    VERSION = deZee
+    CAUDAL_SEG = T12
   ) = {};
 
-  TrunkIVJointSpherical T10T11(
+  TrunkIVJoint T10T11(
     CRANIAL_SEG = T10,
-    CAUDAL_SEG = T11,
-    VERSION = deZee
+    CAUDAL_SEG = T11
   ) = {};
 
-  TrunkIVJointSpherical T9T10(
+  TrunkIVJoint T9T10(
     CRANIAL_SEG = T9,
-    CAUDAL_SEG = T10,
-    VERSION = deZee
+    CAUDAL_SEG = T10
   ) = {};
 
-  TrunkIVJointSpherical T8T9(
+  TrunkIVJoint T8T9(
     CRANIAL_SEG = T8,
-    CAUDAL_SEG = T9,
-    VERSION = deZee
+    CAUDAL_SEG = T9
   ) = {};
 
-  TrunkIVJointSpherical T7T8(
+  TrunkIVJoint T7T8(
     CRANIAL_SEG = T7,
-    CAUDAL_SEG = T8,
-    VERSION = deZee
+    CAUDAL_SEG = T8
   ) = {};
 
-  TrunkIVJointSpherical T6T7(
+  TrunkIVJoint T6T7(
     CRANIAL_SEG = T6,
-    CAUDAL_SEG = T7,
-    VERSION = deZee
+    CAUDAL_SEG = T7
   ) = {};
 
-  TrunkIVJointSpherical T5T6(
+  TrunkIVJoint T5T6(
     CRANIAL_SEG = T5,
-    CAUDAL_SEG = T6,
-    VERSION = deZee
+    CAUDAL_SEG = T6
   ) = {};
 
-  TrunkIVJointSpherical T4T5(
+  TrunkIVJoint T4T5(
     CRANIAL_SEG = T4,
-    CAUDAL_SEG = T5,
-    VERSION = deZee
+    CAUDAL_SEG = T5
   ) = {};
 
-  TrunkIVJointSpherical T3T4(
+  TrunkIVJoint T3T4(
     CRANIAL_SEG = T3,
-    CAUDAL_SEG = T4,
-    VERSION = deZee
+    CAUDAL_SEG = T4
   ) = {};
 
-  TrunkIVJointSpherical T2T3(
+  TrunkIVJoint T2T3(
     CRANIAL_SEG = T2,
-    CAUDAL_SEG = T3,
-    VERSION = deZee
+    CAUDAL_SEG = T3
   ) = {};
 
-  TrunkIVJointSpherical T1T2(
+  TrunkIVJoint T1T2(
     CRANIAL_SEG = T1,
-    CAUDAL_SEG = T2,
-    VERSION = deZee
+    CAUDAL_SEG = T2
   ) = {};
 
   #if BM_TRUNK_THORACIC_RHYTHM != OFF

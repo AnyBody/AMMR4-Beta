@@ -52,8 +52,8 @@ def test_cervical_disc_moment_direction(
             result[joints + joint + ".rotAnatomical.Pos"]
         )
         force = result[stiffness + moment + ".F"][0]
-        assert angle * neck_extension < 0
-        curve = "Flexfun" if angle > 0 else "Extfun"
+        assert angle * neck_extension > 0
+        curve = "Flexfun" if angle < 0 else "Extfun"
         coefficient = result[stiffness + curve + ".PolyCoef"][0][1]
         assert force == pytest.approx(coefficient * angle * 180 / math.pi)
 
@@ -75,7 +75,7 @@ def test_lumbar_and_cervical_disc_curves_follow_physical_flexion(flexion):
     neck_posture = -12 if flexion else 12
     regions = (
         (lumbar, "L4L5Moment", "Lumbar.L4L5", 1),
-        (cervical, "C6C7DiscMoment", "Cervical.C6C7", 1),
+        (cervical, "C6C7DiscMoment", "Cervical.C6C7", -1),
     )
     commands = [
         mc.Load(model, defs={
@@ -130,7 +130,7 @@ def test_lateral_disc_curve_follows_bending_not_axial_rotation(side):
     cervical = elastic + "CervicalDiscStiffness."
     regions = (
         (lumbar, "Lumbar.L4L5", "L4L5Moment", side > 0, 1),
-        (cervical, "Cervical.C6C7", "C6C7DiscMoment", side < 0, -1),
+        (cervical, "Cervical.C6C7", "C6C7DiscMoment", side < 0, 1),
     )
     commands = [
         mc.Load(model, defs={
@@ -218,7 +218,7 @@ def test_neck_flexion_and_legacy_extension_controls_agree(flexion_angle):
     ).start_macro(macros)
     for result in results:
         assert "ERROR" not in result, result.get("ERROR")
-        assert result[rotation][0] * flexion_angle > 0
+        assert result[rotation][0] * flexion_angle < 0
         assert result[flexion][0] == (
             pytest.approx(math.radians(flexion_angle))
         )

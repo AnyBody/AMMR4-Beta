@@ -2,13 +2,21 @@
 #define AAU_TRUNK_DISCSTIFFNESS_CLASS_TEMPLATES_ANY
 
 /// Class Template: Common definition of intervertebral disc moments
+/// JNT provides rotAnatomical; its angles are converted to degrees before
+/// applying Flexfun, Extfun, ARfun, and LBfun_L/R available to the instance.
+/// ROTATION_SIGN selects flexion/extension and left/right curves from the
+/// joint angle signs: cervical caudal-first rotations use -1 to preserve
+/// their historical curve mapping; the default is 1.
+/// It does not change the angle or the sign of the restoring moment F.
+/// __CLASS__ defaults to AnyForce.
 #class_template TrunkIVDiscMoment(
   JNT,
+  ROTATION_SIGN = 1,
   __CLASS__ = AnyForce
 ){
   // find out where it is flexion or extension / lateral bend left or right
-  AnyIntVar A = gtfun(rot.Pos[0],0);
-  AnyIntVar B = gtfun(rot.Pos[2],0);
+  AnyIntVar A = gtfun(ROTATION_SIGN*rot.Pos[0],0);
+  AnyIntVar B = gtfun(ROTATION_SIGN*rot.Pos[2],0);
   F = {
     iffun(A, .Flexfun(Angle[0])[0] , .Extfun(Angle[0])[0]),
     .ARfun(  Angle[1])[0],

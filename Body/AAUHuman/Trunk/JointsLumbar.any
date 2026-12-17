@@ -10,45 +10,34 @@ AnyReacForce SacrumPelvisReaction = {
   AnySphericalJoint &ref=.SacrumPelvis;
 };
 
-TrunkIVJointSpherical L5Sacrum(
+TrunkIVJoint L5Sacrum(
   CRANIAL_SEG=L5,
-  CAUDAL_SEG=Sacrum,
-  TYPE = Spherical,
-  VERSION = deZee
+  CAUDAL_SEG=Sacrum
 ) =  {};
 
-TrunkIVJointSpherical L4L5(
+TrunkIVJoint L4L5(
   CRANIAL_SEG=L4,
-  CAUDAL_SEG=L5,
-  TYPE = Spherical,
-  VERSION = deZee,
+  CAUDAL_SEG=L5
 ) =  {};
 
-TrunkIVJointSpherical L3L4(
+TrunkIVJoint L3L4(
   CRANIAL_SEG=L3,
-  CAUDAL_SEG=L4,
-  TYPE = Spherical,
-  VERSION = deZee,
+  CAUDAL_SEG=L4
 ) =  {};
 
-TrunkIVJointSpherical L2L3(
+TrunkIVJoint L2L3(
   CRANIAL_SEG=L2,
-  CAUDAL_SEG=L3,
-  TYPE = Spherical,
-  VERSION = deZee,
+  CAUDAL_SEG=L3
 ) =  {};
 
-TrunkIVJointSpherical L1L2(
+TrunkIVJoint L1L2(
   CRANIAL_SEG=L1,
-  CAUDAL_SEG=L2,
-  TYPE = Spherical,
-  VERSION = deZee,
+  CAUDAL_SEG=L2
 ) =  {};
 
-TrunkIVJointSpherical T12L1(
+TrunkIVJoint T12L1(
   CRANIAL_SEG = T12,
-  CAUDAL_SEG = L1,
-  VERSION = deZee
+  CAUDAL_SEG = L1
 ) = {};
 
 #if BM_TRUNK_LUMBAR_RHYTHM != OFF

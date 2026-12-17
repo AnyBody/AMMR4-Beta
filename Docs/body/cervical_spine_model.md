@@ -54,6 +54,16 @@ The C1-C7 vertebrae and skull derive their segment origins from the
 `CaudalNode` and `CranialNode` of the joint connecting each segment to its
 caudal neighbor, matching the other trunk segments. Each cervical joint
 exposes these two endpoint references.
+The C0-C1 through C7-T1 joints use the same intervertebral joint template as
+the lumbar and thoracic joints. Cervical rotations use caudal-first
+postural-frame ordering, while reaction forces use the caudal anatomical frame;
+in rigid-thorax models the C7-T1 reaction belongs to the thorax segment.
+The cervical intervertebral `rotAnatomical` flexion sign is opposite to the
+former cranial-first convention. Disc-curve selection preserves the physical
+flexion/extension and historical left/right curve mapping while retaining
+restoring moments.
+C0-C1 remains revolute and uses the skull's `C0C1JntNode` as an explicit
+cranial frame because the skull has no intervertebral ICR.
 
 At the T1-C7 and C1-skull transitions, each neighboring segment supplies its
 own joint frame. The T1-side frame is part of the thoracic segment, while the

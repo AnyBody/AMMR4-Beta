@@ -2,6 +2,17 @@
 #define AAU_TRUNK_SEGMENT_CLASS_TEMPLATES_ANY
 
 /// Class Template: Definition of common structures consistent across trunk segments
+/// DATA supplies model, standard, and surface parameters; LEVEL and its cranial
+/// and caudal neighbors identify the vertebra and its adjacent joint centers.
+/// SPINE selects the joint/data region (Lumbar by default; Thorax and Cervical
+/// are also used). Head keeps its own frames and inertia in the skull instance.
+/// Segment origins follow the caudal joint. R0_JOINT_SPINE and R0_JOINT_LEVEL
+/// override its name for the skull's C0-C1 joint.
+/// SAG_CORRECTION_FACTOR rotates inherited postural frames at each level.
+/// COM_OFFSET shifts the thoracic matrix-inertia center of mass.
+/// _VOLUMETRIC_CAVITY selects solid versus matrix inertia; DEF_SCALING,
+/// DEF_CONTACTS, and DEF_DRAWING control the corresponding optional structures.
+/// __CLASS__ is AnyRefNode for vertebral references in a rigid thorax.
 #class_template TrunkSegmentBase(
 AnyFolder &DATA,
 CAUDAL_NEIGHBOUR = None,
