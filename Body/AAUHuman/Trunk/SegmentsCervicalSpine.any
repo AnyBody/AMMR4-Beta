@@ -43,8 +43,6 @@ AnySeg C1Seg = {
     PelvisSeg = ..PelvisSeg,
   ) = {};
 
-
-
   AnyRefNode C2C1JntNode = {sRel = .Scale(.Data.C2C1JntNode_pos);};
   AnyRefNode C1C0JntNode = {
     sRel = .Scale(.Data.C1C0JntNode_pos);
@@ -64,17 +62,15 @@ AnySeg C1Seg = {
   AnyRefNode SuperiorArticularFacetAnteriorNodeL = {sRel = .Scale(.Data.Left.SuperiorArticularFacetAnteriorNode_pos);};
   AnyRefNode SuperiorArticularFacetPosteriorNodeL = {sRel = .Scale(.Data.Left.SuperiorArticularFacetPosteriorNode_pos);};
 
-  Right = {
-  //Longus Colli
-    AnyRefNode LongusColliC5C1Node = {sRel = ..Scale(..Data.Right.LongusColliC5C1Node_pos);};
-  //Splenius cervicis nodes
-  AnyRefNode SpleniusCervicisT3C1Node = {sRel = ..Scale(..Data.Right.SpleniusCervicisT3C1Node_pos);};
-  };
-  Left = {
-  //Longus Colli
-    AnyRefNode LongusColliC5C1Node = {sRel = ..Scale(..Data.Left.LongusColliC5C1Node_pos);};
-  //Splenius cervicis nodes
-  AnyRefNode SpleniusCervicisT3C1Node = {sRel = ..Scale(..Data.Left.SpleniusCervicisT3C1Node_pos);};
+  AnyRefNode Nodes = {
+    AnyRefNode Right = {
+      AnyRefNode LongusColliC5C1Node = {sRel = ...Scale(...Data.Right.LongusColliC5C1Node_pos);};
+      AnyRefNode SpleniusCervicisT3C1Node = {sRel = ...Scale(...Data.Right.SpleniusCervicisT3C1Node_pos);};
+    };
+    AnyRefNode Left = {
+      AnyRefNode LongusColliC5C1Node = {sRel = ...Scale(...Data.Left.LongusColliC5C1Node_pos);};
+      AnyRefNode SpleniusCervicisT3C1Node = {sRel = ...Scale(...Data.Left.SpleniusCervicisT3C1Node_pos);};
+    };
   };
 
   AnyDrawSurf BoneDraw = {
@@ -86,7 +82,6 @@ AnySeg C1Seg = {
 
   AnyRefNode Right= {AnyFunTransform3D &Scale = .Scale;};
   AnyRefNode Left= {AnyFunTransform3D &Scale = .Scale;};
-
 };
 
 AnySeg C2Seg = {
@@ -131,7 +126,6 @@ AnySeg C2Seg = {
     };
   #endif
 
-
   AnyRefNode C3C2JntNode = {sRel = .Scale(.Data.C3C2JntNode_pos);};
   AnyRefNode C2C1JntNode = {
     sRel = .Scale(.Data.C2C1JntNode_pos);
@@ -151,35 +145,25 @@ AnySeg C2Seg = {
   AnyRefNode SuperiorArticularFacetAnteriorNodeL = {sRel = .Scale(.Data.Left.SuperiorArticularFacetAnteriorNode_pos);};
   AnyRefNode SuperiorArticularFacetPosteriorNodeL = {sRel = .Scale(.Data.Left.SuperiorArticularFacetPosteriorNode_pos);};
 
-  //Semispinalis cervicis nodes
-  AnyRefNode SemispinalisCervicisT1C2NodeR = {sRel = .Scale(.Data.Right.SemispinalisCervicisT1C2Node_pos);};
-  AnyRefNode SemispinalisCervicisT1C2NodeL = {sRel = .Scale(.Data.Left.SemispinalisCervicisT1C2Node_pos);};
-
-  //Multifidus cervicis nodes
-  AnyRefNode MultifidusCervicisC2NodeR = {sRel = .Scale(.Data.Right.MultifidusCervicisC2Node_pos);};
-  AnyRefNode MultifidusCervicisC2NodeL = {sRel = .Scale(.Data.Left.MultifidusCervicisC2Node_pos);};
-
-  Right = {
-  //Longus Colli
-    AnyRefNode LongusColliC6C2Node = {sRel = ..Scale(..Data.Right.LongusColliC6C2Node_pos);};
-    AnyRefNode LongusColliC5C1Node = {sRel = ..Scale(..Data.Right.LongusColliC5C1Node_pos);};
-  //Scalenus Medius nodes
-  AnyRefNode ScalenusMediusR1C2Node     =     {sRel = ..Scale(..Data.Right.ScalenusMediusR1C2Node_pos);};
-  //Longissimus cervicis nodes
-  AnyRefNode LongissimusCervicisT1C2Node = {sRel = ..Scale(..Data.Right.LongissimusCervicisT1C2Node_pos);};
-  //Splenius cervicis nodes
-  AnyRefNode SpleniusCervicisT4C2Node = {sRel = ..Scale(..Data.Right.SpleniusCervicisT4C2Node_pos);};
-  };
-  Left = {
-  //Longus Colli
-    AnyRefNode LongusColliC6C2Node = {sRel = ..Scale(..Data.Left.LongusColliC6C2Node_pos);};
-    AnyRefNode LongusColliC5C1Node = {sRel = ..Scale(..Data.Left.LongusColliC5C1Node_pos);};
-  //Scalenus Medius nodes
-  AnyRefNode ScalenusMediusR1C2Node     =     {sRel = ..Scale(..Data.Left.ScalenusMediusR1C2Node_pos);};
-  //Longissimus cervicis nodes
-  AnyRefNode LongissimusCervicisT1C2Node = {sRel = ..Scale(..Data.Left.LongissimusCervicisT1C2Node_pos);};
-  //Splenius cervicis nodes
-  AnyRefNode SpleniusCervicisT4C2Node = {sRel = ..Scale(..Data.Left.SpleniusCervicisT4C2Node_pos);};
+  AnyRefNode Nodes = {
+    AnyRefNode Right = {
+      AnyRefNode SemispinalisCervicisT1C2NodeR = {sRel = ...Scale(...Data.Right.SemispinalisCervicisT1C2Node_pos);};
+      AnyRefNode MultifidusCervicisC2NodeR = {sRel = ...Scale(...Data.Right.MultifidusCervicisC2Node_pos);};
+      AnyRefNode LongusColliC6C2Node = {sRel = ...Scale(...Data.Right.LongusColliC6C2Node_pos);};
+      AnyRefNode LongusColliC5C1Node = {sRel = ...Scale(...Data.Right.LongusColliC5C1Node_pos);};
+      AnyRefNode ScalenusMediusR1C2Node = {sRel = ...Scale(...Data.Right.ScalenusMediusR1C2Node_pos);};
+      AnyRefNode LongissimusCervicisT1C2Node = {sRel = ...Scale(...Data.Right.LongissimusCervicisT1C2Node_pos);};
+      AnyRefNode SpleniusCervicisT4C2Node = {sRel = ...Scale(...Data.Right.SpleniusCervicisT4C2Node_pos);};
+    };
+    AnyRefNode Left = {
+      AnyRefNode SemispinalisCervicisT1C2NodeL = {sRel = ...Scale(...Data.Left.SemispinalisCervicisT1C2Node_pos);};
+      AnyRefNode MultifidusCervicisC2NodeL = {sRel = ...Scale(...Data.Left.MultifidusCervicisC2Node_pos);};
+      AnyRefNode LongusColliC6C2Node = {sRel = ...Scale(...Data.Left.LongusColliC6C2Node_pos);};
+      AnyRefNode LongusColliC5C1Node = {sRel = ...Scale(...Data.Left.LongusColliC5C1Node_pos);};
+      AnyRefNode ScalenusMediusR1C2Node = {sRel = ...Scale(...Data.Left.ScalenusMediusR1C2Node_pos);};
+      AnyRefNode LongissimusCervicisT1C2Node = {sRel = ...Scale(...Data.Left.LongissimusCervicisT1C2Node_pos);};
+      AnyRefNode SpleniusCervicisT4C2Node = {sRel = ...Scale(...Data.Left.SpleniusCervicisT4C2Node_pos);};
+    };
   };
 
   AnyDrawSurf BoneDraw = {
@@ -236,8 +220,6 @@ AnySeg C3Seg = {
     PelvisSeg = ..PelvisSeg,
   ) = {};
 
-
-
   AnyRefNode C4C3JntNode = {sRel = .Scale(.Data.C4C3JntNode_pos);};
   AnyRefNode C3C2JntNode = {
     sRel = .Scale(.Data.C3C2JntNode_pos);
@@ -260,53 +242,35 @@ AnySeg C3Seg = {
   AnyRefNode UncinateProcessNodeR = {sRel = .Scale(.Data.Right.UncinateProcessNode_pos);};
   AnyRefNode UncinateProcessNodeL = {sRel = .Scale(.Data.Left.UncinateProcessNode_pos);};
 
-
-  //Longus cappitis nodes
-  AnyRefNode LongusCapitisC3NodeR = {sRel = .Scale(.Data.Right.LongusCapitisC3Node_pos);};
-  AnyRefNode LongusCapitisC3NodeL = {sRel = .Scale(.Data.Left.LongusCapitisC3Node_pos);};
-
-  //Semispinalis cervicis nodes
-  AnyRefNode SemispinalisCervicisT2C3NodeR = {sRel = .Scale(.Data.Right.SemispinalisCervicisT2C3Node_pos);};
-  AnyRefNode SemispinalisCervicisT2C3NodeL = {sRel = .Scale(.Data.Left.SemispinalisCervicisT2C3Node_pos);};
-
-  //Longissimus capitis nodes
-  AnyRefNode LongissimusCapitisC3NodeR = {sRel = .Scale(.Data.Right.LongissimusCapitisC3Node_pos);};
-  AnyRefNode LongissimusCapitisC3NodeL = {sRel = .Scale(.Data.Left.LongissimusCapitisC3Node_pos);};
-
-  //Multifidus cervicis nodes
-  AnyRefNode MultifidusCervicisC3NodeR = {sRel = .Scale(.Data.Right.MultifidusCervicisC3Node_pos);};
-  AnyRefNode MultifidusCervicisC3NodeL = {sRel = .Scale(.Data.Left.MultifidusCervicisC3Node_pos);};
-
-
-  Right = {
-    //Longus Colli
-    AnyRefNode LongusColliC7C3Node = {sRel = ..Scale(..Data.Right.LongusColliC7C3Node_pos);};
-    AnyRefNode LongusColliC6C2Node = {sRel = ..Scale(..Data.Right.LongusColliC6C2Node_pos);};
-    AnyRefNode LongusColliC5C1Node = {sRel = ..Scale(..Data.Right.LongusColliC5C1Node_pos);};
-    //Scalenus Anterior nodes
-    AnyRefNode ScalenusAnteriorR1C3Node   =     {sRel = ..Scale(..Data.Right.ScalenusAnteriorR1C3Node_pos);};
-    //Scalenus Medius nodes
-    AnyRefNode ScalenusMediusR1C3Node     =     {sRel = ..Scale(..Data.Right.ScalenusMediusR1C3Node_pos);};
-    //Longissimus cervicis nodes
-    AnyRefNode LongissimusCervicisT2C3Node = {sRel = ..Scale(..Data.Right.LongissimusCervicisT2C3Node_pos);};
-    //Splenius cervicis nodes
-    AnyRefNode SpleniusCervicisT5C3Node = {sRel = ..Scale(..Data.Right.SpleniusCervicisT5C3Node_pos);};
-    AnyRefNode SpleniusCervicisT6C3Node = {sRel = ..Scale(..Data.Right.SpleniusCervicisT6C3Node_pos);};
-  };
-  Left = {
-    //Longus Colli
-    AnyRefNode LongusColliC7C3Node = {sRel = ..Scale(..Data.Left.LongusColliC7C3Node_pos);};
-    AnyRefNode LongusColliC6C2Node = {sRel = ..Scale(..Data.Left.LongusColliC6C2Node_pos);};
-    AnyRefNode LongusColliC5C1Node = {sRel = ..Scale(..Data.Left.LongusColliC5C1Node_pos);};
-    //Scalenus Anterior nodes
-    AnyRefNode ScalenusAnteriorR1C3Node   =     {sRel = ..Scale(..Data.Left.ScalenusAnteriorR1C3Node_pos);};
-    //Scalenus Medius nodes
-    AnyRefNode ScalenusMediusR1C3Node     =     {sRel = ..Scale(..Data.Left.ScalenusMediusR1C3Node_pos);};
-    //Longissimus cervicis nodes
-    AnyRefNode LongissimusCervicisT2C3Node = {sRel = ..Scale(..Data.Left.LongissimusCervicisT2C3Node_pos);};
-    //Splenius cervicis nodes
-    AnyRefNode SpleniusCervicisT5C3Node = {sRel = ..Scale(..Data.Left.SpleniusCervicisT5C3Node_pos);};
-    AnyRefNode SpleniusCervicisT6C3Node = {sRel = ..Scale(..Data.Left.SpleniusCervicisT6C3Node_pos);};
+  AnyRefNode Nodes = {
+    AnyRefNode Right = {
+      AnyRefNode LongusCapitisC3NodeR = {sRel = ...Scale(...Data.Right.LongusCapitisC3Node_pos);};
+      AnyRefNode SemispinalisCervicisT2C3NodeR = {sRel = ...Scale(...Data.Right.SemispinalisCervicisT2C3Node_pos);};
+      AnyRefNode LongissimusCapitisC3NodeR = {sRel = ...Scale(...Data.Right.LongissimusCapitisC3Node_pos);};
+      AnyRefNode MultifidusCervicisC3NodeR = {sRel = ...Scale(...Data.Right.MultifidusCervicisC3Node_pos);};
+      AnyRefNode LongusColliC7C3Node = {sRel = ...Scale(...Data.Right.LongusColliC7C3Node_pos);};
+      AnyRefNode LongusColliC6C2Node = {sRel = ...Scale(...Data.Right.LongusColliC6C2Node_pos);};
+      AnyRefNode LongusColliC5C1Node = {sRel = ...Scale(...Data.Right.LongusColliC5C1Node_pos);};
+      AnyRefNode ScalenusAnteriorR1C3Node = {sRel = ...Scale(...Data.Right.ScalenusAnteriorR1C3Node_pos);};
+      AnyRefNode ScalenusMediusR1C3Node = {sRel = ...Scale(...Data.Right.ScalenusMediusR1C3Node_pos);};
+      AnyRefNode LongissimusCervicisT2C3Node = {sRel = ...Scale(...Data.Right.LongissimusCervicisT2C3Node_pos);};
+      AnyRefNode SpleniusCervicisT5C3Node = {sRel = ...Scale(...Data.Right.SpleniusCervicisT5C3Node_pos);};
+      AnyRefNode SpleniusCervicisT6C3Node = {sRel = ...Scale(...Data.Right.SpleniusCervicisT6C3Node_pos);};
+    };
+    AnyRefNode Left = {
+      AnyRefNode LongusCapitisC3NodeL = {sRel = ...Scale(...Data.Left.LongusCapitisC3Node_pos);};
+      AnyRefNode SemispinalisCervicisT2C3NodeL = {sRel = ...Scale(...Data.Left.SemispinalisCervicisT2C3Node_pos);};
+      AnyRefNode LongissimusCapitisC3NodeL = {sRel = ...Scale(...Data.Left.LongissimusCapitisC3Node_pos);};
+      AnyRefNode MultifidusCervicisC3NodeL = {sRel = ...Scale(...Data.Left.MultifidusCervicisC3Node_pos);};
+      AnyRefNode LongusColliC7C3Node = {sRel = ...Scale(...Data.Left.LongusColliC7C3Node_pos);};
+      AnyRefNode LongusColliC6C2Node = {sRel = ...Scale(...Data.Left.LongusColliC6C2Node_pos);};
+      AnyRefNode LongusColliC5C1Node = {sRel = ...Scale(...Data.Left.LongusColliC5C1Node_pos);};
+      AnyRefNode ScalenusAnteriorR1C3Node = {sRel = ...Scale(...Data.Left.ScalenusAnteriorR1C3Node_pos);};
+      AnyRefNode ScalenusMediusR1C3Node = {sRel = ...Scale(...Data.Left.ScalenusMediusR1C3Node_pos);};
+      AnyRefNode LongissimusCervicisT2C3Node = {sRel = ...Scale(...Data.Left.LongissimusCervicisT2C3Node_pos);};
+      AnyRefNode SpleniusCervicisT5C3Node = {sRel = ...Scale(...Data.Left.SpleniusCervicisT5C3Node_pos);};
+      AnyRefNode SpleniusCervicisT6C3Node = {sRel = ...Scale(...Data.Left.SpleniusCervicisT6C3Node_pos);};
+    };
   };
 
   AnyDrawSurf BoneDraw = {
@@ -362,8 +326,6 @@ AnySeg C4Seg = {
     PelvisSeg = ..PelvisSeg,
   ) = {};
 
-
-
   AnyRefNode C5C4JntNode = {sRel = .Scale(.Data.C5C4JntNode_pos);};
   AnyRefNode C4C3JntNode = {
     sRel = .Scale(.Data.C4C3JntNode_pos);
@@ -384,57 +346,39 @@ AnySeg C4Seg = {
   AnyRefNode UncinateProcessNodeR = {sRel = .Scale(.Data.Right.UncinateProcessNode_pos);};
   AnyRefNode UncinateProcessNodeL = {sRel = .Scale(.Data.Left.UncinateProcessNode_pos);};
 
-  //Longus cappitis nodes
-  AnyRefNode LongusCapitisC4NodeR = {sRel = .Scale(.Data.Right.LongusCapitisC4Node_pos);};
-  AnyRefNode LongusCapitisC4NodeL = {sRel = .Scale(.Data.Left.LongusCapitisC4Node_pos);};
-
-  //Semispinalis capitis nodes
-  AnyRefNode SemispinalisCapitisC4C0NodeR = {sRel = .Scale(.Data.Right.SemispinalisCapitisC4C0Node_pos);};
-  AnyRefNode SemispinalisCapitisC4C0NodeL = {sRel = .Scale(.Data.Left.SemispinalisCapitisC4C0Node_pos);};
-
-  //Semispinalis cervicis nodes
-  AnyRefNode SemispinalisCervicisT3C4NodeR = {sRel = .Scale(.Data.Right.SemispinalisCervicisT3C4Node_pos);};
-  AnyRefNode SemispinalisCervicisT3C4NodeL = {sRel = .Scale(.Data.Left.SemispinalisCervicisT3C4Node_pos);};
-
-  //Longissimus capitis nodes
-  AnyRefNode LongissimusCapitisC4NodeR = {sRel = .Scale(.Data.Right.LongissimusCapitisC4Node_pos);};
-  AnyRefNode LongissimusCapitisC4NodeL = {sRel = .Scale(.Data.Left.LongissimusCapitisC4Node_pos);};
-
-  //Multifidus cervicis nodes
-  AnyRefNode MultifidusCervicisC4NodeR = {sRel = .Scale(.Data.Right.MultifidusCervicisC4Node_pos);};
-  AnyRefNode MultifidusCervicisC4NodeL = {sRel = .Scale(.Data.Left.MultifidusCervicisC4Node_pos);};
-
-  Right = {
-    // Iliocostalis Cervicis
-    AnyRefNode IliocostalisCervicisR3C4Node        = {sRel = ..Scale(..Data.Right.IliocostalisCervicisR3C4Node_pos);};
-    AnyRefNode IliocostalisCervicisR6C4Node        = {sRel = ..Scale(..Data.Right.IliocostalisCervicisR6C4Node_pos);};
-    //Longus Colli
-    AnyRefNode LongusColliT1C4Node = {sRel = ..Scale(..Data.Right.LongusColliT1C4Node_pos);};
-    AnyRefNode LongusColliC7C3Node = {sRel = ..Scale(..Data.Right.LongusColliC7C3Node_pos);};
-    AnyRefNode LongusColliC6C2Node = {sRel = ..Scale(..Data.Right.LongusColliC6C2Node_pos);};
-    AnyRefNode LongusColliC5C1Node = {sRel = ..Scale(..Data.Right.LongusColliC5C1Node_pos);};
-    //Scalenus Anterior nodes
-    AnyRefNode ScalenusAnteriorR1C4Node   =     {sRel = ..Scale(..Data.Right.ScalenusAnteriorR1C4Node_pos);};
-    //Scalenus Medius nodes
-    AnyRefNode ScalenusMediusR1C4Node     =     {sRel = ..Scale(..Data.Right.ScalenusMediusR1C4Node_pos);};
-    //Longissimus cervicis nodes
-    AnyRefNode LongissimusCervicisT3C4Node = {sRel = ..Scale(..Data.Right.LongissimusCervicisT3C4Node_pos);};
-  };
-  Left = {
-    // Iliocostalis Cervicis
-    AnyRefNode IliocostalisCervicisR3C4Node        = {sRel = ..Scale(..Data.Left.IliocostalisCervicisR3C4Node_pos);};
-    AnyRefNode IliocostalisCervicisR6C4Node        = {sRel = ..Scale(..Data.Left.IliocostalisCervicisR6C4Node_pos);};
-    //Longus Colli
-    AnyRefNode LongusColliT1C4Node = {sRel = ..Scale(..Data.Left.LongusColliT1C4Node_pos);};
-    AnyRefNode LongusColliC7C3Node = {sRel = ..Scale(..Data.Left.LongusColliC7C3Node_pos);};
-    AnyRefNode LongusColliC6C2Node = {sRel = ..Scale(..Data.Left.LongusColliC6C2Node_pos);};
-    AnyRefNode LongusColliC5C1Node = {sRel = ..Scale(..Data.Left.LongusColliC5C1Node_pos);};
-    //Scalenus Anterior nodes
-    AnyRefNode ScalenusAnteriorR1C4Node   =     {sRel = ..Scale(..Data.Left.ScalenusAnteriorR1C4Node_pos);};
-    //Scalenus Medius nodes
-    AnyRefNode ScalenusMediusR1C4Node     =     {sRel = ..Scale(..Data.Left.ScalenusMediusR1C4Node_pos);};
-    //Longissimus cervicis nodes
-    AnyRefNode LongissimusCervicisT3C4Node = {sRel = ..Scale(..Data.Left.LongissimusCervicisT3C4Node_pos);};
+  AnyRefNode Nodes = {
+    AnyRefNode Right = {
+      AnyRefNode LongusCapitisC4NodeR = {sRel = ...Scale(...Data.Right.LongusCapitisC4Node_pos);};
+      AnyRefNode SemispinalisCapitisC4C0NodeR = {sRel = ...Scale(...Data.Right.SemispinalisCapitisC4C0Node_pos);};
+      AnyRefNode SemispinalisCervicisT3C4NodeR = {sRel = ...Scale(...Data.Right.SemispinalisCervicisT3C4Node_pos);};
+      AnyRefNode LongissimusCapitisC4NodeR = {sRel = ...Scale(...Data.Right.LongissimusCapitisC4Node_pos);};
+      AnyRefNode MultifidusCervicisC4NodeR = {sRel = ...Scale(...Data.Right.MultifidusCervicisC4Node_pos);};
+      AnyRefNode IliocostalisCervicisR3C4Node = {sRel = ...Scale(...Data.Right.IliocostalisCervicisR3C4Node_pos);};
+      AnyRefNode IliocostalisCervicisR6C4Node = {sRel = ...Scale(...Data.Right.IliocostalisCervicisR6C4Node_pos);};
+      AnyRefNode LongusColliT1C4Node = {sRel = ...Scale(...Data.Right.LongusColliT1C4Node_pos);};
+      AnyRefNode LongusColliC7C3Node = {sRel = ...Scale(...Data.Right.LongusColliC7C3Node_pos);};
+      AnyRefNode LongusColliC6C2Node = {sRel = ...Scale(...Data.Right.LongusColliC6C2Node_pos);};
+      AnyRefNode LongusColliC5C1Node = {sRel = ...Scale(...Data.Right.LongusColliC5C1Node_pos);};
+      AnyRefNode ScalenusAnteriorR1C4Node = {sRel = ...Scale(...Data.Right.ScalenusAnteriorR1C4Node_pos);};
+      AnyRefNode ScalenusMediusR1C4Node = {sRel = ...Scale(...Data.Right.ScalenusMediusR1C4Node_pos);};
+      AnyRefNode LongissimusCervicisT3C4Node = {sRel = ...Scale(...Data.Right.LongissimusCervicisT3C4Node_pos);};
+    };
+    AnyRefNode Left = {
+      AnyRefNode LongusCapitisC4NodeL = {sRel = ...Scale(...Data.Left.LongusCapitisC4Node_pos);};
+      AnyRefNode SemispinalisCapitisC4C0NodeL = {sRel = ...Scale(...Data.Left.SemispinalisCapitisC4C0Node_pos);};
+      AnyRefNode SemispinalisCervicisT3C4NodeL = {sRel = ...Scale(...Data.Left.SemispinalisCervicisT3C4Node_pos);};
+      AnyRefNode LongissimusCapitisC4NodeL = {sRel = ...Scale(...Data.Left.LongissimusCapitisC4Node_pos);};
+      AnyRefNode MultifidusCervicisC4NodeL = {sRel = ...Scale(...Data.Left.MultifidusCervicisC4Node_pos);};
+      AnyRefNode IliocostalisCervicisR3C4Node = {sRel = ...Scale(...Data.Left.IliocostalisCervicisR3C4Node_pos);};
+      AnyRefNode IliocostalisCervicisR6C4Node = {sRel = ...Scale(...Data.Left.IliocostalisCervicisR6C4Node_pos);};
+      AnyRefNode LongusColliT1C4Node = {sRel = ...Scale(...Data.Left.LongusColliT1C4Node_pos);};
+      AnyRefNode LongusColliC7C3Node = {sRel = ...Scale(...Data.Left.LongusColliC7C3Node_pos);};
+      AnyRefNode LongusColliC6C2Node = {sRel = ...Scale(...Data.Left.LongusColliC6C2Node_pos);};
+      AnyRefNode LongusColliC5C1Node = {sRel = ...Scale(...Data.Left.LongusColliC5C1Node_pos);};
+      AnyRefNode ScalenusAnteriorR1C4Node = {sRel = ...Scale(...Data.Left.ScalenusAnteriorR1C4Node_pos);};
+      AnyRefNode ScalenusMediusR1C4Node = {sRel = ...Scale(...Data.Left.ScalenusMediusR1C4Node_pos);};
+      AnyRefNode LongissimusCervicisT3C4Node = {sRel = ...Scale(...Data.Left.LongissimusCervicisT3C4Node_pos);};
+    };
   };
 
   AnyDrawSurf BoneDraw = {
@@ -490,8 +434,6 @@ AnySeg C5Seg = {
     PelvisSeg = ..PelvisSeg,
   ) = {};
 
-
-
   AnyRefNode C6C5JntNode = {sRel = .Scale(.Data.C6C5JntNode_pos);};
   AnyRefNode C5C4JntNode = {
     sRel = .Scale(.Data.C5C4JntNode_pos);
@@ -512,64 +454,43 @@ AnySeg C5Seg = {
   AnyRefNode UncinateProcessNodeR = {sRel = .Scale(.Data.Right.UncinateProcessNode_pos);};
   AnyRefNode UncinateProcessNodeL = {sRel = .Scale(.Data.Left.UncinateProcessNode_pos);};
 
-  //Longus cappitis nodes
-  AnyRefNode LongusCapitisC5NodeR = {sRel = .Scale(.Data.Right.LongusCapitisC5Node_pos);};
-  AnyRefNode LongusCapitisC5NodeL = {sRel = .Scale(.Data.Left.LongusCapitisC5Node_pos);};
-
-  //Semispinalis capitis nodes
-  AnyRefNode SemispinalisCapitisC5C0NodeR = {sRel = .Scale(.Data.Right.SemispinalisCapitisC5C0Node_pos);};
-  AnyRefNode SemispinalisCapitisC5C0NodeL = {sRel = .Scale(.Data.Left.SemispinalisCapitisC5C0Node_pos);};
-
-  //Semispinalis cervicis nodes
-  AnyRefNode SemispinalisCervicisT4C5NodeR = {sRel = .Scale(.Data.Right.SemispinalisCervicisT4C5Node_pos);};
-  AnyRefNode SemispinalisCervicisT4C5NodeL = {sRel = .Scale(.Data.Left.SemispinalisCervicisT4C5Node_pos);};
-
-  //Longissimus capitis nodes
-  AnyRefNode LongissimusCapitisC5NodeR = {sRel = .Scale(.Data.Right.LongissimusCapitisC5Node_pos);};
-  AnyRefNode LongissimusCapitisC5NodeL = {sRel = .Scale(.Data.Left.LongissimusCapitisC5Node_pos);};
-
-  //Multifidus cervicis nodes
-  AnyRefNode MultifidusCervicisC5C2NodeR = {sRel = .Scale(.Data.Right.MultifidusCervicisC5C2Node_pos);};
-  AnyRefNode MultifidusCervicisC5C2NodeL = {sRel = .Scale(.Data.Left.MultifidusCervicisC5C2Node_pos);};
-
-  AnyRefNode MultifidusCervicisC5NodeR = {sRel = .Scale(.Data.Right.MultifidusCervicisC5Node_pos);};
-  AnyRefNode MultifidusCervicisC5NodeL = {sRel = .Scale(.Data.Left.MultifidusCervicisC5Node_pos);};
-
-
-  Right = {
-    // Iliocostalis Cervicis
-    AnyRefNode IliocostalisCervicisR4C5Node        = {sRel = ..Scale(..Data.Right.IliocostalisCervicisR4C5Node_pos);};
-    //Longus Colli
-    AnyRefNode LongusColliT2C5Node = {sRel = ..Scale(..Data.Right.LongusColliT2C5Node_pos);};
-    AnyRefNode LongusColliT1C4Node = {sRel = ..Scale(..Data.Right.LongusColliT1C4Node_pos);};
-    AnyRefNode LongusColliC7C3Node = {sRel = ..Scale(..Data.Right.LongusColliC7C3Node_pos);};
-    AnyRefNode LongusColliC6C2Node = {sRel = ..Scale(..Data.Right.LongusColliC6C2Node_pos);};
-    AnyRefNode LongusColliC5C1Node = {sRel = ..Scale(..Data.Right.LongusColliC5C1Node_pos);};
-  	//Scalenus Anterior nodes
-  	AnyRefNode ScalenusAnteriorR1C5Node   =     {sRel = ..Scale(..Data.Right.ScalenusAnteriorR1C5Node_pos);};
-  	//Scalenus Medius nodes
-  	AnyRefNode ScalenusMediusR1C5Node     =     {sRel = ..Scale(..Data.Right.ScalenusMediusR1C5Node_pos);};
-  	//Scalenus Posterior nodes
-  	AnyRefNode ScalenusPosteriorR2C5Node  =     {sRel = ..Scale(..Data.Right.ScalenusPosteriorR2C5Node_pos);};
-  	//Longissimus cervicis nodes
-  	AnyRefNode LongissimusCervicisT4C5Node = {sRel = ..Scale(..Data.Right.LongissimusCervicisT4C5Node_pos);};
-  };
-  Left = {
-    // Iliocostalis Cervicis
-    AnyRefNode IliocostalisCervicisR4C5Node        = {sRel = ..Scale(..Data.Left.IliocostalisCervicisR4C5Node_pos);};
-    AnyRefNode LongusColliT2C5Node = {sRel = ..Scale(..Data.Left.LongusColliT2C5Node_pos);};
-    AnyRefNode LongusColliT1C4Node = {sRel = ..Scale(..Data.Left.LongusColliT1C4Node_pos);};
-    AnyRefNode LongusColliC7C3Node = {sRel = ..Scale(..Data.Left.LongusColliC7C3Node_pos);};
-    AnyRefNode LongusColliC6C2Node = {sRel = ..Scale(..Data.Left.LongusColliC6C2Node_pos);};
-    AnyRefNode LongusColliC5C1Node = {sRel = ..Scale(..Data.Left.LongusColliC5C1Node_pos);};
-  	//Scalenus Anterior nodes
-  	AnyRefNode ScalenusAnteriorR1C5Node   =     {sRel = ..Scale(..Data.Left.ScalenusAnteriorR1C5Node_pos);};
-  	//Scalenus Medius nodes
-  	AnyRefNode ScalenusMediusR1C5Node     =     {sRel = ..Scale(..Data.Left.ScalenusMediusR1C5Node_pos);};
-  	//Scalenus Posterior nodes
-  	AnyRefNode ScalenusPosteriorR2C5Node  =     {sRel = ..Scale(..Data.Left.ScalenusPosteriorR2C5Node_pos);};
-  	//Longissimus cervicis nodes
-  	AnyRefNode LongissimusCervicisT4C5Node = {sRel = ..Scale(..Data.Left.LongissimusCervicisT4C5Node_pos);};
+  AnyRefNode Nodes = {
+    AnyRefNode Right = {
+      AnyRefNode LongusCapitisC5NodeR = {sRel = ...Scale(...Data.Right.LongusCapitisC5Node_pos);};
+      AnyRefNode SemispinalisCapitisC5C0NodeR = {sRel = ...Scale(...Data.Right.SemispinalisCapitisC5C0Node_pos);};
+      AnyRefNode SemispinalisCervicisT4C5NodeR = {sRel = ...Scale(...Data.Right.SemispinalisCervicisT4C5Node_pos);};
+      AnyRefNode LongissimusCapitisC5NodeR = {sRel = ...Scale(...Data.Right.LongissimusCapitisC5Node_pos);};
+      AnyRefNode MultifidusCervicisC5C2NodeR = {sRel = ...Scale(...Data.Right.MultifidusCervicisC5C2Node_pos);};
+      AnyRefNode MultifidusCervicisC5NodeR = {sRel = ...Scale(...Data.Right.MultifidusCervicisC5Node_pos);};
+      AnyRefNode IliocostalisCervicisR4C5Node = {sRel = ...Scale(...Data.Right.IliocostalisCervicisR4C5Node_pos);};
+      AnyRefNode LongusColliT2C5Node = {sRel = ...Scale(...Data.Right.LongusColliT2C5Node_pos);};
+      AnyRefNode LongusColliT1C4Node = {sRel = ...Scale(...Data.Right.LongusColliT1C4Node_pos);};
+      AnyRefNode LongusColliC7C3Node = {sRel = ...Scale(...Data.Right.LongusColliC7C3Node_pos);};
+      AnyRefNode LongusColliC6C2Node = {sRel = ...Scale(...Data.Right.LongusColliC6C2Node_pos);};
+      AnyRefNode LongusColliC5C1Node = {sRel = ...Scale(...Data.Right.LongusColliC5C1Node_pos);};
+      AnyRefNode ScalenusAnteriorR1C5Node = {sRel = ...Scale(...Data.Right.ScalenusAnteriorR1C5Node_pos);};
+      AnyRefNode ScalenusMediusR1C5Node = {sRel = ...Scale(...Data.Right.ScalenusMediusR1C5Node_pos);};
+      AnyRefNode ScalenusPosteriorR2C5Node = {sRel = ...Scale(...Data.Right.ScalenusPosteriorR2C5Node_pos);};
+      AnyRefNode LongissimusCervicisT4C5Node = {sRel = ...Scale(...Data.Right.LongissimusCervicisT4C5Node_pos);};
+    };
+    AnyRefNode Left = {
+      AnyRefNode LongusCapitisC5NodeL = {sRel = ...Scale(...Data.Left.LongusCapitisC5Node_pos);};
+      AnyRefNode SemispinalisCapitisC5C0NodeL = {sRel = ...Scale(...Data.Left.SemispinalisCapitisC5C0Node_pos);};
+      AnyRefNode SemispinalisCervicisT4C5NodeL = {sRel = ...Scale(...Data.Left.SemispinalisCervicisT4C5Node_pos);};
+      AnyRefNode LongissimusCapitisC5NodeL = {sRel = ...Scale(...Data.Left.LongissimusCapitisC5Node_pos);};
+      AnyRefNode MultifidusCervicisC5C2NodeL = {sRel = ...Scale(...Data.Left.MultifidusCervicisC5C2Node_pos);};
+      AnyRefNode MultifidusCervicisC5NodeL = {sRel = ...Scale(...Data.Left.MultifidusCervicisC5Node_pos);};
+      AnyRefNode IliocostalisCervicisR4C5Node = {sRel = ...Scale(...Data.Left.IliocostalisCervicisR4C5Node_pos);};
+      AnyRefNode LongusColliT2C5Node = {sRel = ...Scale(...Data.Left.LongusColliT2C5Node_pos);};
+      AnyRefNode LongusColliT1C4Node = {sRel = ...Scale(...Data.Left.LongusColliT1C4Node_pos);};
+      AnyRefNode LongusColliC7C3Node = {sRel = ...Scale(...Data.Left.LongusColliC7C3Node_pos);};
+      AnyRefNode LongusColliC6C2Node = {sRel = ...Scale(...Data.Left.LongusColliC6C2Node_pos);};
+      AnyRefNode LongusColliC5C1Node = {sRel = ...Scale(...Data.Left.LongusColliC5C1Node_pos);};
+      AnyRefNode ScalenusAnteriorR1C5Node = {sRel = ...Scale(...Data.Left.ScalenusAnteriorR1C5Node_pos);};
+      AnyRefNode ScalenusMediusR1C5Node = {sRel = ...Scale(...Data.Left.ScalenusMediusR1C5Node_pos);};
+      AnyRefNode ScalenusPosteriorR2C5Node = {sRel = ...Scale(...Data.Left.ScalenusPosteriorR2C5Node_pos);};
+      AnyRefNode LongissimusCervicisT4C5Node = {sRel = ...Scale(...Data.Left.LongissimusCervicisT4C5Node_pos);};
+    };
   };
 
   AnyDrawSurf BoneDraw = {
@@ -625,8 +546,6 @@ AnySeg C6Seg = {
     PelvisSeg = ..PelvisSeg,
   ) = {};
 
-
-
   AnyRefNode C7C6JntNode = {sRel = .Scale(.Data.C7C6JntNode_pos);};
   AnyRefNode C6C5JntNode = {
     sRel = .Scale(.Data.C6C5JntNode_pos);
@@ -647,67 +566,46 @@ AnySeg C6Seg = {
   AnyRefNode UncinateProcessNodeR = {sRel = .Scale(.Data.Right.UncinateProcessNode_pos);};
   AnyRefNode UncinateProcessNodeL = {sRel = .Scale(.Data.Left.UncinateProcessNode_pos);};
 
-  //Longus cappitis nodes
-  AnyRefNode LongusCapitisC6NodeR = {sRel = .Scale(.Data.Right.LongusCapitisC6Node_pos);};
-  AnyRefNode LongusCapitisC6NodeL = {sRel = .Scale(.Data.Left.LongusCapitisC6Node_pos);};
-
-  //Semispinalis capitis nodes
-  AnyRefNode SemispinalisCapitisC6C0NodeR = {sRel = .Scale(.Data.Right.SemispinalisCapitisC6C0Node_pos);};
-  AnyRefNode SemispinalisCapitisC6C0NodeL = {sRel = .Scale(.Data.Left.SemispinalisCapitisC6C0Node_pos);};
-
-  //Semispinalis cervicis nodes
-  AnyRefNode SemispinalisCervicisT5C6NodeR = {sRel = .Scale(.Data.Right.SemispinalisCervicisT5C6Node_pos);};
-  AnyRefNode SemispinalisCervicisT5C6NodeL = {sRel = .Scale(.Data.Left.SemispinalisCervicisT5C6Node_pos);};
-
-  //Longissimus capitis nodes
-  AnyRefNode LongissimusCapitisC6NodeR = {sRel = .Scale(.Data.Right.LongissimusCapitisC6Node_pos);};
-  AnyRefNode LongissimusCapitisC6NodeL = {sRel = .Scale(.Data.Left.LongissimusCapitisC6Node_pos);};
-
-  //Multifidus cervicis nodes
-  AnyRefNode MultifidusCervicisC6C2NodeR = {sRel = .Scale(.Data.Right.MultifidusCervicisC6C2Node_pos);};
-  AnyRefNode MultifidusCervicisC6C2NodeL = {sRel = .Scale(.Data.Left.MultifidusCervicisC6C2Node_pos);};
-
-  AnyRefNode MultifidusCervicisC6C3NodeR = {sRel = .Scale(.Data.Right.MultifidusCervicisC6C3Node_pos);};
-  AnyRefNode MultifidusCervicisC6C3NodeL = {sRel = .Scale(.Data.Left.MultifidusCervicisC6C3Node_pos);};
-
-  AnyRefNode MultifidusCervicisC6NodeR = {sRel = .Scale(.Data.Right.MultifidusCervicisC6Node_pos);};
-  AnyRefNode MultifidusCervicisC6NodeL = {sRel = .Scale(.Data.Left.MultifidusCervicisC6Node_pos);};
-
-  AnyRefNode SemispinalisThoracisC6Spinous = {sRel = .Scale(.Data.SemispinalisThoracisC6Spinous_pos);};
-  Right = {
-    // Iliocostalis Cervicis
-    AnyRefNode IliocostalisCervicisR5C6Node        = {sRel = ..Scale(..Data.Right.IliocostalisCervicisR5C6Node_pos);};
-    //Longus Colli
-    AnyRefNode LongusColliT3C6Node = {sRel = ..Scale(..Data.Right.LongusColliT3C6Node_pos);};
-    AnyRefNode LongusColliT2C5Node = {sRel = ..Scale(..Data.Right.LongusColliT2C5Node_pos);};
-    AnyRefNode LongusColliT1C4Node = {sRel = ..Scale(..Data.Right.LongusColliT1C4Node_pos);};
-    AnyRefNode LongusColliC7C3Node = {sRel = ..Scale(..Data.Right.LongusColliC7C3Node_pos);};
-    AnyRefNode LongusColliC6C2Node = {sRel = ..Scale(..Data.Right.LongusColliC6C2Node_pos);};
-    //Scalenus Anterior nodes
-    AnyRefNode ScalenusAnteriorR1C6Node   =     {sRel = ..Scale(..Data.Right.ScalenusAnteriorR1C6Node_pos);};
-    //Scalenus Medius nodes
-    AnyRefNode ScalenusMediusR1C6Node     =     {sRel = ..Scale(..Data.Right.ScalenusMediusR1C6Node_pos);};
-    //Scalenus Posterior nodes
-    AnyRefNode ScalenusPosteriorR2C6Node  =     {sRel = ..Scale(..Data.Right.ScalenusPosteriorR2C6Node_pos);};
-    //Longissimus cervicis nodes
-    AnyRefNode LongissimusCervicisT5C6Node = {sRel = ..Scale(..Data.Right.LongissimusCervicisT5C6Node_pos);};
-  };
-  Left = {
-    // Iliocostalis Cervicis
-    AnyRefNode IliocostalisCervicisR5C6Node        = {sRel = ..Scale(..Data.Left.IliocostalisCervicisR5C6Node_pos);};
-    AnyRefNode LongusColliT3C6Node = {sRel = ..Scale(..Data.Left.LongusColliT3C6Node_pos);};
-    AnyRefNode LongusColliT2C5Node = {sRel = ..Scale(..Data.Left.LongusColliT2C5Node_pos);};
-    AnyRefNode LongusColliT1C4Node = {sRel = ..Scale(..Data.Left.LongusColliT1C4Node_pos);};
-    AnyRefNode LongusColliC7C3Node = {sRel = ..Scale(..Data.Left.LongusColliC7C3Node_pos);};
-    AnyRefNode LongusColliC6C2Node = {sRel = ..Scale(..Data.Left.LongusColliC6C2Node_pos);};
-    //Scalenus Anterior nodes
-    AnyRefNode ScalenusAnteriorR1C6Node   =     {sRel = ..Scale(..Data.Left.ScalenusAnteriorR1C6Node_pos);};
-    //Scalenus Medius nodes
-    AnyRefNode ScalenusMediusR1C6Node     =     {sRel = ..Scale(..Data.Left.ScalenusMediusR1C6Node_pos);};
-    //Scalenus Posterior nodes
-    AnyRefNode ScalenusPosteriorR2C6Node  =     {sRel = ..Scale(..Data.Left.ScalenusPosteriorR2C6Node_pos);};
-    //Longissimus cervicis nodes
-    AnyRefNode LongissimusCervicisT5C6Node = {sRel = ..Scale(..Data.Left.LongissimusCervicisT5C6Node_pos);};
+  AnyRefNode Nodes = {
+    AnyRefNode SemispinalisThoracisC6Spinous = {sRel = ..Scale(..Data.SemispinalisThoracisC6Spinous_pos);};
+    AnyRefNode Right = {
+      AnyRefNode LongusCapitisC6NodeR = {sRel = ...Scale(...Data.Right.LongusCapitisC6Node_pos);};
+      AnyRefNode SemispinalisCapitisC6C0NodeR = {sRel = ...Scale(...Data.Right.SemispinalisCapitisC6C0Node_pos);};
+      AnyRefNode SemispinalisCervicisT5C6NodeR = {sRel = ...Scale(...Data.Right.SemispinalisCervicisT5C6Node_pos);};
+      AnyRefNode LongissimusCapitisC6NodeR = {sRel = ...Scale(...Data.Right.LongissimusCapitisC6Node_pos);};
+      AnyRefNode MultifidusCervicisC6C2NodeR = {sRel = ...Scale(...Data.Right.MultifidusCervicisC6C2Node_pos);};
+      AnyRefNode MultifidusCervicisC6C3NodeR = {sRel = ...Scale(...Data.Right.MultifidusCervicisC6C3Node_pos);};
+      AnyRefNode MultifidusCervicisC6NodeR = {sRel = ...Scale(...Data.Right.MultifidusCervicisC6Node_pos);};
+      AnyRefNode IliocostalisCervicisR5C6Node = {sRel = ...Scale(...Data.Right.IliocostalisCervicisR5C6Node_pos);};
+      AnyRefNode LongusColliT3C6Node = {sRel = ...Scale(...Data.Right.LongusColliT3C6Node_pos);};
+      AnyRefNode LongusColliT2C5Node = {sRel = ...Scale(...Data.Right.LongusColliT2C5Node_pos);};
+      AnyRefNode LongusColliT1C4Node = {sRel = ...Scale(...Data.Right.LongusColliT1C4Node_pos);};
+      AnyRefNode LongusColliC7C3Node = {sRel = ...Scale(...Data.Right.LongusColliC7C3Node_pos);};
+      AnyRefNode LongusColliC6C2Node = {sRel = ...Scale(...Data.Right.LongusColliC6C2Node_pos);};
+      AnyRefNode ScalenusAnteriorR1C6Node = {sRel = ...Scale(...Data.Right.ScalenusAnteriorR1C6Node_pos);};
+      AnyRefNode ScalenusMediusR1C6Node = {sRel = ...Scale(...Data.Right.ScalenusMediusR1C6Node_pos);};
+      AnyRefNode ScalenusPosteriorR2C6Node = {sRel = ...Scale(...Data.Right.ScalenusPosteriorR2C6Node_pos);};
+      AnyRefNode LongissimusCervicisT5C6Node = {sRel = ...Scale(...Data.Right.LongissimusCervicisT5C6Node_pos);};
+    };
+    AnyRefNode Left = {
+      AnyRefNode LongusCapitisC6NodeL = {sRel = ...Scale(...Data.Left.LongusCapitisC6Node_pos);};
+      AnyRefNode SemispinalisCapitisC6C0NodeL = {sRel = ...Scale(...Data.Left.SemispinalisCapitisC6C0Node_pos);};
+      AnyRefNode SemispinalisCervicisT5C6NodeL = {sRel = ...Scale(...Data.Left.SemispinalisCervicisT5C6Node_pos);};
+      AnyRefNode LongissimusCapitisC6NodeL = {sRel = ...Scale(...Data.Left.LongissimusCapitisC6Node_pos);};
+      AnyRefNode MultifidusCervicisC6C2NodeL = {sRel = ...Scale(...Data.Left.MultifidusCervicisC6C2Node_pos);};
+      AnyRefNode MultifidusCervicisC6C3NodeL = {sRel = ...Scale(...Data.Left.MultifidusCervicisC6C3Node_pos);};
+      AnyRefNode MultifidusCervicisC6NodeL = {sRel = ...Scale(...Data.Left.MultifidusCervicisC6Node_pos);};
+      AnyRefNode IliocostalisCervicisR5C6Node = {sRel = ...Scale(...Data.Left.IliocostalisCervicisR5C6Node_pos);};
+      AnyRefNode LongusColliT3C6Node = {sRel = ...Scale(...Data.Left.LongusColliT3C6Node_pos);};
+      AnyRefNode LongusColliT2C5Node = {sRel = ...Scale(...Data.Left.LongusColliT2C5Node_pos);};
+      AnyRefNode LongusColliT1C4Node = {sRel = ...Scale(...Data.Left.LongusColliT1C4Node_pos);};
+      AnyRefNode LongusColliC7C3Node = {sRel = ...Scale(...Data.Left.LongusColliC7C3Node_pos);};
+      AnyRefNode LongusColliC6C2Node = {sRel = ...Scale(...Data.Left.LongusColliC6C2Node_pos);};
+      AnyRefNode ScalenusAnteriorR1C6Node = {sRel = ...Scale(...Data.Left.ScalenusAnteriorR1C6Node_pos);};
+      AnyRefNode ScalenusMediusR1C6Node = {sRel = ...Scale(...Data.Left.ScalenusMediusR1C6Node_pos);};
+      AnyRefNode ScalenusPosteriorR2C6Node = {sRel = ...Scale(...Data.Left.ScalenusPosteriorR2C6Node_pos);};
+      AnyRefNode LongissimusCervicisT5C6Node = {sRel = ...Scale(...Data.Left.LongissimusCervicisT5C6Node_pos);};
+    };
   };
 
   AnyDrawSurf BoneDraw = {
@@ -763,8 +661,6 @@ AnySeg C7Seg = {
     PelvisSeg = ..PelvisSeg,
   ) = {};
 
-
-
   AnyRefNode T1C7JntNode = {sRel = .Scale(.Data.T1C7JntNode_pos);};
   AnyRefNode C7C6JntNode = {
     sRel = .Scale(.Data.C7C6JntNode_pos);
@@ -786,88 +682,60 @@ AnySeg C7Seg = {
 
   AnyRefNode MidNode = {sRel = .Scale(.Data.MidNode_pos);};
 
-  //Splenius capitis nodes
-  AnyRefNode SpleniusCapitisC7NodeR = {sRel = .Scale(.Data.Right.SpleniusCapitisC7Node_pos);};
-  AnyRefNode SpleniusCapitisC7NodeL = {sRel = .Scale(.Data.Left.SpleniusCapitisC7Node_pos);};
-
-  //Semispinalis capitis nodes
-  AnyRefNode SemispinalisCapitisC7C0NodeR = {sRel = .Scale(.Data.Right.SemispinalisCapitisC7C0Node_pos);};
-  AnyRefNode SemispinalisCapitisC7C0NodeL = {sRel = .Scale(.Data.Left.SemispinalisCapitisC7C0Node_pos);};
-
-  //Semispinalis cervicis nodes
-  AnyRefNode SemispinalisCervicisT6C7NodeR = {sRel = .Scale(.Data.Right.SemispinalisCervicisT6C7Node_pos);};
-  AnyRefNode SemispinalisCervicisT6C7NodeL = {sRel = .Scale(.Data.Left.SemispinalisCervicisT6C7Node_pos);};
-
-  //Longissimus capitis nodes
-  AnyRefNode LongissimusCapitisC7NodeR = {sRel = .Scale(.Data.Right.LongissimusCapitisC7Node_pos);};
-  AnyRefNode LongissimusCapitisC7NodeL = {sRel = .Scale(.Data.Left.LongissimusCapitisC7Node_pos);};
-
-  //Longissimus cervicis nodes
-  AnyRefNode LongissimusCervicisT2C7NodeR = {sRel = .Scale(.Data.Right.LongissimusCervicisT2C7Node_pos);};
-  AnyRefNode LongissimusCervicisT2C7NodeL = {sRel = .Scale(.Data.Left.LongissimusCervicisT2C7Node_pos);};
-
-  //Multifidus cervicis nodes
-  AnyRefNode MultifidusCervicisC7C3NodeR = {sRel = .Scale(.Data.Right.MultifidusCervicisC7C3Node_pos);};
-  AnyRefNode MultifidusCervicisC7C3NodeL = {sRel = .Scale(.Data.Left.MultifidusCervicisC7C3Node_pos);};
-
-  AnyRefNode MultifidusCervicisC7C4NodeR = {sRel = .Scale(.Data.Right.MultifidusCervicisC7C4Node_pos);};
-  AnyRefNode MultifidusCervicisC7C4NodeL = {sRel = .Scale(.Data.Left.MultifidusCervicisC7C4Node_pos);};
-
-  AnyRefNode MultifidusCervicisC7NodeR = {sRel = .Scale(.Data.Right.MultifidusCervicisC7Node_pos);};
-  AnyRefNode MultifidusCervicisC7NodeL = {sRel = .Scale(.Data.Left.MultifidusCervicisC7Node_pos);};
-
-  //Levator Costarum
-  AnyRefNode LevatorCostarumC7R1ROrg                   =     {sRel =  .Scale(.Data.Right.LevatorCostarumC7R1_pos);};
-  AnyRefNode LevatorCostarumC7R1LOrg                   =     {sRel =  .Scale(.Data.Left.LevatorCostarumC7R1_pos);};
-
-  //Serratus Posterior
-  AnyRefNode O_serratus_posterior_superior_1C7NodeR = {sRel = .Scale(.Data.Right.O_serratus_posterior_superior_1C7Node_pos); };
-  AnyRefNode O_serratus_posterior_superior_1C7NodeL = {sRel = .Scale(.Data.Left.O_serratus_posterior_superior_1C7Node_pos); };
-
-  AnyRefNode SemispinalisThoracisC7Spinous = {sRel = .Scale(.Data.SemispinalisThoracisC7Spinous_pos); };
   AnyRefNode SpinousProcess = {sRel = .Scale(.Data.SpinousProcess);};
 
-  Right = {
-    //Iliocostalis Cervicis
-    AnyRefNode IliocostalisCervicisR3C4Via1Node   = {sRel = ..Scale(..Data.Right.IliocostalisCervicisR3C4Via1Node_pos);};
-    AnyRefNode IliocostalisCervicisR4C5Via1Node   = {sRel = ..Scale(..Data.Right.IliocostalisCervicisR4C5Via1Node_pos);};
-    AnyRefNode IliocostalisCervicisR5C6Via1Node   = {sRel = ..Scale(..Data.Right.IliocostalisCervicisR5C6Via1Node_pos);};
-    AnyRefNode IliocostalisCervicisR6C4Via1Node   = {sRel = ..Scale(..Data.Right.IliocostalisCervicisR6C4Via1Node_pos);};
-    //Longus Colli
-    AnyRefNode LongusColliT3C6Node = {sRel = ..Scale(..Data.Right.LongusColliT3C6Node_pos);};
-    AnyRefNode LongusColliT2C5Node = {sRel = ..Scale(..Data.Right.LongusColliT2C5Node_pos);};
-    AnyRefNode LongusColliT1C4Node = {sRel = ..Scale(..Data.Right.LongusColliT1C4Node_pos);};
-    AnyRefNode LongusColliC7C3Node = {sRel = ..Scale(..Data.Right.LongusColliC7C3Node_pos);};
-    //Scalenus Medius nodes
-    AnyRefNode ScalenusMediusR1C7Node     =     {sRel = ..Scale(..Data.Right.ScalenusMediusR1C7Node_pos);};
-    //Scalenus Posterior nodes
-    AnyRefNode ScalenusPosteriorR2C7Node  =     {sRel = ..Scale(..Data.Right.ScalenusPosteriorR2C7Node_pos);};
-    //Rotatores
-    AnyRefNode RotatoresBrevisT1C7Node = {sRel = ..Scale(..Data.Right.RotatoresBrevisT1C7InsNode_pos);};
-    AnyRefNode RotatoresLongusT2C7Node = {sRel = ..Scale(..Data.Right.RotatoresLongusT2C7InsNode_pos);};
-    //Illiocostalis thoracic
-    AnyRefNode IliocostalisThoracisC7R7NodeOrg = {sRel = ..Scale(..Data.Right.IliocostalisThoracisC7R7Node_pos);};
-  };
-  Left = {
-    //Iliocostalis Cervicis
-    AnyRefNode IliocostalisCervicisR3C4Via1Node   = {sRel = ..Scale(..Data.Left.IliocostalisCervicisR3C4Via1Node_pos);};
-    AnyRefNode IliocostalisCervicisR4C5Via1Node   = {sRel = ..Scale(..Data.Left.IliocostalisCervicisR4C5Via1Node_pos);};
-    AnyRefNode IliocostalisCervicisR5C6Via1Node   = {sRel = ..Scale(..Data.Left.IliocostalisCervicisR5C6Via1Node_pos);};
-    AnyRefNode IliocostalisCervicisR6C4Via1Node   = {sRel = ..Scale(..Data.Left.IliocostalisCervicisR6C4Via1Node_pos);};
-    //Longus Colli
-    AnyRefNode LongusColliT3C6Node = {sRel = ..Scale(..Data.Left.LongusColliT3C6Node_pos);};
-    AnyRefNode LongusColliT2C5Node = {sRel = ..Scale(..Data.Left.LongusColliT2C5Node_pos);};
-    AnyRefNode LongusColliT1C4Node = {sRel = ..Scale(..Data.Left.LongusColliT1C4Node_pos);};
-    AnyRefNode LongusColliC7C3Node = {sRel = ..Scale(..Data.Left.LongusColliC7C3Node_pos);};
-    //Scalenus Medius nodes
-    AnyRefNode ScalenusMediusR1C7Node     =     {sRel = ..Scale(..Data.Left.ScalenusMediusR1C7Node_pos);};
-    //Scalenus Posterior nodes
-    AnyRefNode ScalenusPosteriorR2C7Node  =     {sRel = ..Scale(..Data.Left.ScalenusPosteriorR2C7Node_pos);};
-    //Rotatores
-    AnyRefNode RotatoresBrevisT1C7Node = {sRel = ..Scale(..Data.Left.RotatoresBrevisT1C7InsNode_pos);};
-    AnyRefNode RotatoresLongusT2C7Node = {sRel = ..Scale(..Data.Left.RotatoresLongusT2C7InsNode_pos);};
-    //Illiocostalis thoracic
-    AnyRefNode IliocostalisThoracisC7R7NodeOrg = {sRel = ..Scale(..Data.Left.IliocostalisThoracisC7R7Node_pos);};
+  AnyRefNode Nodes = {
+    AnyRefNode SemispinalisThoracisC7Spinous = {sRel = ..Scale(..Data.SemispinalisThoracisC7Spinous_pos);};
+    AnyRefNode Right = {
+      AnyRefNode SpleniusCapitisC7NodeR = {sRel = ...Scale(...Data.Right.SpleniusCapitisC7Node_pos);};
+      AnyRefNode SemispinalisCapitisC7C0NodeR = {sRel = ...Scale(...Data.Right.SemispinalisCapitisC7C0Node_pos);};
+      AnyRefNode SemispinalisCervicisT6C7NodeR = {sRel = ...Scale(...Data.Right.SemispinalisCervicisT6C7Node_pos);};
+      AnyRefNode LongissimusCapitisC7NodeR = {sRel = ...Scale(...Data.Right.LongissimusCapitisC7Node_pos);};
+      AnyRefNode LongissimusCervicisT2C7NodeR = {sRel = ...Scale(...Data.Right.LongissimusCervicisT2C7Node_pos);};
+      AnyRefNode MultifidusCervicisC7C3NodeR = {sRel = ...Scale(...Data.Right.MultifidusCervicisC7C3Node_pos);};
+      AnyRefNode MultifidusCervicisC7C4NodeR = {sRel = ...Scale(...Data.Right.MultifidusCervicisC7C4Node_pos);};
+      AnyRefNode MultifidusCervicisC7NodeR = {sRel = ...Scale(...Data.Right.MultifidusCervicisC7Node_pos);};
+      AnyRefNode LevatorCostarumC7R1ROrg = {sRel = ...Scale(...Data.Right.LevatorCostarumC7R1_pos);};
+      AnyRefNode O_serratus_posterior_superior_1C7NodeR = {sRel = ...Scale(...Data.Right.O_serratus_posterior_superior_1C7Node_pos);};
+      AnyRefNode IliocostalisCervicisR3C4Via1Node = {sRel = ...Scale(...Data.Right.IliocostalisCervicisR3C4Via1Node_pos);};
+      AnyRefNode IliocostalisCervicisR4C5Via1Node = {sRel = ...Scale(...Data.Right.IliocostalisCervicisR4C5Via1Node_pos);};
+      AnyRefNode IliocostalisCervicisR5C6Via1Node = {sRel = ...Scale(...Data.Right.IliocostalisCervicisR5C6Via1Node_pos);};
+      AnyRefNode IliocostalisCervicisR6C4Via1Node = {sRel = ...Scale(...Data.Right.IliocostalisCervicisR6C4Via1Node_pos);};
+      AnyRefNode LongusColliT3C6Node = {sRel = ...Scale(...Data.Right.LongusColliT3C6Node_pos);};
+      AnyRefNode LongusColliT2C5Node = {sRel = ...Scale(...Data.Right.LongusColliT2C5Node_pos);};
+      AnyRefNode LongusColliT1C4Node = {sRel = ...Scale(...Data.Right.LongusColliT1C4Node_pos);};
+      AnyRefNode LongusColliC7C3Node = {sRel = ...Scale(...Data.Right.LongusColliC7C3Node_pos);};
+      AnyRefNode ScalenusMediusR1C7Node = {sRel = ...Scale(...Data.Right.ScalenusMediusR1C7Node_pos);};
+      AnyRefNode ScalenusPosteriorR2C7Node = {sRel = ...Scale(...Data.Right.ScalenusPosteriorR2C7Node_pos);};
+      AnyRefNode RotatoresBrevisT1C7Node = {sRel = ...Scale(...Data.Right.RotatoresBrevisT1C7InsNode_pos);};
+      AnyRefNode RotatoresLongusT2C7Node = {sRel = ...Scale(...Data.Right.RotatoresLongusT2C7InsNode_pos);};
+      AnyRefNode IliocostalisThoracisC7R7NodeOrg = {sRel = ...Scale(...Data.Right.IliocostalisThoracisC7R7Node_pos);};
+    };
+    AnyRefNode Left = {
+      AnyRefNode SpleniusCapitisC7NodeL = {sRel = ...Scale(...Data.Left.SpleniusCapitisC7Node_pos);};
+      AnyRefNode SemispinalisCapitisC7C0NodeL = {sRel = ...Scale(...Data.Left.SemispinalisCapitisC7C0Node_pos);};
+      AnyRefNode SemispinalisCervicisT6C7NodeL = {sRel = ...Scale(...Data.Left.SemispinalisCervicisT6C7Node_pos);};
+      AnyRefNode LongissimusCapitisC7NodeL = {sRel = ...Scale(...Data.Left.LongissimusCapitisC7Node_pos);};
+      AnyRefNode LongissimusCervicisT2C7NodeL = {sRel = ...Scale(...Data.Left.LongissimusCervicisT2C7Node_pos);};
+      AnyRefNode MultifidusCervicisC7C3NodeL = {sRel = ...Scale(...Data.Left.MultifidusCervicisC7C3Node_pos);};
+      AnyRefNode MultifidusCervicisC7C4NodeL = {sRel = ...Scale(...Data.Left.MultifidusCervicisC7C4Node_pos);};
+      AnyRefNode MultifidusCervicisC7NodeL = {sRel = ...Scale(...Data.Left.MultifidusCervicisC7Node_pos);};
+      AnyRefNode LevatorCostarumC7R1LOrg = {sRel = ...Scale(...Data.Left.LevatorCostarumC7R1_pos);};
+      AnyRefNode O_serratus_posterior_superior_1C7NodeL = {sRel = ...Scale(...Data.Left.O_serratus_posterior_superior_1C7Node_pos);};
+      AnyRefNode IliocostalisCervicisR3C4Via1Node = {sRel = ...Scale(...Data.Left.IliocostalisCervicisR3C4Via1Node_pos);};
+      AnyRefNode IliocostalisCervicisR4C5Via1Node = {sRel = ...Scale(...Data.Left.IliocostalisCervicisR4C5Via1Node_pos);};
+      AnyRefNode IliocostalisCervicisR5C6Via1Node = {sRel = ...Scale(...Data.Left.IliocostalisCervicisR5C6Via1Node_pos);};
+      AnyRefNode IliocostalisCervicisR6C4Via1Node = {sRel = ...Scale(...Data.Left.IliocostalisCervicisR6C4Via1Node_pos);};
+      AnyRefNode LongusColliT3C6Node = {sRel = ...Scale(...Data.Left.LongusColliT3C6Node_pos);};
+      AnyRefNode LongusColliT2C5Node = {sRel = ...Scale(...Data.Left.LongusColliT2C5Node_pos);};
+      AnyRefNode LongusColliT1C4Node = {sRel = ...Scale(...Data.Left.LongusColliT1C4Node_pos);};
+      AnyRefNode LongusColliC7C3Node = {sRel = ...Scale(...Data.Left.LongusColliC7C3Node_pos);};
+      AnyRefNode ScalenusMediusR1C7Node = {sRel = ...Scale(...Data.Left.ScalenusMediusR1C7Node_pos);};
+      AnyRefNode ScalenusPosteriorR2C7Node = {sRel = ...Scale(...Data.Left.ScalenusPosteriorR2C7Node_pos);};
+      AnyRefNode RotatoresBrevisT1C7Node = {sRel = ...Scale(...Data.Left.RotatoresBrevisT1C7InsNode_pos);};
+      AnyRefNode RotatoresLongusT2C7Node = {sRel = ...Scale(...Data.Left.RotatoresLongusT2C7InsNode_pos);};
+      AnyRefNode IliocostalisThoracisC7R7NodeOrg = {sRel = ...Scale(...Data.Left.IliocostalisThoracisC7R7Node_pos);};
+    };
   };
 
   AnyDrawSurf BoneDraw = {

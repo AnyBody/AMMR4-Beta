@@ -586,7 +586,7 @@ AnySeg R11Seg = {
   AnyRefNode CV = { sRel = .Scale(.Data.R11._SIDE_.CV_pos); };
   AnyRefNode CT = { sRel = .Scale(.Data.R11._SIDE_.CT_pos); };
   /// Rib 11 is free floating without a CC joint
-  AnyRefNode CC = { sRel = .ObliquusExternusNode.sRel; };
+  AnyRefNode CC = { sRel = .Nodes._SIDE_.ObliquusExternusNode.sRel; };
   AnyRefNode &CTCVJntNode = CV;
   AnyRefNode CTsup = { sRel = .Scale(.Data.R11._SIDE_.CTsup_pos); };
   AnyRefNode CTinf = { sRel = .Scale(.Data.R11._SIDE_.CTinf_pos); };
@@ -637,7 +637,7 @@ AnySeg R12Seg = {
   AnyRefNode CV = { sRel = .Scale(.Data.R12._SIDE_.CV_pos); };
   AnyRefNode CT = { sRel = .Scale(.Data.R12._SIDE_.CT_pos); };
   /// Rib 12 is free floating without a CC joint
-  AnyRefNode CC = { sRel = .ObliquusExternusNode.sRel; };
+  AnyRefNode CC = { sRel = .Nodes._SIDE_.ObliquusExternusNode.sRel; };
   AnyRefNode &CTCVJntNode = CV;
   AnyRefNode CTsup         = { sRel =  .Scale(.Data.R12._SIDE_.CTsup_pos);};
   AnyRefNode CTinf         = { sRel =  .Scale(.Data.R12._SIDE_.CTinf_pos);};

@@ -17,9 +17,9 @@ ThoraxWrappingSufaceSegRef = {
       0.97*(...PectoralisMajorSternocostal.PectoralisMajorSternocostal6.Org.sRel-sRel)*ARel'[0]',
       (......Trunk.Segments.T1Seg.T1C7JntNode.sRel-sRel)*ARel'[1]',
       #if _SIDE_==Right
-      1.04*(......Trunk.Segments.Right.R5Seg.IC_R5_Ant_R_Ins.sRel-sRel)*ARel'[2]',
+      1.04*(......Trunk.Segments.Right.R5Seg.Nodes.Right.IC_R5_Ant_R_Ins.sRel-sRel)*ARel'[2]',
       #else 
-      1.04*(sRel-......Trunk.Segments.Left.R5Seg.IC_R5_Ant_L_Ins.sRel)*ARel'[2]',
+      1.04*(sRel-......Trunk.Segments.Left.R5Seg.Nodes.Left.IC_R5_Ant_L_Ins.sRel)*ARel'[2]',
       #endif
     };
   };
@@ -36,9 +36,9 @@ ThoraxWrappingSufaceSegRef = {
     };
     Radius = abs({ 
       #if _SIDE_ == Right 
-      0.97*(......Trunk.Segments.Right.R7Seg.IliocostalisLumborumR7NodeR.sRel-sRel)*ARel'[0]',
+      0.97*(......Trunk.Segments.Right.R7Seg.Nodes.Right.IliocostalisLumborumR7NodeR.sRel-sRel)*ARel'[0]',
       #else
-      0.97*(......Trunk.Segments.Left.R7Seg.IliocostalisLumborumR7NodeL.sRel-sRel)*ARel'[0]',
+      0.97*(......Trunk.Segments.Left.R7Seg.Nodes.Left.IliocostalisLumborumR7NodeL.sRel-sRel)*ARel'[0]',
       #endif
       1.04*(......Trunk.Segments.T1Seg.T1C7JntNode.sRel-sRel)*ARel'[1]',
       0.99*(...SerratusAnterior.SerratusAnterior5.Org.sRel-sRel)*ARel'[2]',
@@ -54,9 +54,9 @@ ThoraxWrappingSufaceSegRef = {
     };
     Radius = abs({ 
       #if _SIDE_ == Right 
-      1.2*(......Trunk.Segments.Right.R7Seg.IliocostalisLumborumR7NodeR.sRel-sRel)*ARel'[0]',
+      1.2*(......Trunk.Segments.Right.R7Seg.Nodes.Right.IliocostalisLumborumR7NodeR.sRel-sRel)*ARel'[0]',
       #else
-      1.2*(......Trunk.Segments.Left.R7Seg.IliocostalisLumborumR7NodeL.sRel-sRel)*ARel'[0]',
+      1.2*(......Trunk.Segments.Left.R7Seg.Nodes.Left.IliocostalisLumborumR7NodeL.sRel-sRel)*ARel'[0]',
       #endif
       0.90*(......Trunk.Segments.T1Seg.T1C7JntNode.sRel-sRel)*ARel'[1]',
       1*(...SerratusAnterior.SerratusAnterior8.Org.sRel-sRel)*ARel'[2]',
