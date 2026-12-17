@@ -7,6 +7,8 @@ AnyFolder &DATA,
 CAUDAL_NEIGHBOUR = None,
 LEVEL=None,
 CRANIAL_NEIGHBOUR = None,
+SPINE = Lumbar,
+COM_OFFSET = 0,
 _VOLUMETRIC_CAVITY = 1,
 DEF_SCALING = 1,
 DEF_CONTACTS = 1,
@@ -14,13 +16,18 @@ DEF_DRAWING = 1,
 SAG_CORRECTION_FACTOR,
 __CLASS__ = AnySeg
 ){
-  r0 ??= ..Joints.Lumbar.LEVEL##CAUDAL_NEIGHBOUR.CaudalNode.sRel*.CAUDAL_NEIGHBOUR##Seg.Axes0'+.CAUDAL_NEIGHBOUR##Seg.r0-..Joints.Lumbar.LEVEL##CAUDAL_NEIGHBOUR.CranialNode.sRel*Axes0';
+  #if __CLASS__ == AnySeg
+  r0 ??= ..Joints.SPINE.LEVEL##CAUDAL_NEIGHBOUR.CaudalNode.sRel * .CAUDAL_NEIGHBOUR##Seg.Axes0'
+          + .CAUDAL_NEIGHBOUR##Seg.r0
+          - ..Joints.SPINE.LEVEL##CAUDAL_NEIGHBOUR.CranialNode.sRel * Axes0';
+  #endif
   
-  // Inertia properties for the segment
-  UseInertiaObjects = On;
+  #if SPINE == Thorax
+  AnyFolder &Data = DATA.ModelParameters;
+  #else
   AnyFolder &Data = DATA.ModelParameters.LEVEL;
+  #endif
   AnyFolder &ModelParameters = DATA.ModelParameters;
-  AnyFolder &StdParameters = DATA.StandardParameters;
   
   /// Superior endplate landmarks and joint centers
   AnyRefNode Superior = {
@@ -109,18 +116,23 @@ __CLASS__ = AnySeg
     
     /// Joint centers matching the superior ICR of the caudal neighbor
     AnyRefNode ICR = {
+      #if __CLASS__ == AnyRefNode
+      AnyRefNode &CaudalSuperiorICR = ....CAUDAL_NEIGHBOUR##Seg.Superior.ICR;
+      #else
+      AnyRefNode &CaudalSuperiorICR = ...CAUDAL_NEIGHBOUR##Seg.Superior.ICR;
+      #endif
       /// de Zee joint center with sagittal orientation correction
       AnyRefNode deZee = {
         /// Postural orientation inherited from the caudal neighbor
         AnyRefNode Postural = {
-          sRel = .....CAUDAL_NEIGHBOUR##Seg.Superior.ICR.deZee.Postural.sRel;
-          ARel = .....CAUDAL_NEIGHBOUR##Seg.Superior.ICR.deZee.Postural.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
+          sRel = ..CaudalSuperiorICR.deZee.Postural.sRel;
+          ARel = ..CaudalSuperiorICR.deZee.Postural.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
           DrawSettingsPosturalFrame viewRefFrame() = {};
         };
         /// Anatomical orientation inherited from the caudal neighbor
         AnyRefNode Anatomical = {
-          sRel = .....CAUDAL_NEIGHBOUR##Seg.Superior.ICR.deZee.Anatomical.sRel;
-          ARel = .....CAUDAL_NEIGHBOUR##Seg.Superior.ICR.deZee.Anatomical.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
+          sRel = ..CaudalSuperiorICR.deZee.Anatomical.sRel;
+          ARel = ..CaudalSuperiorICR.deZee.Anatomical.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
           DrawSettingsAnatomicalFrame viewRefFrame() = {};
         };
       };
@@ -128,14 +140,14 @@ __CLASS__ = AnySeg
       AnyRefNode PearcyBogduk = {
         /// Postural orientation inherited from the caudal neighbor
         AnyRefNode Postural = {
-          sRel = .....CAUDAL_NEIGHBOUR##Seg.Superior.ICR.PearcyBogduk.Postural.sRel;
-          ARel = .....CAUDAL_NEIGHBOUR##Seg.Superior.ICR.PearcyBogduk.Postural.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
+          sRel = ..CaudalSuperiorICR.PearcyBogduk.Postural.sRel;
+          ARel = ..CaudalSuperiorICR.PearcyBogduk.Postural.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
           DrawSettingsPosturalFrame viewRefFrame() = {};
         };
         /// Anatomical orientation inherited from the caudal neighbor
         AnyRefNode Anatomical = {
-          sRel = .....CAUDAL_NEIGHBOUR##Seg.Superior.ICR.PearcyBogduk.Anatomical.sRel;
-          ARel = .....CAUDAL_NEIGHBOUR##Seg.Superior.ICR.PearcyBogduk.Anatomical.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
+          sRel = ..CaudalSuperiorICR.PearcyBogduk.Anatomical.sRel;
+          ARel = ..CaudalSuperiorICR.PearcyBogduk.Anatomical.ARel * RotMat(-1*....SAG_CORRECTION_FACTOR, z);
           DrawSettingsAnatomicalFrame viewRefFrame() = {};
         };
       };
@@ -149,8 +161,8 @@ __CLASS__ = AnySeg
   
   // Geometrical scaling for this segment
   TrunkScaleWithInterfaceMorphing Scale(
-  GeomScale = ...Scaling.GeometricalScaling.__NAME__.ScaleFunction,
-  PelvisSeg = ..PelvisSeg,
+    GeomScale = ...Scaling.GeometricalScaling.__NAME__.ScaleFunction,
+    PelvisSeg = ..PelvisSeg,
   ) = {};
   
   
@@ -160,7 +172,17 @@ __CLASS__ = AnySeg
   PelvisSeg = ..PelvisSeg,
   ) = {};
   #endif
+
+  #if __CLASS__ == AnyRefNode
+  AnyFloat r0 = .r0;
+  AnyMatrix Axes0 = .Axes0;
+  AnyFunTransform3D &Scale = .Scale;
+  AnyRefNode &AnatomicalFrameTrunk = .AnatomicalFrameTrunk;
+  AnyRefNode &ScalingNode = .ScalingNode;
+  #endif
   
+  #if __CLASS__ == AnySeg
+  UseInertiaObjects = On;
   #if (_VOLUMETRIC_CAVITY == 1)
   /// Bone inertia computed from the scaled segment surface
   AnyInertiaSolid BoneInertiaObject = {
@@ -180,22 +202,32 @@ __CLASS__ = AnySeg
   AnyInertiaMatrix InertiaObject = {
     Mass ??= 0; // should be overwritten
     BodyMassCorrectionCompatibility massCorrection() = {
-      DensityTheoretical = ..StdParameters.Lumbar.LEVEL##Mass;
+      DensityTheoretical = ..DATA.StandardParameters.SPINE.LEVEL##Mass;
     };
     Jii = {0.001,0.001,0.001};
+    #if SPINE == Thorax
+    JaboutCoMOnOff = On;
+    sCoM = {
+      (.Superior.ICR.deZee.Postural.sRel[0]+.Inferior.ICR.deZee.Postural.sRel[0])/2,
+      (.Superior.ICR.deZee.Postural.sRel[1]+.Inferior.ICR.deZee.Postural.sRel[1])/2,
+      0
+    } + .Scale({COM_OFFSET,0,0});
+    #else
     #if LEVEL != Sacrum
     JaboutCoMOnOff = On;
     sCoM = .Scale(.ModelParameters.LEVEL.sCoM_pos);
     #else
     massCorrection.enableMassCorrection = Off;
     #endif
+    #endif
   };
   #endif
+  #endif
   
-  AnyRefNode Right = {AnyFunTransform3D&Scale=.Scale;}; ///< Right-side attachment container
-  AnyRefNode Left = {AnyFunTransform3D&Scale=.Scale;}; ///< Left-side attachment container
+  AnyRefNode Right = {AnyFunTransform3D &Scale = .Scale; AnyMat33 Mirror = {{1,0,0},{0,1,0},{0,0,1}}; AnyVar Sign = 1;}; ///< Right-side attachment container
+  AnyRefNode Left = {AnyFunTransform3D &Scale = .Scale; AnyMat33 Mirror = {{1,0,0},{0,1,0},{0,0,-1}}; AnyVar Sign = -1;}; ///< Left-side attachment container
   
-  #if DEF_CONTACTS == 1
+  #if SPINE == Lumbar & DEF_CONTACTS != 0
   #if CRANIAL_NEIGHBOUR != None
   AnyRefNode MidPoint = {sRel = (.Superior.Endplate.AnatomicalFrame.sRel+.Inferior.Endplate.AnatomicalFrame.sRel)*0.5;}; ///< Midpoint of the superior and inferior endplate frames
   AnyRefNode &SupportNode = MidPoint; ///< Support node at the endplate midpoint

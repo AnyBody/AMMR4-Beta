@@ -36,7 +36,11 @@ BodyModel.Trunk.Joints.Cervical.SkullThoraxRotMeasure =
    Pos0 ??= {
       .....Mannequin.Posture.NeckLateralBending,
       .....Mannequin.Posture.NeckRotation,
+      #ifdef BM_MANNEQUIN_FILE
       -1*.....Mannequin.Posture.NeckExtension,
+      #else
+      .....Mannequin.Posture.NeckFlexion,
+      #endif
   }*pi/180;
 };
 

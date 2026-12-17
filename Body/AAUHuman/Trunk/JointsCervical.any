@@ -1,108 +1,100 @@
 /**
 Definitions of the Joints of the cervical spine spine. From T1C7 to Skull
 */
-AnySphericalJoint T1C7 = {
-  AnyRefNode &T1Node = ...Segments.T1Seg.T1C7JntNode;
-  AnyRefNode &C7Node = ...Segments.C7Seg.T1C7JntNode;
-  //Joint reaction force transformed to the rotated reference node aligned with the vertebral body.
-  AnyForceMomentMeasure2 ReactionForceRotated = {
-    RefPoint = &.T1Node.RotNode;
-    IncludeForces = {&.Constraints.Reaction};
-    IncludeSegments = {
-    #if BM_TRUNK_THORACIC_MODEL == _THORACIC_MODEL_RIGID_
-      &....Segments.ThoraxSeg
-    #else
-      &....Segments.T1Seg
-    #endif
-    };
-    AnyFloat Flocal = -F * .T1Node.RotNode.Axes;
-  };
-};
-
-AnySphericalJoint C7C6 = {
+TrunkCervicalJoint C7C6(
+  CAUDAL_ROT_NODE = ....Segments.C7Seg.C7C6JntNode,
+  CRANIAL_ROT_NODE = ....Segments.C6Seg.C7C6JntNode,
+  REACTION_FRAME = ....Segments.C7Seg.C7C6JntNode.RotNode,
+  REACTION_SEGMENT = ....Segments.C7Seg
+) = {
   AnyRefNode &C7Node = ...Segments.C7Seg.C7C6JntNode;
   AnyRefNode &C6Node = ...Segments.C6Seg.C7C6JntNode;
-  //Joint reaction force transformed to the rotated reference node aligned with the vertebral body.
-  AnyForceMomentMeasure2 ReactionForceRotated = {
-    RefPoint = &.C7Node.RotNode;
-    IncludeForces = {&.Constraints.Reaction};
-    IncludeSegments = {&....Segments.C7Seg};
-    AnyFloat Flocal = -F * .C7Node.RotNode.Axes;
-  };
 };
 
-AnySphericalJoint C6C5 = {
+#if BM_TRUNK_THORACIC_MODEL == _THORACIC_MODEL_RIGID_
+  TrunkCervicalJoint T1C7(
+    CAUDAL_ROT_NODE = ....Segments.T1Seg.Superior.ICR.deZee.Postural,
+    CRANIAL_ROT_NODE = ....Segments.C7Seg.T1C7JntNode,
+    REACTION_FRAME = ....Segments.T1Seg.Superior.ICR.deZee.Anatomical,
+    REACTION_SEGMENT = ....Segments.ThoraxSeg
+  ) = {
+    AnyRefNode &T1Node = ...Segments.T1Seg.Superior.ICR.deZee.Postural;
+    AnyRefNode &C7Node = ...Segments.C7Seg.T1C7JntNode;
+  };
+#else
+  TrunkCervicalJoint T1C7(
+    CAUDAL_ROT_NODE = ....Segments.T1Seg.Superior.ICR.deZee.Postural,
+    CRANIAL_ROT_NODE = ....Segments.C7Seg.T1C7JntNode,
+    REACTION_FRAME = ....Segments.T1Seg.Superior.ICR.deZee.Anatomical,
+    REACTION_SEGMENT = ....Segments.T1Seg
+  ) = {
+    AnyRefNode &T1Node = ...Segments.T1Seg.Superior.ICR.deZee.Postural;
+    AnyRefNode &C7Node = ...Segments.C7Seg.T1C7JntNode;
+  };
+#endif
+
+TrunkCervicalJoint C6C5(
+  CAUDAL_ROT_NODE = ....Segments.C6Seg.C6C5JntNode,
+  CRANIAL_ROT_NODE = ....Segments.C5Seg.C6C5JntNode,
+  REACTION_FRAME = ....Segments.C6Seg.C6C5JntNode.RotNode,
+  REACTION_SEGMENT = ....Segments.C6Seg
+) = {
   AnyRefNode &C6Node = ...Segments.C6Seg.C6C5JntNode;
   AnyRefNode &C5Node = ...Segments.C5Seg.C6C5JntNode;
-  //Joint reaction force transformed to the rotated reference node aligned with the vertebral body.
-  AnyForceMomentMeasure2 ReactionForceRotated = {
-    RefPoint = &.C6Node.RotNode;
-    IncludeForces = {&.Constraints.Reaction};
-    IncludeSegments = {&....Segments.C6Seg};
-    AnyFloat Flocal = -F * .C6Node.RotNode.Axes;
-  };
 };
 
-AnySphericalJoint C5C4 = {
+TrunkCervicalJoint C5C4(
+  CAUDAL_ROT_NODE = ....Segments.C5Seg.C5C4JntNode,
+  CRANIAL_ROT_NODE = ....Segments.C4Seg.C5C4JntNode,
+  REACTION_FRAME = ....Segments.C5Seg.C5C4JntNode.RotNode,
+  REACTION_SEGMENT = ....Segments.C5Seg
+) = {
   AnyRefNode &C5Node = ...Segments.C5Seg.C5C4JntNode;
   AnyRefNode &C4Node = ...Segments.C4Seg.C5C4JntNode;
-  //Joint reaction force transformed to the rotated reference node aligned with the vertebral body.
-  AnyForceMomentMeasure2 ReactionForceRotated = {
-    RefPoint = &.C5Node.RotNode;
-    IncludeForces = {&.Constraints.Reaction};
-    IncludeSegments = {&....Segments.C5Seg};
-    AnyFloat Flocal = -F * .C5Node.RotNode.Axes;
-  };
 };
 
-AnySphericalJoint C4C3 = {
+TrunkCervicalJoint C4C3(
+  CAUDAL_ROT_NODE = ....Segments.C4Seg.C4C3JntNode,
+  CRANIAL_ROT_NODE = ....Segments.C3Seg.C4C3JntNode,
+  REACTION_FRAME = ....Segments.C4Seg.C4C3JntNode.RotNode,
+  REACTION_SEGMENT = ....Segments.C4Seg
+) = {
   AnyRefNode &C4Node = ...Segments.C4Seg.C4C3JntNode;
   AnyRefNode &C3Node = ...Segments.C3Seg.C4C3JntNode;
-  //Joint reaction force transformed to the rotated reference node aligned with the vertebral body.
-  AnyForceMomentMeasure2 ReactionForceRotated = {
-    RefPoint = &.C4Node.RotNode;
-    IncludeForces = {&.Constraints.Reaction};
-    IncludeSegments = {&....Segments.C4Seg};
-    AnyFloat Flocal = -F * .C4Node.RotNode.Axes;
-  };
 };
 
-AnySphericalJoint C3C2 = {
+TrunkCervicalJoint C3C2(
+  CAUDAL_ROT_NODE = ....Segments.C3Seg.C3C2JntNode,
+  CRANIAL_ROT_NODE = ....Segments.C2Seg.C3C2JntNode,
+  REACTION_FRAME = ....Segments.C3Seg.C3C2JntNode.RotNode,
+  REACTION_SEGMENT = ....Segments.C3Seg
+) = {
   AnyRefNode &C3Node = ...Segments.C3Seg.C3C2JntNode;
   AnyRefNode &C2Node = ...Segments.C2Seg.C3C2JntNode;
-  //Joint reaction force transformed to the rotated reference node aligned with the vertebral body.
-  AnyForceMomentMeasure2 ReactionForceRotated = {
-    RefPoint = &.C3Node.RotNode;
-    IncludeForces = {&.Constraints.Reaction};
-    IncludeSegments = {&....Segments.C3Seg};
-    AnyFloat Flocal = -F * .C3Node.RotNode.Axes;
-  };
 };
 
-AnyRevoluteJoint C2C1 = {
+TrunkCervicalJoint C2C1(
+  CAUDAL_ROT_NODE = ....Segments.C2Seg.C2C1JntNode,
+  CRANIAL_ROT_NODE = ....Segments.C1Seg.C2C1JntNode,
+  REACTION_FRAME = ....Segments.C2Seg.C2C1JntNode.RotNode,
+  REACTION_SEGMENT = ....Segments.C2Seg,
+  __CLASS__ = AnyRevoluteJoint
+) = {
   Axis = y;
   AnyRefNode &C2Node = ...Segments.C2Seg.C2C1JntNode;
   AnyRefNode &C1Node = ...Segments.C1Seg.C2C1JntNode;
-  //Joint reaction force transformed to the rotated reference node aligned with the vertebral body.
-  AnyForceMomentMeasure2 ReactionForceRotated = {
-    RefPoint = &.C2Node.RotNode;
-    IncludeForces = {&.Constraints.Reaction};
-    IncludeSegments = {&....Segments.C2Seg};
-    AnyFloat Flocal = -F * .C2Node.RotNode.Axes;
-  };
 };
 
-AnyRevoluteJoint C1C0 = {
+TrunkCervicalJoint C1C0(
+  CAUDAL_ROT_NODE = ....Segments.C1Seg.C1C0JntNode,
+  CRANIAL_ROT_NODE = ....Segments.SkullSeg.C1C0JntNode,
+  REACTION_FRAME = ....Segments.C1Seg.C1C0JntNode.RotNode,
+  REACTION_SEGMENT = ....Segments.C1Seg,
+  __CLASS__ = AnyRevoluteJoint
+) = {
   Axis = z;
   AnyRefNode &C1Node = ...Segments.C1Seg.C1C0JntNode;
   AnyRefNode &C0Node = ...Segments.SkullSeg.C1C0JntNode;
-  //Joint reaction force transformed to the rotated reference node aligned with the vertebral body.
-  AnyForceMomentMeasure2 ReactionForceRotated = {
-    RefPoint = &.C1Node.RotNode;
-    IncludeForces = {&.Constraints.Reaction};
-    IncludeSegments = {&....Segments.C1Seg};
-    AnyFloat Flocal = -F * .C1Node.RotNode.Axes;
-  };
 };
 
 

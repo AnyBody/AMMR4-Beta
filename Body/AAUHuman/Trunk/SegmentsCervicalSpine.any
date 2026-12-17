@@ -623,7 +623,7 @@ AnySeg C7Seg = {
 
   AnyFolder &Data = ..Data.unscaled.ModelParameters.C7;
 
-  r0 ??=  ..Segments.T1Seg.T1C7JntNode.sRel*..Segments.T1Seg.Axes0'+..Segments.T1Seg.r0-T1C7JntNode.sRel*Axes0';
+  r0 ??=  ..Segments.T1Seg.Superior.ICR.deZee.Postural.sRel*..Segments.T1Seg.Axes0'+..Segments.T1Seg.r0-T1C7JntNode.sRel*Axes0';
 
   // Inertia properties for the segment
   UseInertiaObjects = On;

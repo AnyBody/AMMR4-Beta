@@ -12,10 +12,10 @@ ThoraxWrappingSufaceSegRef = {
   AnySurfEllipsoid PectoralisWrappingEllipsoid = {
     // Use pectoralis origins to define the main axis of the ellip
     ARel = RotMat({0,0,0}, {0,0,1}, ...PectoralisMajorSternocostal.PectoralisMajorSternocostal4.Org.sRel-...PectoralisMajorSternocostal.PectoralisMajorSternocostal9.Org.sRel)*{{0,0,1},{0,-1,0},{1,0,0}};
-    sRel = 0.5*...PectoralisMajorSternocostal.PectoralisMajorSternocostal6.Org.sRel + 0.5*......Trunk.Segments.T7Seg.T6T7JntNode.sRel;  
+    sRel = 0.5*...PectoralisMajorSternocostal.PectoralisMajorSternocostal6.Org.sRel + 0.5*......Trunk.Segments.T7Seg.Superior.ICR.deZee.Postural.sRel;  
     Radius = { 
       0.97*(...PectoralisMajorSternocostal.PectoralisMajorSternocostal6.Org.sRel-sRel)*ARel'[0]',
-      (......Trunk.Segments.T1Seg.T1C7JntNode.sRel-sRel)*ARel'[1]',
+      (......Trunk.Segments.T1Seg.Superior.ICR.deZee.Postural.sRel-sRel)*ARel'[1]',
       #if _SIDE_==Right
       1.04*(......Trunk.Segments.Right.R5Seg.Nodes.Right.IC_R5_Ant_R_Ins.sRel-sRel)*ARel'[2]',
       #else 
@@ -30,7 +30,7 @@ ThoraxWrappingSufaceSegRef = {
   AnySurfEllipsoid SerratusAnteriorWrappingEllipsoid_1to5 = {
     ARel = RotMat({0,0,0}, {0,0,1}, ...SerratusAnterior.SerratusAnterior5.Org.sRel-...SerratusAnterior.SerratusAnterior1.Org.sRel)*{{0,0,1},{0,-1,0},{1,0,0}};
     sRel = {
-      0.5*...SerratusAnterior.SerratusAnterior5.Org.sRel[0] + 0.5*......Trunk.Segments.T6Seg.T5T6JntNode.sRel[0],
+      0.5*...SerratusAnterior.SerratusAnterior5.Org.sRel[0] + 0.5*......Trunk.Segments.T6Seg.Superior.ICR.deZee.Postural.sRel[0],
       ...SerratusAnterior.SerratusAnterior5.Org.sRel[1], 
       0
     };
@@ -40,7 +40,7 @@ ThoraxWrappingSufaceSegRef = {
       #else
       0.97*(......Trunk.Segments.Left.R7Seg.Nodes.Left.IliocostalisLumborumR7NodeL.sRel-sRel)*ARel'[0]',
       #endif
-      1.04*(......Trunk.Segments.T1Seg.T1C7JntNode.sRel-sRel)*ARel'[1]',
+      1.04*(......Trunk.Segments.T1Seg.Superior.ICR.deZee.Postural.sRel-sRel)*ARel'[1]',
       0.99*(...SerratusAnterior.SerratusAnterior5.Org.sRel-sRel)*ARel'[2]',
     });
   };
@@ -48,7 +48,7 @@ ThoraxWrappingSufaceSegRef = {
   AnySurfEllipsoid SerratusAnteriorWrappingEllipsoid_6to9 = {
     ARel = RotMat({0,0,0}, {0,0,1}, ...SerratusAnterior.SerratusAnterior7.Org.sRel-...SerratusAnterior.SerratusAnterior1.Org.sRel)*{{0,0,1},{0,-1,0},{1,0,0}};
     sRel = {
-      0.5*...SerratusAnterior.SerratusAnterior6.Org.sRel[0] + 0.5*......Trunk.Segments.T7Seg.T6T7JntNode.sRel[0],
+      0.5*...SerratusAnterior.SerratusAnterior6.Org.sRel[0] + 0.5*......Trunk.Segments.T7Seg.Superior.ICR.deZee.Postural.sRel[0],
       ...SerratusAnterior.SerratusAnterior6.Org.sRel[1], 
       0
     };
@@ -58,7 +58,7 @@ ThoraxWrappingSufaceSegRef = {
       #else
       1.2*(......Trunk.Segments.Left.R7Seg.Nodes.Left.IliocostalisLumborumR7NodeL.sRel-sRel)*ARel'[0]',
       #endif
-      0.90*(......Trunk.Segments.T1Seg.T1C7JntNode.sRel-sRel)*ARel'[1]',
+      0.90*(......Trunk.Segments.T1Seg.Superior.ICR.deZee.Postural.sRel-sRel)*ARel'[1]',
       1*(...SerratusAnterior.SerratusAnterior8.Org.sRel-sRel)*ARel'[2]',
     });
   };
