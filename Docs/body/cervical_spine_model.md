@@ -59,9 +59,9 @@ the lumbar and thoracic joints. Cervical rotations use caudal-first
 postural-frame ordering, while reaction forces use the caudal anatomical frame;
 in rigid-thorax models the C7-T1 reaction belongs to the thorax segment.
 The cervical intervertebral `rotAnatomical` flexion sign is opposite to the
-former cranial-first convention. Disc-curve selection preserves the physical
-flexion/extension and historical left/right curve mapping while retaining
-restoring moments.
+former cranial-first convention. Disc-curve selection uses the physical
+flexion/extension direction and the same left/right bending direction as the
+lumbar region, while restoring moments still use the original joint angles.
 C0-C1 remains revolute and uses the skull's `C0C1JntNode` as an explicit
 cranial frame because the skull has no intervertebral ICR.
 

@@ -129,8 +129,8 @@ def test_lateral_disc_curve_follows_bending_not_axial_rotation(side):
     lumbar = elastic + "DiscStiffness."
     cervical = elastic + "CervicalDiscStiffness."
     regions = (
-        (lumbar, "Lumbar.L4L5", "L4L5Moment", side > 0, 1),
-        (cervical, "Cervical.C6C7", "C6C7DiscMoment", side < 0, 1),
+        (lumbar, "Lumbar.L4L5", "L4L5Moment"),
+        (cervical, "Cervical.C6C7", "C6C7DiscMoment"),
     )
     commands = [
         mc.Load(model, defs={
@@ -154,7 +154,7 @@ def test_lateral_disc_curve_follows_bending_not_axial_rotation(side):
             ),
         ])
     commands.append(mc.OperationRun("Main.Study.Kinematics"))
-    for folder, joint, moment, _, _ in regions:
+    for folder, joint, moment in regions:
         commands.extend([
             mc.Dump(trunk + "Joints." + joint + ".rotAnatomical.Pos"),
             mc.Dump(folder + moment + ".B"),
@@ -170,11 +170,11 @@ def test_lateral_disc_curve_follows_bending_not_axial_rotation(side):
     ).start_macro([commands])[0]
     assert "ERROR" not in result, result.get("ERROR")
 
-    for folder, joint, moment, select_left, bend_sign in regions:
+    for folder, joint, moment in regions:
         rotation = result[trunk + "Joints." + joint + ".rotAnatomical.Pos"]
-        assert rotation[2] * side * bend_sign > 0
-        assert rotation[1] * side * bend_sign < 0
-        assert result[folder + moment + ".B"] == int(select_left)
+        assert rotation[2] * side > 0
+        assert rotation[1] * side < 0
+        assert result[folder + moment + ".B"] == int(side > 0)
 
     lumbar_angle = math.degrees(
         result[trunk + "Joints.Lumbar.L4L5.rotAnatomical.Pos"][2]

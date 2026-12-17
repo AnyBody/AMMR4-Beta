@@ -62,6 +62,8 @@ Main =
     Kinematics.SolverType = KinSolOverDeterminate;
     InitialConditions.SolverType = Kinematics.SolverType;
 
+    Main.HumanModel.BodyModel.Trunk.Data.AlignmentParameters.LumbarLordosis.userValue = 91;
+    Main.HumanModel.BodyModel.Trunk.Data.AlignmentParameters.PelvicTiltAnterior.userValue = 45;
     // Include functions to generate a video:
     // -> Run `Study.VideoTool.Preview` to preview the camera view.
     // -> Run `Study.VideoTool.Create_Video` to generate video from the analysis.

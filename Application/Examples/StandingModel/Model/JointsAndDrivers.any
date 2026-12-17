@@ -1,4 +1,16 @@
 
+// Zero joint angles retain the configured postural alignment, not anatomical zero.
+AnyKinEq LumbarJointDriver = {
+  AnyJoint &SacrumPelvis = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.SacrumPelvis;
+  AnyJoint &L5Sacrum = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.L5Sacrum;
+  AnyJoint &L4L5 = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.L4L5;
+  AnyJoint &L3L4 = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.L3L4;
+  AnyJoint &L2L3 = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.L2L3;
+  AnyJoint &L1L2 = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.L1L2;
+  AnyJoint &T12L1 = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.T12L1;
+  Reaction.Type = repmat(nDim, Off);
+};
+
 // Center of Mass drivers can be excluded
 // by setting #define EXCLUDE_COM_BALANCE_DRIVERS
 #ifndef EXCLUDE_COM_BALANCE_DRIVERS
@@ -27,14 +39,12 @@
 // by setting #define EXCLUDE_FOOT_CONSTRAINTS
 #ifndef EXCLUDE_FOOT_CONSTRAINTS
 
-  // Default drivers for the pelvis position is set to zero
-  // since foot drivers determines position of the model
+  // Foot constraints position the model; retain the weak sagittal pelvis driver.
   Main.Model.DefaultMannequinDrivers.PelvisGroundDriverPosX.WeakDriverWeight = 0;
   Main.Model.DefaultMannequinDrivers.PelvisGroundDriverPosY.WeakDriverWeight = 0;
   Main.Model.DefaultMannequinDrivers.PelvisGroundDriverPosZ.WeakDriverWeight = 0;
   Main.Model.DefaultMannequinDrivers.PelvisGroundDriverRotX.WeakDriverWeight = 0;
   Main.Model.DefaultMannequinDrivers.PelvisGroundDriverRotY.WeakDriverWeight = 0;
-  Main.Model.DefaultMannequinDrivers.PelvisGroundDriverRotZ.WeakDriverWeight = 0;
 
 
   AnyFolder Right =
