@@ -42,6 +42,7 @@
 //
 // Include misc. class templates and helper macros.
 //
+#include "DrawSettings/ClassTemplates/RefFrame.ClassTemplate.any"
 #include "BodyModels/GenericBodyModel/BodyModel.constants.any"
 #include "BodyModels/GenericBodyModel/Helper.ClassTemplates.any"
 #include "BodyModels/GenericBodyModel/AnyMan.ClassTemplates.any"
@@ -51,6 +52,9 @@
 #include "BodyModels/GenericBodyModel/inertia.ClassTemplate.any"
 #include "BodyModels/GenericBodyModel/LigamentModelParameter.ClassTemplate.any"
 #include "BodyModels/GenericBodyModel/ScaleFunctions.ClassTemplate.any"
+#include "Trunk/Segments.ClassTemplate.any"
+#include "Trunk/Joints.ClassTemplate.any"
+#include "Trunk/DiscStiffness.ClassTemplate.any"
 #include "<ANYBODY_PATH_AMMR>/Tools/GRFPrediction/FootPlateConditionalContact.any"
 #include "<ANYBODY_PATH_MODELUTILS>/WrappingSurfaces/include_templates.any"
 #include "<ANYBODY_PATH_MODELUTILS>/Rhythms/SimpleRhythms.any"

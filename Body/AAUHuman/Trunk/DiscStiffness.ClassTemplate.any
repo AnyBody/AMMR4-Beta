@@ -1,0 +1,20 @@
+#ifndef AAU_TRUNK_DISCSTIFFNESS_CLASS_TEMPLATES_ANY
+#define AAU_TRUNK_DISCSTIFFNESS_CLASS_TEMPLATES_ANY
+
+/// Class Template: Common definition of intervertebral disc moments
+#class_template TrunkIVDiscMoment(
+  JNT,
+  __CLASS__ = AnyForce
+){
+  // find out where it is flexion or extension / lateral bend left or right
+  AnyIntVar A = gtfun(rot.Pos[0],0);
+  AnyIntVar B = gtfun(rot.Pos[1],0);
+  F = {
+    iffun(A, .Flexfun(Angle[0])[0] , .Extfun(Angle[0])[0]),
+    .ARfun(  Angle[1])[0],
+    iffun(B, .LBfun_L(Angle[2])[0] , .LBfun_R(Angle[2])[0])
+  };
+  AnyFloat Angle = rot.Pos*180/pi;  // Z,Y,X (FlexExt,AxRot,LatBend)
+  AnyKinRotational &rot = JNT.rotAnatomical;
+};
+#endif

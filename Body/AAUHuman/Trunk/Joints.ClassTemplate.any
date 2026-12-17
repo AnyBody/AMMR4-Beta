@@ -1,0 +1,41 @@
+#ifndef AAU_TRUNK_IVD_CLASS_TEMPLATES_ANY
+#define AAU_TRUNK_IVD_CLASS_TEMPLATES_ANY
+
+/// Class Template: Common definition of intervertebral joints
+#class_template TrunkIVJointSpherical(
+  CAUDAL_SEG = NONE,
+  CRANIAL_SEG = NONE,
+  TYPE = Spherical,
+  VERSION = deZee,
+  RECALC = 1,
+  __CLASS__ = AnySphericalJoint
+){
+  #if CAUDAL_SEG != NONE
+    AnyRefNode &CaudalNode = ...Segments.CAUDAL_SEG##Seg.Superior.ICR.VERSION.Postural;
+  #endif
+  #if CRANIAL_SEG != NONE
+    AnyRefNode &CranialNode = ...Segments.CRANIAL_SEG##Seg.Inferior.ICR.VERSION.Postural;
+  #endif
+
+  #if CAUDAL_SEG != NONE & CRANIAL_SEG != NONE
+    AnyKinRotational rotAnatomical = {
+      AnyRefNode &CaudalNode = ....Segments.CAUDAL_SEG##Seg.Superior.ICR.VERSION.Anatomical;
+      AnyRefNode &CranialNode = ....Segments.CRANIAL_SEG##Seg.Inferior.ICR.VERSION.Anatomical;
+      Type = RotAxesAngles;
+    };
+  #endif
+
+
+  #if RECALC == 1 & CAUDAL_SEG != NONE
+  /// IVJ forces measured in the anatomical frame
+  AnyForceMomentMeasure2 ReactionForceRotated = {
+    RefPoint = &....Segments.CAUDAL_SEG##Seg.Superior.ICR.VERSION.Anatomical;
+    IncludeForces = {&.Constraints.Reaction};
+    IncludeSegments = {&....Segments.CAUDAL_SEG##Seg};
+    AnyFloat Flocal = -F * ....Segments.CAUDAL_SEG##Seg.Superior.ICR.VERSION.Anatomical.Axes;
+  };
+  #endif
+
+};
+
+#endif
