@@ -1,0 +1,76 @@
+#include "libdef.any"
+
+Main = {
+  ///^ Short description of what the model demonstrates.
+
+  // ******************************************************
+  ///^ # Parameters Section
+  // ******************************************************
+
+  /// User-modifiable input parameters
+  AnyFolder Parameters = {
+    AnyVar tEnd = 1.0; ///< Duration of the analysis in seconds
+  };
+
+  // ******************************************************
+  ///^ # Operations Section
+  // ******************************************************
+
+  /// Run this operation to execute the model
+  AnyOperation &RunApplication = Study.InverseDynamics;
+
+  // ******************************************************
+  ///^ # Output Section
+  // ******************************************************
+
+  /// Results and post-processing
+  AnyFolder Output = {};
+
+  // ******************************************************
+  ///^ # Model Section
+  // ******************************************************
+
+  // --------------------------------
+  ///^ ## Body Model Section
+  // --------------------------------
+
+  // Include the body model configuration before the human model, if needed for custom body model settings
+  //#include "<Model-folder>/BodyModelConfiguration.any"
+
+  #include "<ANYBODY_PATH_BODY>/HumanModel.any"
+
+  // --------------------------------
+  ///^ ## Environment Section
+  // --------------------------------
+
+  /// Objects surrounding the human
+  AnyFolder Environment = {
+    AnyFixedRefFrame GlobalRef = {};
+  };
+
+  // --------------------------------
+  ///^ ## Model Assembly Section
+  // --------------------------------
+
+  /// The mechanical system analysed by the study
+  AnyFolder Model = {
+    AnyFolder &BodyModel = .HumanModel.BodyModel;
+    AnyFolder &Environment = .Environment;
+    /// Joints and drivers connecting the body model and the environment
+    AnyFolder Connections = {
+      //#include "<Model-Folder>/JointsAndDrivers.any"
+    };
+  };
+
+  // --------------------------------
+  ///^ ## Study Section
+  // --------------------------------
+
+  /// The main study of the model
+  AnyBodyStudy Study = {
+    AnyFolder &Model = .Model;
+    Gravity = {0.0, -9.81, 0.0};
+    tEnd = Main.Parameters.tEnd;
+    nStep = 50;
+  };
+};
