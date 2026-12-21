@@ -297,7 +297,7 @@ AnyFolder Drivers = {
         AnySphericalJoint &rhip1 = Main.Model.BodyModel.Right.Leg.Joints.Hip;
         AnySphericalJoint &lhip2 = Main.Model.BodyModel.Left.Leg.Joints.Hip;
         AnyKinRotational PelvisThorax = {
-          AnyRefFrame &Thorax = Main.Model.BodyModel.Trunk.Segments.ThoraxSeg.AnatomicalFrameTrunkScaling; ///< TEMP. UNTIL THORACIC SPINE IS FIXED
+          AnyRefFrame &Thorax = Main.Model.BodyModel.Trunk.Segments.ThoraxSeg.PosturalFrame;
           AnyRefFrame &Pelvis = Main.Model.BodyModel.Trunk.Segments.PelvisSeg.PosturalFrame;
           Type = RotAxesAngles;
         };

@@ -937,7 +937,7 @@ AnySeg T1Seg = {
   // This file includes the trunk specifc scaling function
   // and anatomical reference system
   #include "TrunkAnatomicalFrame.any"
-  AnyRefNode &PosturalFrame = AnatomicalFrameTrunkScaling; ///< TEMP. UNTIL THORACIC SPINE IS FIXED
+  AnyRefNode &PosturalFrame = AnatomicalFrameTrunkScaling; // TEMP. UNTIL THORACIC SPINE IS FIXED
 
   TrunkScaleWithInterfaceMorphing Scale(
     GeomScale = ...Scaling.GeometricalScaling.Thorax.ScaleFunction,

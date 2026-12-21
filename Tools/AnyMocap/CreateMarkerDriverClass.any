@@ -296,7 +296,7 @@ AnyMessage TestMarkerExist ={
         ARel= .AlignMarkerWith.ARel;
 
 
-        ///< TEMP. UNTIL THORACIC SPINE IS FIXED / REVIEW
+        // TEMP. UNTIL THORACIC SPINE IS FIXED / REVIEW
         #if (ScaleMarkerPosOnOff == 1) & (PlaceMarkerAt != ScalingNode & PlaceMarkerAt != AnatomicalFrameTrunkScaling)
         AnyMessage WarnIfScalingDisabled_##__NAME__##_marker = {
           Type = MSG_Warning;

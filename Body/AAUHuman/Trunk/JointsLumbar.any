@@ -58,7 +58,7 @@ AnySphericalJoint T12L1 = {
   AnyRefNode &CranialNode = ...Segments.T12Seg.T12L1JntNode;
   AnyKinRotational rotAnatomical = {
     AnyRefNode &CaudalNode = ....Segments.L1Seg.Superior.ICR.deZee.Anatomical;
-    AnyRefNode &CranialNode = ....Segments.T12Seg.AnatomicalFrameTrunkScaling; ///< TEMP. UNTIL THORACIC SPINE IS FIXED
+    AnyRefNode &CranialNode = ....Segments.T12Seg.AnatomicalFrameTrunkScaling; // TEMP. UNTIL THORACIC SPINE IS FIXED
     Type = RotAxesAngles;
   };
   //Joint reaction force transformed to the rotated reference node aligned with the vertebral body.
@@ -153,6 +153,6 @@ AnyKinRotational PelvisThoraxRotMeasure = {
   //Rotational measure between throax and pelvis
 AnyKinRotational PelvisT12RotMeasure = {
   AnyRefFrame &Pelvis = ...Segments.PelvisSeg.PosturalFrame;
-  AnyRefFrame &Thorax = ...Segments.T12Seg.AnatomicalFrameTrunkScaling;  ///< TEMP. UNTIL THORACIC SPINE IS FIXED
+  AnyRefFrame &Thorax = ...Segments.T12Seg.AnatomicalFrameTrunkScaling;  // TEMP. UNTIL THORACIC SPINE IS FIXED
   Type = RotVector;
 };
