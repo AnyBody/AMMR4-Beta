@@ -94,6 +94,31 @@ AnySeg PelvisSeg = {
     #else
       AnyFunTransform3D& Scale_Leg_Pelvis = Scale_Trunk_Pelvis;
     #endif
+
+    /// Origins defining the boundaries between geometrically scaled trunk regions.
+    /// The points are interface morphed and expressed relative to the trunk scaling
+    /// frame origin.
+    AnyFolder ScalingOrigins = {
+      AnyVec3 Pelvis = 0.5 * (
+        ..InterfaceMorphingDef.IM_Trunk_To_Leg_Unscaled(....Data.unscaled.ModelParameters.Pelvis.Right.ASIS)
+        + ..InterfaceMorphingDef.IM_Trunk_To_Leg_Unscaled(....Data.unscaled.ModelParameters.Pelvis.Left.ASIS)
+      );
+
+      AnyVec3 Lumbar = (
+        ..InterfaceMorphingDef.IM_Trunk_To_Leg_AboveSacrum(....Data.unscaled.ModelParameters.Sacrum.L5SacrumJntNode_pos)
+        - Pelvis
+      );
+
+      AnyVec3 Thorax = (
+        ..InterfaceMorphingDef.IM_Trunk_To_Leg_AboveSacrum(....Data.unscaled.ModelParameters.T12.T12L1JntNode_pos)
+        - Pelvis
+      );
+
+      AnyVec3 Cervical = (
+        ..InterfaceMorphingDef.IM_Trunk_To_Leg_AboveSacrum(....Data.unscaled.ModelParameters.C7.T1C7JntNode_pos)
+        - Pelvis
+      );
+    };
   };
 
 
@@ -122,47 +147,14 @@ AnySeg PelvisSeg = {
 
   /// This is an anatomical frame aligned with the ASIS and Pubic tubercle bony landmarks
   /// This was previously used as the neutral frame for pelvis.
-  AnyRefNode AnatomicalFrameAMMR3xx = {
+  AnyRefNode AnatomicalFrameAMMR3 = {
     #define MACRO_CONSTRUCT_ANATOMICAL_FRAME_A(p) (RotMat(0.5*(p[0]+p[1]), p[0], 0.5*(p[2]+p[3]))*RotMat(pi/2, y)*RotMat(pi,z))
 
-    AnyFloat pUnscaled_Trunk_Pelvis =  {
-      .Data.Right.ASIS,
-      .Data.Left.ASIS,
-      .Data.Right.PT,
-      .Data.Left.PT
-    };
-
-    AnyFloat pScaled = .AnatomicalFrameTrunkScaling.Scale_Trunk_Pelvis(pUnscaled_Trunk_Pelvis);
+    AnyFloat pScaled = .AnatomicalFrameTrunkScaling.Scale_Trunk_Pelvis(.InterfaceMorphingDef.TrunkPelvisUnscaledPoints);
     sRel = .AnatomicalFrameTrunkScaling.sRel;
     ARel = MACRO_CONSTRUCT_ANATOMICAL_FRAME_A(pScaled);
 
     #undef MACRO_CONSTRUCT_ANATOMICAL_FRAME_A
-
-    /// Folder containing the origins for defining each body region
-    /// each region has it's own scalefunction that needs to know where the region starts.
-    /// The joint position in segmental reference frame is interface morphed and
-    /// transfered into the trunk anatomical frame
-    AnyFolder ScalingOrigins = {
-      AnyVec3 Pelvis = 0.5 * (
-        ..InterfaceMorphingDef.IM_Trunk_To_Leg_Unscaled(....Data.unscaled.ModelParameters.Pelvis.Right.ASIS)
-        + ..InterfaceMorphingDef.IM_Trunk_To_Leg_Unscaled(....Data.unscaled.ModelParameters.Pelvis.Left.ASIS)
-      );
-
-      AnyVec3 Lumbar = (
-        ..InterfaceMorphingDef.IM_Trunk_To_Leg_AboveSacrum(....Data.unscaled.ModelParameters.Sacrum.L5SacrumJntNode_pos)
-        - Pelvis
-      );
-
-      AnyVec3 Thorax = (
-        ..InterfaceMorphingDef.IM_Trunk_To_Leg_AboveSacrum(....Data.unscaled.ModelParameters.T12.T12L1JntNode_pos)
-        - Pelvis
-      );
-
-      AnyVec3 Cervical = (
-        ..InterfaceMorphingDef.IM_Trunk_To_Leg_AboveSacrum(....Data.unscaled.ModelParameters.C7.T1C7JntNode_pos)
-        - Pelvis
-      );
-    };
   };
 
   /// Anatomical frame needed to compute pelvic tilt:
@@ -276,9 +268,9 @@ AnySeg PelvisSeg = {
   #endif
 
   #if BM_LEG_MODEL == _LEG_MODEL_LEG_
-    AnyRefNode HipJointRight = { sRel = .Scale({0.05002253, -0.1149108, 0.0895978});ARel=.AnatomicalFrameAMMR3xx.ARel;};
-    AnyRefNode HipJointLeft = {sRel = .Scale({0.05002253, -0.1149108, -0.0895978});ARel=.AnatomicalFrameAMMR3xx.ARel;};
-    AnyRefNode HipJointsCenter = { sRel = .Scale({0.05002253, -0.1149108, 0});ARel=.AnatomicalFrameAMMR3xx.ARel;};
+    AnyRefNode HipJointRight = { sRel = .Scale({0.05002253, -0.1149108, 0.0895978});ARel=.AnatomicalFrameAMMR3.ARel;};
+    AnyRefNode HipJointLeft = {sRel = .Scale({0.05002253, -0.1149108, -0.0895978});ARel=.AnatomicalFrameAMMR3.ARel;};
+    AnyRefNode HipJointsCenter = { sRel = .Scale({0.05002253, -0.1149108, 0});ARel=.AnatomicalFrameAMMR3.ARel;};
   #endif
 
 

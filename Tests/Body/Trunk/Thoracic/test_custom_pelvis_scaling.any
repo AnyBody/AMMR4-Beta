@@ -1,0 +1,54 @@
+//define = (
+//  [
+//    {'BM_LEG_TRUNK_INTERFACE': '_MORPH_NONE_'},
+//    {'BM_LEG_TRUNK_INTERFACE': '_MORPH_TRUNK_TO_LEG_'},
+//    {'BM_LEG_TRUNK_INTERFACE': '_MORPH_LEG_TO_TRUNK_'},
+//  ],
+//)
+
+#include "../libdef.any"
+
+#define BM_ARM_RIGHT OFF
+#define BM_ARM_LEFT OFF
+#define BM_LEG_MODEL _LEG_MODEL_TLEM_
+#define BM_LEG_MUSCLES_BOTH OFF
+#define BM_TRUNK_MUSCLES OFF
+#define BM_TRUNK_THORACIC_MODEL _THORACIC_MODEL_RIGID_
+#define BM_TRUNK_CAVITY_MODEL _CAVITY_MODEL_BUCKLE_
+
+Main = {
+  #include "<ANYBODY_PATH_BODY>/HumanModel.any"
+
+  // Isolate the deprecated transform from the legacy PelvisSeg/Pelvis folder mismatch.
+  AnyFolder Legacy = {
+    AnyFolder &BodyModel = Main.HumanModel.BodyModel;
+    AnyFolder &ScalingLaw = Main.HumanModel.ScalingLaw;
+
+    #define CUSTOM_SCALING_PelvisSeg
+    #include "<ANYBODY_PATH_BODY>/Scaling/ScalingCustom.any"
+    #undef CUSTOM_SCALING_PelvisSeg
+
+    Scaling.GeometricalScaling.PelvisSeg = {
+      AnyFunTransform3D &ScaleFunction = Main.HumanModel.Scaling.GeometricalScaling.Pelvis.ScaleFunction;
+    };
+  };
+
+  AnyFolder Tests = {
+    AnyFloat Points = {
+      {0, 0, 0},
+      {0.1, 0, 0},
+      {0, 0.1, 0},
+      {0, 0, 0.1}
+    };
+    AnyFloat LegacyPoints = Main.Legacy.Scaling.GeometricalScaling.PelvisSeg.TSeg2ScaleFrame(Points);
+    AnyFloat ModernPoints = Main.HumanModel.Scaling.GeometricalScaling.Pelvis.TLegPelvis2ScaleFrame(Points);
+    AnyInt MatchingTransforms = expect(
+      ltfun(max(abs(LegacyPoints - ModernPoints)), 1e-12),
+      "Legacy custom pelvis scaling must match the modern leg-to-scaling transform."
+    );
+  };
+
+  AnyOperationMacro RunTest = {
+    MacroStr = {"classoperation Main " + strquote("Update Values")};
+  };
+};
