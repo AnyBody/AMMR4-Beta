@@ -200,7 +200,7 @@ AnySeg ThoraxSeg = {
   };
   AnyRefNode T1 = {
     #include "sharedSegmentalAttributes.any"
-    AnyRefNode &PosturalFrame = AnatomicalFrameTrunk; ///< TEMP. UNTIL THORACIC SPINE IS FIXED
+    AnyRefNode &PosturalFrame = AnatomicalFrameTrunkScaling; ///< TEMP. UNTIL THORACIC SPINE IS FIXED
     AnyRefNode T1C7JntNode = {
       sRel = .Scale(.Data.T1.T1C7JntNode_pos);
       AnyRefNode RotNode = {
@@ -234,7 +234,7 @@ AnySeg ThoraxSeg = {
       //This is the standard value for the ij it must be used in order to scale the model
       //since nodes are inserted into this node.
       sRel = .Scale(.Data.Sternum.ij_pos);
-      ARel = .AnatomicalFrameTrunk.ARel * {{0, 0, -1}, {0, 1, 0}, {1, 0, 0}};
+      ARel = .AnatomicalFrameTrunkScaling.ARel * {{0, 0, -1}, {0, 1, 0}, {1, 0, 0}};
     };
 
     AnyRefNode iji = {
@@ -244,7 +244,7 @@ AnySeg ThoraxSeg = {
       //since nodes are inserted into this node.
       AnyVec3 sRelStd = .Data.Sternum.ij_pos;
       sRel = .Scale(sRelStd);
-      ARel = .AnatomicalFrameTrunk.ARel* {{0, 0, -1}, {0, 1, 0}, {1, 0, 0}};
+      ARel = .AnatomicalFrameTrunkScaling.ARel* {{0, 0, -1}, {0, 1, 0}, {1, 0, 0}};
     };
     AnyRefNode Right = {
         AnyFun3D& Scale = .Scale;
