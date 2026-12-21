@@ -46,7 +46,7 @@ TrunkSegmentBase SacrumSeg(
 
   // Sacrum is part of the pelvis so they scale together
   AnyRefNode& ScalingNode = .PelvisSeg.AnatomicalFrameTrunkScaling;
-  AnyRefNode AnatomicalFrameTrunk = { ///< TEMP. UNTIL THORACIC SPINE IS FIXED / REVIEW
+  AnyRefNode AnatomicalFrameTrunk = { // TEMP. UNTIL THORACIC SPINE IS FIXED / REVIEW
     sRel = ..PelvisSeg.AnatomicalFrameTrunkScaling.sRel;
     ARel = ..PelvisSeg.AnatomicalFrameTrunkScaling.ARel;
   };
