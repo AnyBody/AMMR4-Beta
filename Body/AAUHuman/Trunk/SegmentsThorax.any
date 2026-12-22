@@ -201,7 +201,6 @@ AnySeg ThoraxSeg = {
   };
   AnyRefNode T1 = {
     #include "sharedSegmentalAttributes.any"
-    AnyRefNode &PosturalFrame = AnatomicalFrameTrunkScaling; // TEMP. UNTIL THORACIC SPINE IS FIXED
     AnyRefNode T1C7JntNode = {
       sRel = .Scale(.Data.T1.T1C7JntNode_pos);
       AnyRefNode RotNode = {
