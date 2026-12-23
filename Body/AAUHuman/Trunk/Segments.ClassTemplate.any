@@ -173,17 +173,17 @@ __CLASS__ = AnySeg
   ) = {};
   #endif
 
+  AnyRefNode &PosturalFrame = Superior.ICR.deZee.Postural;
+
   #if __CLASS__ == AnyRefNode
   AnyFloat r0 = .r0;
   AnyMatrix Axes0 = .Axes0;
   AnyFunTransform3D &Scale = .Scale;
   AnyRefNode &AnatomicalFrameTrunk = .AnatomicalFrameTrunk;
-  AnyRefNode &PosturalFrame = .AnatomicalFrameTrunkScaling; // TEMP. UNTIL THORACIC SPINE IS FIXED
   AnyRefNode &ScalingNode = .ScalingNode;
   #endif
   
   #if __CLASS__ == AnySeg
-  AnyRefNode &PosturalFrame = Superior.ICR.deZee.Postural;
   UseInertiaObjects = On;
   #if (_VOLUMETRIC_CAVITY == 1)
   /// Bone inertia computed from the scaled segment surface

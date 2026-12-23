@@ -12,7 +12,7 @@ def test_thoracic_postural_frames():
     variables = [
         trunk + segment + "." + value
         for segment in ("T12Seg", "T1Seg")
-        for value in ("PosturalFrame.ARel", "Axes0")
+        for value in ("PosturalFrame.sRel", "PosturalFrame.ARel", "Axes0")
     ]
     macros = []
     for thoracic_model in (0, 1):
