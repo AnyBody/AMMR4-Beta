@@ -129,7 +129,7 @@ AnyFolder EnvironmentModel = {
 
   AnyKinEqFourierDriver WeightHeight = {
     AnyKinLinear lin = {
-      AnyRefFrame &Chest = Main.Model.BodyModel.Trunk.Segments.T1Seg.T1C7JntNode;
+      AnyRefFrame &Chest = Main.Model.BodyModel.Trunk.Segments.T1Seg.PosturalFrame;
       AnyRefFrame &Weight = ..Weight;
       Ref = -1;
     };

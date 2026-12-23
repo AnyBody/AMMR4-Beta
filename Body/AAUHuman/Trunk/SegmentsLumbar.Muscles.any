@@ -31,14 +31,12 @@ SacrumSeg = {
   /// The Right node is used by different body part for adding mirrored nodes
   /// (muscle origins/insertions etc) to the sacrum segment
   Right= {
-    AnyInt Sign = 1;
     AnyRefNode SacrumContactNode = {sRel= .Scale(..Data.Right.SacrumContactNode_pos);};
   };
 
   /// The Left node is used by different body part for adding mirrored nodes
   /// (muscle origins/insertions etc) to the sacrum segment
   Left=  {
-    AnyInt Sign = -1;
     AnyRefNode SacrumContactNode = {sRel= .Scale(..Data.Left.SacrumContactNode_pos);};
   };
   #if BM_TRUNK_CAVITY_MODEL == _CAVITY_MODEL_VOLUME_

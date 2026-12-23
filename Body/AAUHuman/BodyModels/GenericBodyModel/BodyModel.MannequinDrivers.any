@@ -230,8 +230,13 @@ AnyFolder DefaultMannequinDrivers =
      AnyKinEqSimpleDriver SkullThoraxFlexionDriver = {
        AnyKinMeasure& SkullThoraxFlexion = ..BodyModel.Interface.Trunk.SkullThoraxFlexion;
 
+       #ifdef BM_MANNEQUIN_FILE
        DriverPos ??=  pi/180*{-.JntPos.NeckExtension};
        DriverVel ??=  pi/180*{-.JntVel.NeckExtension};
+       #else
+       DriverPos ??=  pi/180*{.JntPos.NeckFlexion};
+       DriverVel ??=  pi/180*{.JntVel.NeckFlexion};
+       #endif
        Reaction = {Type ??=  {Off};};
        AnyVar WeakDriverWeight ??=  .DefaultWeakDriverWeight;
        AnyFolder Weights =
