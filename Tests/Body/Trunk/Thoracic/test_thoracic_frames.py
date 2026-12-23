@@ -6,6 +6,35 @@ import numpy as np
 import pytest
 
 
+def test_thoracic_postural_frames():
+    model = Path(__file__).with_name("test_trunk_load_pos.any")
+    trunk = "Main.HumanModel.BodyModel.Trunk.Segments."
+    variables = [
+        trunk + segment + "." + value
+        for segment in ("T12Seg", "T1Seg")
+        for value in ("PosturalFrame.ARel", "Axes0")
+    ]
+    macros = []
+    for thoracic_model in (0, 1):
+        macros.append([
+            mc.Load(model, defs={
+                "TEST_NAME": f'"test_thoracic_postural_frames_{thoracic_model}"',
+                "TEST_CUSTOM_SCALING": "0",
+                "BM_TRUNK_THORACIC_MODEL": str(thoracic_model),
+                "BM_TRUNK_CAVITY_MODEL": "0",
+            }),
+            *(mc.Dump(variable) for variable in variables),
+        ])
+
+    rigid, flexible = AnyPyProcess(
+        num_processes=2, anybodycon_path=pytest.anytest.ams_path
+    ).start_macro(macros)
+    assert "ERROR" not in rigid, rigid.get("ERROR")
+    assert "ERROR" not in flexible, flexible.get("ERROR")
+    for variable in variables:
+        assert np.allclose(rigid[variable], flexible[variable], atol=1e-12)
+
+
 def test_thoracic_bone_opacity_settings():
     model = Path(__file__).with_name("test_trunk_load_pos.any")
     trunk = "Main.HumanModel.BodyModel.Trunk.Segments."
