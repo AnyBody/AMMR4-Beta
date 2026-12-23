@@ -107,7 +107,7 @@ AnyRevoluteJoint C1C0 = {
 
 
 AnyKinRotational SkullThoraxRotMeasure = {
-  AnyRefFrame &Thorax = ...Segments.T1Seg.AnatomicalFrameTrunk;
+  AnyRefFrame &Thorax = ...Segments.T1Seg.PosturalFrame;
   AnyRefFrame &Skull = ...Segments.SkullSeg.AnatomicalFrame;
   Type = RotVector;
 };

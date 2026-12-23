@@ -1,5 +1,5 @@
 AnyFolder Right = {
-  AnyFolder &TrunkFrame = .PelvisSeg.AnatomicalFrameTrunk;
+  AnyFolder &TrunkFrame = .PelvisSeg.AnatomicalFrameTrunkScaling;
   AnyVar Sign = 1;
   #define _SIDE_ Right
     #include "RibSegments.any"
@@ -14,7 +14,7 @@ AnyFolder Right = {
 }; //End of Right folder
 
 AnyFolder Left = {
-  AnyFolder &TrunkFrame = .PelvisSeg.AnatomicalFrameTrunk;
+  AnyFolder &TrunkFrame = .PelvisSeg.AnatomicalFrameTrunkScaling;
   AnyVar Sign = -1;
   #define _SIDE_ Left
     #include "RibSegments.any"
@@ -152,7 +152,7 @@ AnySeg SternumSeg = {
     //If the position of ij are to be adjusted it should be done by changing sRelStd
     AnyVec3 sRelStd = .Data.Sternum.ij_pos;
     sRel = .Scale(sRelStd);
-    ARel = .AnatomicalFrameTrunk.ARel * {{0, 0, -1}, {0, 1, 0}, {1, 0, 0}};
+    ARel = .AnatomicalFrameTrunkScaling.ARel * {{0, 0, -1}, {0, 1, 0}, {1, 0, 0}};
   };
 
   AnyRefNode iji = {
@@ -163,7 +163,7 @@ AnySeg SternumSeg = {
     //If the position of ij are to be adjusted it should be done by changing sRelS
     AnyVec3 sRelStd = .Data.Sternum.ij_pos;
     sRel = .Scale(sRelStd);
-    ARel = .AnatomicalFrameTrunk.ARel* {{0, 0, -1}, {0, 1, 0}, {1, 0, 0}};
+    ARel = .AnatomicalFrameTrunkScaling.ARel* {{0, 0, -1}, {0, 1, 0}, {1, 0, 0}};
   };
 
   AnyRefNode Right ={

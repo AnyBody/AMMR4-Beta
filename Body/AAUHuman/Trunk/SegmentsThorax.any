@@ -42,6 +42,7 @@ AnySeg ThoraxSeg = {
   ) = {};
 
   #include "TrunkAnatomicalFrame.any"
+  AnyRefNode &PosturalFrame = AnatomicalFrameTrunkScaling;
 
   // Inertia properties for the segment
   UseInertiaObjects = On;
@@ -56,9 +57,9 @@ AnySeg ThoraxSeg = {
     AnyVar Iyy = 0.5*Mass*Radius^2;
 
     AnyMat33 JMatRot = (
-      .AnatomicalFrameTrunk.ARel *
+      .AnatomicalFrameTrunkScaling.ARel *
       {{Ixx,0,0}, {0,Iyy,0}, {0,0,Izz}} *
-      .AnatomicalFrameTrunk.ARel'
+      .AnatomicalFrameTrunkScaling.ARel'
     );
 
     Jii = {JMatRot[0][0], JMatRot[1][1], JMatRot[2][2]};
@@ -233,7 +234,7 @@ AnySeg ThoraxSeg = {
       //This is the standard value for the ij it must be used in order to scale the model
       //since nodes are inserted into this node.
       sRel = .Scale(.Data.Sternum.ij_pos);
-      ARel = .AnatomicalFrameTrunk.ARel * {{0, 0, -1}, {0, 1, 0}, {1, 0, 0}};
+      ARel = .AnatomicalFrameTrunkScaling.ARel * {{0, 0, -1}, {0, 1, 0}, {1, 0, 0}};
     };
 
     AnyRefNode iji = {
@@ -243,7 +244,7 @@ AnySeg ThoraxSeg = {
       //since nodes are inserted into this node.
       AnyVec3 sRelStd = .Data.Sternum.ij_pos;
       sRel = .Scale(sRelStd);
-      ARel = .AnatomicalFrameTrunk.ARel* {{0, 0, -1}, {0, 1, 0}, {1, 0, 0}};
+      ARel = .AnatomicalFrameTrunkScaling.ARel* {{0, 0, -1}, {0, 1, 0}, {1, 0, 0}};
     };
     AnyRefNode Right = {
         AnyFun3D& Scale = .Scale;

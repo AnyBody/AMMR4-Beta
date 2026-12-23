@@ -735,7 +735,7 @@ AnyFolder Abdominal = {
     AnySeg &BaseSegPosterior = ...Trunk.Segments.PelvisSeg;
 
     BaseSegPosterior = {
-      AnyRefNode Layer1 = {ARel = .AnatomicalFrameTrunk.ARel;};
+      AnyRefNode Layer1 = {ARel = .AnatomicalFrameTrunkScaling.ARel;};
     };
     AnyRefNode &LayerRef = BaseSegPosterior.Layer1;
     AnyFolder &layer_above = .Layer_L5;
@@ -771,7 +771,7 @@ AnyFolder Abdominal = {
     AnyFolder &Data =...Trunk.Data.unscaled.ModelParameters.Abdominal.Layer_Pelvic2;
     AnySeg &BaseSegPosterior = .Layer_Pelvic1.BaseSegPosterior;
     BaseSegPosterior ={
-      AnyRefNode Layer2 = {ARel = .AnatomicalFrameTrunk.ARel;};
+      AnyRefNode Layer2 = {ARel = .AnatomicalFrameTrunkScaling.ARel;};
     };
     AnyRefNode &LayerRef = BaseSegPosterior.Layer2;
     AnyFolder &layer_above = .Layer_Pelvic1;
@@ -789,7 +789,7 @@ AnyFolder Abdominal = {
     AnyFolder &Data =...Trunk.Data.unscaled.ModelParameters.Abdominal.Layer_Pelvic3;
     AnySeg &BaseSegPosterior = .Layer_Pelvic1.BaseSegPosterior;
     BaseSegPosterior ={
-      AnyRefNode Layer3 = {ARel = .AnatomicalFrameTrunk.ARel;};
+      AnyRefNode Layer3 = {ARel = .AnatomicalFrameTrunkScaling.ARel;};
     };
     AnyRefNode &LayerRef = BaseSegPosterior.Layer3;
     AnyFolder &layer_above = .Layer_Pelvic2;
@@ -808,7 +808,7 @@ AnyFolder Abdominal = {
     AnyFolder &Data = ...Trunk.Data.unscaled.ModelParameters.Abdominal.Layer_Pelvic4;
     AnySeg &BaseSegPosterior = .Layer_Pelvic1.BaseSegPosterior;
     BaseSegPosterior ={
-      AnyRefNode Layer4 = {ARel = .AnatomicalFrameTrunk.ARel;};
+      AnyRefNode Layer4 = {ARel = .AnatomicalFrameTrunkScaling.ARel;};
     };
     AnyRefNode &LayerRef = BaseSegPosterior.Layer4;
 //    #ifdef PELVIC_LAYER_MOVES
@@ -827,7 +827,7 @@ AnyFolder Abdominal = {
 
     BaseSegPosterior = {
       AnyRefNode Layer5 = {
-        ARel = .AnatomicalFrameTrunk.ARel;
+        ARel = .AnatomicalFrameTrunkScaling.ARel;
         AnyRefNode Origin = {sRel = ..Scale(...Data.Origin);};
 
         CavityPoints VolumePoints(data=...Data.AbdominalCavityPoints, scale_fun=..Scale) = {
@@ -849,7 +849,7 @@ AnyFolder Abdominal = {
 
         BodyMassCorrection massCorrection() = {};
 
-        ARel = .AnatomicalFrameTrunk.ARel;
+        ARel = .AnatomicalFrameTrunkScaling.ARel;
 
         AnySurfTriCylMesh inertia_cyl = {
           #include "<ANYBODY_PATH_MODELUTILS>/DrawSettings/InertiaSolids.any"

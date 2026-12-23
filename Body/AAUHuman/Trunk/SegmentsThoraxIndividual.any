@@ -32,17 +32,14 @@ S = Sacral segment
 AnySeg T12Seg = {
 
   AnyFolder &Data = ..Data.unscaled.ModelParameters;
-//  TrunkSegmentBase(
-//    ModelParameters = ..Data.unscaled.ModelParameters,
-//    GeomScale = ...Scaling.GeometricalScaling.Thorax.ScaleFunction,
-//    PelvisSeg = ...Segments.PelvisSeg,
-//  ) = {};
-
   //initial position found as a function of pelvis pos and orientation
   r0 ??= ..Joints.Lumbar.T12L1.CaudalNode.sRel*.L1Seg.Axes0' + .L1Seg.r0 - ..Joints.Lumbar.T12L1.CranialNode.sRel*Axes0';
+
   // This file includes the trunk specifc scaling function
   // and anatomical reference system
   #include "TrunkAnatomicalFrame.any"
+  AnyRefNode &PosturalFrame = AnatomicalFrameTrunkScaling; // TEMP. UNTIL THORACIC SPINE IS FIXED
+
 
   TrunkScaleWithInterfaceMorphing Scale(
     GeomScale = ...Scaling.GeometricalScaling.Thorax.ScaleFunction,
@@ -127,6 +124,8 @@ AnySeg T11Seg = {
   // This file includes the trunk specifc scaling function
   // and anatomical reference system
   #include "TrunkAnatomicalFrame.any"
+  AnyRefNode &PosturalFrame = AnatomicalFrameTrunkScaling; // TEMP. UNTIL THORACIC SPINE IS FIXED
+
 
   TrunkScaleWithInterfaceMorphing Scale(
     GeomScale = ...Scaling.GeometricalScaling.Thorax.ScaleFunction,
@@ -208,6 +207,8 @@ AnySeg T10Seg = {
   // This file includes the trunk specifc scaling function
   // and anatomical reference system
   #include "TrunkAnatomicalFrame.any"
+  AnyRefNode &PosturalFrame = AnatomicalFrameTrunkScaling; // TEMP. UNTIL THORACIC SPINE IS FIXED
+
 
   TrunkScaleWithInterfaceMorphing Scale(
     GeomScale = ...Scaling.GeometricalScaling.Thorax.ScaleFunction,
@@ -289,6 +290,8 @@ AnySeg T9Seg = {
   // This file includes the trunk specifc scaling function
   // and anatomical reference system
   #include "TrunkAnatomicalFrame.any"
+  AnyRefNode &PosturalFrame = AnatomicalFrameTrunkScaling; // TEMP. UNTIL THORACIC SPINE IS FIXED
+
 
   TrunkScaleWithInterfaceMorphing Scale(
     GeomScale = ...Scaling.GeometricalScaling.Thorax.ScaleFunction,
@@ -370,6 +373,8 @@ AnySeg T8Seg = {
   // This file includes the trunk specifc scaling function
   // and anatomical reference system
   #include "TrunkAnatomicalFrame.any"
+  AnyRefNode &PosturalFrame = AnatomicalFrameTrunkScaling; // TEMP. UNTIL THORACIC SPINE IS FIXED
+
 
   TrunkScaleWithInterfaceMorphing Scale(
     GeomScale = ...Scaling.GeometricalScaling.Thorax.ScaleFunction,
@@ -451,6 +456,8 @@ AnySeg T7Seg = {
   // This file includes the trunk specifc scaling function
   // and anatomical reference system
   #include "TrunkAnatomicalFrame.any"
+  AnyRefNode &PosturalFrame = AnatomicalFrameTrunkScaling; // TEMP. UNTIL THORACIC SPINE IS FIXED
+
 
   TrunkScaleWithInterfaceMorphing Scale(
     GeomScale = ...Scaling.GeometricalScaling.Thorax.ScaleFunction,
@@ -533,6 +540,8 @@ AnySeg T6Seg = {
   // This file includes the trunk specifc scaling function
   // and anatomical reference system
   #include "TrunkAnatomicalFrame.any"
+  AnyRefNode &PosturalFrame = AnatomicalFrameTrunkScaling; // TEMP. UNTIL THORACIC SPINE IS FIXED
+
 
   TrunkScaleWithInterfaceMorphing Scale(
     GeomScale = ...Scaling.GeometricalScaling.Thorax.ScaleFunction,
@@ -617,6 +626,8 @@ AnySeg T5Seg = {
   // This file includes the trunk specifc scaling function
   // and anatomical reference system
   #include "TrunkAnatomicalFrame.any"
+  AnyRefNode &PosturalFrame = AnatomicalFrameTrunkScaling; // TEMP. UNTIL THORACIC SPINE IS FIXED
+
 
   TrunkScaleWithInterfaceMorphing Scale(
     GeomScale = ...Scaling.GeometricalScaling.Thorax.ScaleFunction,
@@ -698,6 +709,8 @@ AnySeg T4Seg = {
   // This file includes the trunk specifc scaling function
   // and anatomical reference system
   #include "TrunkAnatomicalFrame.any"
+  AnyRefNode &PosturalFrame = AnatomicalFrameTrunkScaling; // TEMP. UNTIL THORACIC SPINE IS FIXED
+
 
   TrunkScaleWithInterfaceMorphing Scale(
     GeomScale = ...Scaling.GeometricalScaling.Thorax.ScaleFunction,
@@ -779,6 +792,8 @@ AnySeg T3Seg = {
   // This file includes the trunk specifc scaling function
   // and anatomical reference system
   #include "TrunkAnatomicalFrame.any"
+  AnyRefNode &PosturalFrame = AnatomicalFrameTrunkScaling; // TEMP. UNTIL THORACIC SPINE IS FIXED
+
 
   TrunkScaleWithInterfaceMorphing Scale(
     GeomScale = ...Scaling.GeometricalScaling.Thorax.ScaleFunction,
@@ -860,6 +875,8 @@ AnySeg T2Seg = {
   // This file includes the trunk specifc scaling function
   // and anatomical reference system
   #include "TrunkAnatomicalFrame.any"
+  AnyRefNode &PosturalFrame = AnatomicalFrameTrunkScaling; // TEMP. UNTIL THORACIC SPINE IS FIXED
+
 
   TrunkScaleWithInterfaceMorphing Scale(
     GeomScale = ...Scaling.GeometricalScaling.Thorax.ScaleFunction,
@@ -942,6 +959,8 @@ AnySeg T1Seg = {
   // This file includes the trunk specifc scaling function
   // and anatomical reference system
   #include "TrunkAnatomicalFrame.any"
+  AnyRefNode &PosturalFrame = AnatomicalFrameTrunkScaling; // TEMP. UNTIL THORACIC SPINE IS FIXED
+
 
   TrunkScaleWithInterfaceMorphing Scale(
     GeomScale = ...Scaling.GeometricalScaling.Thorax.ScaleFunction,
