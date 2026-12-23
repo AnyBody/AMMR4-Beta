@@ -39,7 +39,7 @@ AnyFolder Abdominal = {
       AnyRefNode DiaphragmRLateralNodeRotated = {sRel = ..CavitySeg.DiaphragmRLateralNodeRotated.sRel; ARel = .DiaphragmPosteriorBreathNodeRotated.ARel;};
       AnyRefNode DiaphragmLLateralNodeRotated = {sRel = ..CavitySeg.DiaphragmLLateralNodeRotated.sRel; ARel = .DiaphragmPosteriorBreathNodeRotated.ARel;};
       AnyRefNode DiaphragmXiphoid = {sRel = (.Layer_T10.Right.DiaphragmXiphoid.sRel + .Layer_T10.Left.DiaphragmXiphoid.sRel)/2;};
-      AnyRefNode T11_MidNode = {sRel = ....Segments.T11Seg.MidPoint.sRel; ARel = ..CavitySeg.DiaphragmPosteriorBreathNodeRotated.ARel;};
+      AnyRefNode T11_MidNode = {sRel = ....Segments.T11Seg.Nodes.MidPoint.sRel; ARel = ..CavitySeg.DiaphragmPosteriorBreathNodeRotated.ARel;};
 
       //layer at T10 level height
       AnyRefNode Layer_T10 = {
@@ -64,6 +64,56 @@ AnyFolder Abdominal = {
             amount = ......Data.unscaled.ModelParameters.Abdominal.DiscretizationAnterior;
             AnyFunInterpol &SplineFun = ..Data.AbdominalCavityPoints.Left.Parametric.Fun;
           };
+        };
+      };
+
+      /// Diaphragm muscle insertion nodes; working and wrapping nodes remain on Layer_T10.
+      AnyRefNode Nodes = {
+        AnyRefNode Right = {
+          AnyRefNode DiaphragmL2_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.03)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral1.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.07)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral2.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL2_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.13)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral3.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.18)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral4.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_3Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.21)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral5.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR12_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.24)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR12_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.28)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_3Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.31)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.35)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.41)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.47)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.53)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_3Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.59)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_7Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.65)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_6Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.73)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_5Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.8)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_4Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.86)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral5.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_3Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.91)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral4.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.94)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral3.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.97)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral2.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmXiphoidNode = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.99)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral1.sRel; MACRO_MOTION_OUTPUT_POS;};
+        };
+        AnyRefNode Left = {
+          AnyRefNode DiaphragmL2_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.03)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral1.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.07)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral2.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL2_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.13)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral3.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.18)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral4.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_3Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.21)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral5.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR12_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.24)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR12_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.28)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_3Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.31)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.35)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.41)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.47)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.53)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_3Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.59)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_7Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.65)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_6Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.73)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_5Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.8)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_4Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.86)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral5.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_3Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.91)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral4.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.94)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral3.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.97)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral2.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmXiphoidNode = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.99)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral1.sRel; MACRO_MOTION_OUTPUT_POS;};
         };
       };
 
@@ -98,7 +148,7 @@ AnyFolder Abdominal = {
       Jii = {0,0,0};
       AnyFolder &Data = ...Data.unscaled.ModelParameters.Abdominal;
       AnyFunTransform3D &Scale = ...Scaling.GeometricalScaling.Lumbar.ScaleFunction;
-      AnyRefNode T11_MidNode = {sRel = ....Segments.T11Seg.MidPoint.sRel; ARel = ..CavitySeg.DiaphragmPosteriorBreathNodeRotated.ARel;};
+      AnyRefNode T11_MidNode = {sRel = ....Segments.T11Seg.Nodes.MidPoint.sRel; ARel = ..CavitySeg.DiaphragmPosteriorBreathNodeRotated.ARel;};
 
       //layer at T10 level height
       AnyRefNode Layer_T10 = {
@@ -109,6 +159,56 @@ AnyFolder Abdominal = {
         Right = {#include "DiaphragmWrappingSurfaces.any"};
         Left = {#include "DiaphragmWrappingSurfaces.any"};
 
+      };
+
+      /// Diaphragm muscle insertion nodes; working and wrapping nodes remain on Layer_T10.
+      AnyRefNode Nodes = {
+        AnyRefNode Right = {
+          AnyRefNode DiaphragmL2_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.03)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral1.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.07)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral2.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL2_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.13)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral3.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.18)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral4.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_3Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.21)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral5.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR12_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.24)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR12_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.28)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_3Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.31)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.35)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.41)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.47)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.53)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_3Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.59)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_7Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.65)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_6Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.73)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_5Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.8)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_4Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.86)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral5.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_3Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.91)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral4.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.94)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral3.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.97)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral2.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmXiphoidNode = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Right.fun(0.99)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Right.DomeNodeLateral1.sRel; MACRO_MOTION_OUTPUT_POS;};
+        };
+        AnyRefNode Left = {
+          AnyRefNode DiaphragmL2_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.03)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral1.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.07)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral2.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL2_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.13)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral3.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.18)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral4.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_3Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.21)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral5.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR12_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.24)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR12_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.28)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_3Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.31)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.35)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.41)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.47)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.53)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_3Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.59)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_7Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.65)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_6Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.73)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_5Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.8)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_4Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.86)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral5.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_3Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.91)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral4.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_2Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.94)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral3.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_1Node = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.97)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral2.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmXiphoidNode = {sRel = (1-...Layer_T10.MidDistanceRatio) * ...Layer_T10.SegRef.Scale(...Layer_T10.Left.fun(0.99)) + ...Layer_T10.MidDistanceRatio * ...Layer_T10.Left.DomeNodeLateral1.sRel; MACRO_MOTION_OUTPUT_POS;};
+        };
       };
     };
 
@@ -155,8 +255,8 @@ AnyFolder Abdominal = {
 
       AnyFunTransform3D &Scale = .CavitySegSuperoanterior.Scale;
       AnyRefNode DiaphragmJntNode = {sRel = ..CavitySegSuperoanterior.DiaphragmJntNode.sRel;};
-      AnyRefNode DiaphragmPosteriorBreathNodeRotated = {sRel = ....Segments.T11Seg.MidPoint.sRel; ARel = RotMat (....Segments.T11Seg.MidPoint.sRel, ....Segments.T8Seg.MidPoint.sRel, ....Segments.SternalBodySeg.DiaphragmXiphoidNodeR.sRel) * RotMat (-pi/2,z) * RotMat (pi,y);};
-      AnyRefNode DiaphragmAnteriorBreathNodeRotated = {sRel = 0.5*(....Segments.SternalBodySeg.DiaphragmXiphoidNodeR.sRel+....Segments.SternalBodySeg.DiaphragmXiphoidNodeL.sRel); ARel = .DiaphragmPosteriorBreathNodeRotated.ARel;};
+      AnyRefNode DiaphragmPosteriorBreathNodeRotated = {sRel = ....Segments.T11Seg.Nodes.MidPoint.sRel; ARel = RotMat (....Segments.T11Seg.Nodes.MidPoint.sRel, ....Segments.T8Seg.Nodes.MidPoint.sRel, ....Segments.SternalBodySeg.Nodes.Right.DiaphragmXiphoidNodeR.sRel) * RotMat (-pi/2,z) * RotMat (pi,y);};
+      AnyRefNode DiaphragmAnteriorBreathNodeRotated = {sRel = 0.5*(....Segments.SternalBodySeg.Nodes.Right.DiaphragmXiphoidNodeR.sRel+....Segments.SternalBodySeg.Nodes.Left.DiaphragmXiphoidNodeL.sRel); ARel = .DiaphragmPosteriorBreathNodeRotated.ARel;};
       AnyRefNode DiaphragmRLateralNodeRotated = {sRel = ....Segments.Right.R10Seg.MidNode.sRel; ARel = .DiaphragmPosteriorBreathNodeRotated.ARel;};
       AnyRefNode DiaphragmLLateralNodeRotated = {sRel = ....Segments.Left.R10Seg.MidNode.sRel; ARel = .DiaphragmPosteriorBreathNodeRotated.ARel;};
       AnyRefNode DiaphragmXiphoid = {sRel = ..CavitySegSuperoanterior.DiaphragmXiphoid.sRel;};
@@ -166,6 +266,56 @@ AnyFolder Abdominal = {
         AnyFolder &Data = .....Trunk.Data.unscaled.ModelParameters.Abdominal.Layer_Diaphragm3;
         AnyFolder &SegRef = .....Trunk.Segments.T12Seg;
         #include "Diaphragm_Layer_Non_Flat.any"
+      };
+
+      /// Diaphragm muscle insertion nodes; working and wrapping nodes remain on Layer_T12.
+      AnyRefNode Nodes = {
+        AnyRefNode Right = {
+          AnyRefNode DiaphragmL2_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.03)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral1.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.07)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral2.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL2_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.13)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral3.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.18)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral4.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_3Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.21)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral5.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR12_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.24)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR12_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.28)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_3Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.31)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.35)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.41)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.47)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.53)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_3Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.59)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_7Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.65)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_6Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.73)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_5Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.8)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_4Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.86)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral5.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_3Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.91)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral4.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.94)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral3.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.97)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral2.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmXiphoidNode = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.99)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral1.sRel; MACRO_MOTION_OUTPUT_POS;};
+        };
+        AnyRefNode Left = {
+          AnyRefNode DiaphragmL2_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.03)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral1.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.07)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral2.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL2_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.13)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral3.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.18)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral4.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_3Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.21)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral5.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR12_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.24)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR12_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.28)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_3Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.31)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.35)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.41)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.47)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.53)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_3Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.59)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_7Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.65)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_6Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.73)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_5Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.8)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_4Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.86)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral5.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_3Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.91)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral4.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.94)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral3.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.97)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral2.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmXiphoidNode = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.99)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral1.sRel; MACRO_MOTION_OUTPUT_POS;};
+        };
       };
 
       AnyFolder InertiaObject = {
@@ -244,6 +394,56 @@ AnyFolder Abdominal = {
         #include "Diaphragm_Layer_Non_Flat.any"
       };
 
+      /// Diaphragm muscle insertion nodes; working and wrapping nodes remain on Layer_T12.
+      AnyRefNode Nodes = {
+        AnyRefNode Right = {
+          AnyRefNode DiaphragmL2_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.03)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral1.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.07)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral2.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL2_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.13)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral3.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.18)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral4.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_3Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.21)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral5.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR12_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.24)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR12_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.28)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_3Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.31)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.35)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.41)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.47)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.53)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_3Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.59)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_7Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.65)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_6Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.73)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_5Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.8)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_4Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.86)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral5.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_3Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.91)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral4.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.94)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral3.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.97)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral2.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmXiphoidNode = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Right.fun(0.99)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Right.DomeNodeLateral1.sRel; MACRO_MOTION_OUTPUT_POS;};
+        };
+        AnyRefNode Left = {
+          AnyRefNode DiaphragmL2_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.03)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral1.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.07)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral2.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL2_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.13)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral3.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.18)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral4.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmL1_3Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.21)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral5.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR12_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.24)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR12_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.28)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_3Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.31)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.35)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR11_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.41)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.47)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.53)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmR10_3Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.59)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_7Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.65)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_6Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.73)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_5Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.8)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral6.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_4Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.86)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral5.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_3Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.91)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral4.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_2Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.94)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral3.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmCC_1Node = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.97)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral2.sRel; MACRO_MOTION_OUTPUT_POS;};
+          AnyRefNode DiaphragmXiphoidNode = {sRel = (1-...Layer_T12.MidDistanceRatio) * ...Layer_T12.SegRef.Scale(...Layer_T12.Left.fun(0.99)) + ...Layer_T12.MidDistanceRatio * ...Layer_T12.Left.DomeNodeLateral1.sRel; MACRO_MOTION_OUTPUT_POS;};
+        };
+      };
+
       AnyRefNodeGroup nodes = {
         NodeAmount = (n_levels * (
         (....Data.unscaled.ModelParameters.Abdominal.DiscretizationPosterior + ....Data.unscaled.ModelParameters.Abdominal.DiscretizationAnterior) * 2)) -
@@ -270,7 +470,7 @@ AnyFolder Abdominal = {
 
     AnyFolder &T11SegRef = ..Segments.T11Seg;
       T11SegRef = {
-        AnyRefNode CavitySegSuperoposteriorDriverNodeRotated = {sRel = .MidPoint.sRel; ARel = ....Abdominal.Diaphragm.CavitySeg.DiaphragmPosteriorBreathNodeRotated.ARel;};
+        AnyRefNode CavitySegSuperoposteriorDriverNodeRotated = {sRel = .Nodes.MidPoint.sRel; ARel = ....Abdominal.Diaphragm.CavitySeg.DiaphragmPosteriorBreathNodeRotated.ARel;};
       };
 
 
@@ -641,15 +841,15 @@ AnyFolder Abdominal = {
 
     AnySeg Dummy ={
       AnyRefNode JntNode={
-        sRel = ....Segments.PelvisSeg.RectusAbdominis_1_R.sRel;
-        ARel =  RotMat (sRel, ....Segments.SternalBodySeg.RectusAbdominisCP_CO6_2_mid.sRel, sRel+{0.1,0,0})* RotMat (-pi/2,z)*RotMat(pi,y);
+        sRel = ....Segments.PelvisSeg.Nodes.Right.RectusAbdominis_1_R.sRel;
+        ARel =  RotMat (sRel, ....Segments.SternalBodySeg.Nodes.RectusAbdominisCP_CO6_2_mid.sRel, sRel+{0.1,0,0})* RotMat (-pi/2,z)*RotMat(pi,y);
       };
       Mass=0;Jii={0,0,0};
       r0 ??=  ...Segments.PelvisSeg.r0;
       Axes0 = ...Segments.PelvisSeg.Axes0;
     };
     AnySphericalJoint Jnt ={
-      AnyRefNode &ref=  ...Segments.PelvisSeg.RectusAbdominis_1_R;
+      AnyRefNode &ref=  ...Segments.PelvisSeg.Nodes.Right.RectusAbdominis_1_R;
       AnyRefNode &ref2=.Dummy.JntNode;
     };
     AnyReacForce Jnt_Rot_Reactions ={
@@ -661,7 +861,7 @@ AnyFolder Abdominal = {
         AnyKinLinear Lin={
           Ref=0;
           AnyRefNode &ref2 = ...Dummy.JntNode;
-          AnyRefNode &ref1 = .....Segments.SternalBodySeg.RectusAbdominisCP_CO6_2_mid;
+          AnyRefNode &ref1 = .....Segments.SternalBodySeg.Nodes.RectusAbdominisCP_CO6_2_mid;
         };
       };
       AnyKinMeasureOrg OrgY ={

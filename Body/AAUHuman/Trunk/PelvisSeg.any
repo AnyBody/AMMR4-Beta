@@ -165,7 +165,7 @@ AnySeg PelvisSeg = {
     sRel = ..SacrumSeg.Superior.Endplate.AnatomicalFrame.sRel;
     ARel = ...Data.AlignmentParameters.PelvicTilt.ScaledBeforeAlignment.AHipSacrumLine;
   };
-  
+
   AnyRefNode& ScalingNode = AnatomicalFrameTrunkScaling;
   AnyFunTransform3D& Scale = AnatomicalFrameTrunkScaling.Scale_Trunk_Pelvis;
   TrunkScaleWithInterfaceMorphing ScaleAbdominal(

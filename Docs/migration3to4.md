@@ -34,6 +34,17 @@ old behaviour.
 
 The trunk model in AMMR 4.0 is completly new, and many parts of the model structure has changed.
 
+Muscle and ligament attachment and via nodes on trunk segments are grouped under
+`Segments.<Segment>.Nodes`. Sided nodes are under `Nodes.Right` or `Nodes.Left`;
+for example, `Segments.PelvisSeg.MultifidusLumborumtL1ICNodeR` is now
+`Segments.PelvisSeg.Nodes.Right.MultifidusLumborumtL1ICNodeR`.
+Anatomical landmarks (including pelvis `Right.ASIS` and `Left.PSIS`), joint
+nodes, and general-purpose reference frames remain at their original paths.
+Muscle-specific nodes on abdominal helper segments (such as the buckle and
+layer segments) follow the same `Nodes` convention.
+Update references to moved nodes in application models; no old-path aliases
+are provided.
+
 ::: {warning}
 These postural changes will affect older applications. Especially, in models
 where trunk joint angles are driven directly and in models where a driver is applied directly on the pelvis segmental reference frame.

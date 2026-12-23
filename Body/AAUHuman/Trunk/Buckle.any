@@ -104,30 +104,6 @@ AnyFolder Buckle={
         AnyRefNode &ref4=.Node3;
         AnyRefNode &ref5=.Node1;
       };
-      AnyRefNode RectusAbdominis_1_R ={
-        sRel= .Scale({0.01,0.0,0.005});
-      };
-      AnyRefNode RectusAbdominis_2_R ={
-        sRel= .Scale({0.007,0,0.015});
-      };
-      AnyRefNode RectusAbdominis_3_R={
-        sRel= .Scale({0.004,0,0.03});
-      };
-      AnyRefNode RectusAbdominis_4_R ={
-        sRel= .Scale({0,0.0,0.045});
-      };
-      AnyRefNode RectusAbdominis_1_L ={
-        sRel= .Scale({0.01,0.0,-0.005});
-      };
-      AnyRefNode RectusAbdominis_2_L ={
-        sRel= .Scale({0.007,0,-0.015});
-      };
-      AnyRefNode RectusAbdominis_3_L={
-        sRel= .Scale({0.004,0,-0.03});
-      };
-      AnyRefNode RectusAbdominis_4_L ={
-        sRel= .Scale({0,0.0,-0.045});
-      };
       AnyVar h=0.07;
       AnyVar w=0.05;
       AnyRefNode SupportNodeRight={  //disc1 right
@@ -180,40 +156,46 @@ AnyFolder Buckle={
       AnyVar T1 =0.02;
       AnyVar T2=-0.04;
 
-      AnyRefNode Right = {
-        AnyRefNode ObliquusExternusNode_1 = {sRel= ..Scale({-0.0000, 0.09, 0.02});};
-        AnyRefNode ObliquusExternusNode_2 = {sRel= ..Scale({-0.0000, 0.04, 0.02});};
-        AnyRefNode ObliquusExternusNode_3 = {sRel= ..Scale({-0.0000, -0.01, 0.0225});};
-        AnyRefNode ObliquusExternusNode_4 = {sRel= ..Scale({-0.0000, -0.05,0.025});};
-        AnyRefNode ObliquusExternusNode_5 = {sRel= ..Scale({-0.0000, -0.08, 0.03});};
-        AnyRefNode ObliquusInternusNode_1 = {sRel= ..Scale({.0000, 0.09, 0.03});};
-        AnyRefNode ObliquusInternusNode_2 = {sRel= ..Scale({.0000, 0.04, 0.03});};
-        AnyRefNode ObliquusInternusNode_3 = {sRel= ..Scale({.0000, -0.01, 0.03});};
-        AnyRefNode ObliquusInternusNode_4 = {sRel= ..Scale({0.0000, -0.05, 0.025});};
-        AnyRefNode ObliquusInternusNode_5 = {sRel= ..Scale({0.0000, -0.08, 0.02});};
+      AnyRefNode Nodes = {
+        AnyRefNode Right = {
+          AnyRefNode RectusAbdominis_1_R = {sRel = ...Scale({0.01,0.0,0.005});};
+          AnyRefNode RectusAbdominis_2_R = {sRel = ...Scale({0.007,0,0.015});};
+          AnyRefNode RectusAbdominis_3_R = {sRel = ...Scale({0.004,0,0.03});};
+          AnyRefNode RectusAbdominis_4_R = {sRel = ...Scale({0,0.0,0.045});};
+          AnyRefNode ObliquusExternusNode_1 = {sRel= ...Scale({-0.0000, 0.09, 0.02});};
+          AnyRefNode ObliquusExternusNode_2 = {sRel= ...Scale({-0.0000, 0.04, 0.02});};
+          AnyRefNode ObliquusExternusNode_3 = {sRel= ...Scale({-0.0000, -0.01, 0.0225});};
+          AnyRefNode ObliquusExternusNode_4 = {sRel= ...Scale({-0.0000, -0.05,0.025});};
+          AnyRefNode ObliquusExternusNode_5 = {sRel= ...Scale({-0.0000, -0.08, 0.03});};
+          AnyRefNode ObliquusInternusNode_1 = {sRel= ...Scale({.0000, 0.09, 0.03});};
+          AnyRefNode ObliquusInternusNode_2 = {sRel= ...Scale({.0000, 0.04, 0.03});};
+          AnyRefNode ObliquusInternusNode_3 = {sRel= ...Scale({.0000, -0.01, 0.03});};
+          AnyRefNode ObliquusInternusNode_4 = {sRel= ...Scale({0.0000, -0.05, 0.025});};
+          AnyRefNode ObliquusInternusNode_5 = {sRel= ...Scale({0.0000, -0.08, 0.02});};
+          AnyRefNode RectusAbdominisCP_CO5NodeR = {sRel= ...Scale({-0.0000, 0.0, -0.02});};
+          AnyRefNode RectusAbdominisCP_CO6NodeR = {sRel= ...Scale({-0.0000, 0.0, -0.02});};
+          AnyRefNode RectusAbdominisCP_CO7NodeR = {sRel= ...Scale({-0.0000, 0.0, -0.02});};
+        };
+        AnyRefNode Left = {
+          AnyRefNode RectusAbdominis_1_L = {sRel = ...Scale({0.01,0.0,-0.005});};
+          AnyRefNode RectusAbdominis_2_L = {sRel = ...Scale({0.007,0,-0.015});};
+          AnyRefNode RectusAbdominis_3_L = {sRel = ...Scale({0.004,0,-0.03});};
+          AnyRefNode RectusAbdominis_4_L = {sRel = ...Scale({0,0.0,-0.045});};
+          AnyRefNode ObliquusExternusNode_1 = {sRel= ...Scale({-0.0000, 0.09, -0.02});};
+          AnyRefNode ObliquusExternusNode_2 = {sRel= ...Scale({-0.0000, 0.04, -0.02});};
+          AnyRefNode ObliquusExternusNode_3 = {sRel= ...Scale({-0.0000, -0.01, -0.0225});};
+          AnyRefNode ObliquusExternusNode_4 = {sRel= ...Scale({-0.0000, -0.05, -0.025});};
+          AnyRefNode ObliquusExternusNode_5 = {sRel= ...Scale({-0.0000, -0.08, -0.03});};
+          AnyRefNode ObliquusInternusNode_1 = {sRel= ...Scale({.0000, 0.09, -0.03});};
+          AnyRefNode ObliquusInternusNode_2 = {sRel= ...Scale({.0000, 0.04, -0.03});};
+          AnyRefNode ObliquusInternusNode_3 = {sRel= ...Scale({.0000, -0.01, -0.03});};
+          AnyRefNode ObliquusInternusNode_4 = {sRel= ...Scale({0.0000, -0.05, -0.025});};
+          AnyRefNode ObliquusInternusNode_5 = {sRel= ...Scale({0.0000, -0.08, -0.02});};
+          AnyRefNode RectusAbdominisCP_CO5NodeL = {sRel= ...Scale({-0.0000, 0.0, 0.02});};
+          AnyRefNode RectusAbdominisCP_CO6NodeL = {sRel= ...Scale({-0.0000, 0.0, 0.02});};
+          AnyRefNode RectusAbdominisCP_CO7NodeL = {sRel= ...Scale({-0.0000, 0.0, 0.02});};
+        };
       };
-      AnyRefNode Left = {
-        AnyRefNode ObliquusExternusNode_1 = {sRel= ..Scale({-0.0000, 0.09, -0.02});};
-        AnyRefNode ObliquusExternusNode_2 = {sRel= ..Scale({-0.0000, 0.04, -0.02});};
-        AnyRefNode ObliquusExternusNode_3 = {sRel= ..Scale({-0.0000, -0.01, -0.0225});};
-        AnyRefNode ObliquusExternusNode_4 = {sRel= ..Scale({-0.0000, -0.05, -0.025});};
-        AnyRefNode ObliquusExternusNode_5 = {sRel= ..Scale({-0.0000, -0.08, -0.03});};
-        AnyRefNode ObliquusInternusNode_1 = {sRel= ..Scale({.0000, 0.09, -0.03});};
-        AnyRefNode ObliquusInternusNode_2 = {sRel= ..Scale({.0000, 0.04, -0.03});};
-        AnyRefNode ObliquusInternusNode_3 = {sRel= ..Scale({.0000, -0.01, -0.03});};
-        AnyRefNode ObliquusInternusNode_4 = {sRel= ..Scale({0.0000, -0.05, -0.025});};
-        AnyRefNode ObliquusInternusNode_5 = {sRel= ..Scale({0.0000, -0.08, -0.02});};
-      };
-
-      //Rectus abdominis Left side
-      AnyRefNode RectusAbdominisCP_CO5NodeL ={        sRel= .Scale({-0.0000, 0.0, 0.02});      };
-      AnyRefNode RectusAbdominisCP_CO6NodeL={        sRel= .Scale({-0.0000, 0.0, 0.02});      };
-      AnyRefNode RectusAbdominisCP_CO7NodeL={        sRel= .Scale({-0.0000, 0.0, 0.02});      };
-
-      //Rectus abdominis Right side
-      AnyRefNode RectusAbdominisCP_CO5NodeR ={        sRel= .Scale({-0.0000, 0.0, -0.02});      };
-      AnyRefNode RectusAbdominisCP_CO6NodeR={        sRel= .Scale({-0.0000, 0.0, -0.02});      };
-      AnyRefNode RectusAbdominisCP_CO7NodeR={        sRel= .Scale({-0.0000, 0.0, -0.02});      };
 
       AnySurfEllipsoid elipsoid={
         AnyDrawParamSurf drw={Opacity=0.5;};

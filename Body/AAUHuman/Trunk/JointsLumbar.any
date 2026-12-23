@@ -153,6 +153,6 @@ AnyKinRotational PelvisThoraxRotMeasure = {
   //Rotational measure between throax and pelvis
 AnyKinRotational PelvisT12RotMeasure = {
   AnyRefFrame &Pelvis = ...Segments.PelvisSeg.PosturalFrame;
-  AnyRefFrame &Thorax = ...Segments.T12Seg.AnatomicalFrameTrunkScaling;  // TEMP. UNTIL THORACIC SPINE IS FIXED
+  AnyRefFrame &Thorax = ...Segments.T12Seg.PosturalFrame;
   Type = RotVector;
 };
