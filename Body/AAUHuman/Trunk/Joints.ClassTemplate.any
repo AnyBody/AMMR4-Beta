@@ -1,20 +1,38 @@
 #ifndef AAU_TRUNK_IVD_CLASS_TEMPLATES_ANY
 #define AAU_TRUNK_IVD_CLASS_TEMPLATES_ANY
 
-/// Class Template: Common definition of lumbar, thoracic, and cervical joints
-/// CAUDAL_SEG and CRANIAL_SEG are segment names without the Seg suffix; NONE
-/// omits that endpoint. Endpoints use the selected VERSION's Postural ICR.
-/// ROTATION_FRAME selects the ICR frame for the caudal-first rotAnatomical
-/// measure, not the joint endpoints (Anatomical by default, Postural for
-/// cervical joints; the measure retains its historical name). rotAnatomical
-/// uses Z-Y-X order: extension/flexion, axial rotation, lateral bending.
-/// The sagittal angle is negative for physical flexion in both lumbar and
-/// cervical joints.
-/// CRANIAL_NODE replaces the cranial ICR with a node directly on CRANIAL_SEG;
-/// C0-C1 uses it because the skull has no inferior ICR.
-/// RECALC controls ReactionForceRotated, which uses the caudal Anatomical ICR.
-/// REACTION_SEGMENT overrides its included segment (rigid C7-T1 uses Thorax).
-/// __CLASS__ selects the joint type; C0-C1 and C1-C2 are revolute.
+/*
+---
+group: Trunk
+topic: Joints
+descr: |
+  Joints and angle measures for the spine.
+---
+The human model includes these templates before Main:
+#include "<ANYBODY_PATH_BODY>/Trunk/Joints.ClassTemplate.any"
+*/
+
+// Select the three components of a spherical joint. These indices refer to
+// the joint coordinates, not to the Z-Y-X sequence of rotAnatomical.
+#class_template TrunkSphericalJointAngles(JOINT){
+  // TrunkSphericalJointAngles#JOINT
+  //   Path to the spherical joint relative to the angle folder.
+  AnyKinMeasureOrg &Jnt = JOINT;
+  AnyKinMeasureOrg Extension = {
+    AnyKinMeasure &jnt = .Jnt;
+    MeasureOrganizer = {2};
+  };
+  AnyKinMeasureOrg Rotation = {
+    AnyKinMeasure &jnt = .Jnt;
+    MeasureOrganizer = {1};
+  };
+  AnyKinMeasureOrg LateralBending = {
+    AnyKinMeasure &jnt = .Jnt;
+    MeasureOrganizer = {0};
+  };
+};
+
+// Connect the postural frames of two adjacent segments.
 #class_template TrunkIVJoint(
   CAUDAL_SEG = NONE,
   CRANIAL_SEG = NONE,
@@ -25,6 +43,23 @@
   REACTION_SEGMENT = NONE,
   __CLASS__ = AnySphericalJoint
 ){
+  // TrunkIVJoint#CAUDAL_SEG
+  //   Lower segment name without the Seg suffix. NONE omits this endpoint.
+  // TrunkIVJoint#CRANIAL_SEG
+  //   Upper segment name without the Seg suffix. NONE omits this endpoint.
+  // TrunkIVJoint#CRANIAL_NODE
+  //   Node on the upper segment instead of its inferior joint center.
+  //   Use C0C1JntNode for the skull.
+  // TrunkIVJoint#VERSION
+  //   Joint center model for both endpoints.
+  // TrunkIVJoint#ROTATION_FRAME
+  //   Use Postural for cervical rotations and Anatomical for other rotations.
+  // TrunkIVJoint#RECALC
+  //   Use 1 to measure the reaction in the caudal anatomical frame.
+  // TrunkIVJoint#REACTION_SEGMENT
+  //   Segment that receives the reaction. Use Thorax for rigid C7-T1.
+  // TrunkIVJoint#__CLASS__
+  //   Use AnyRevoluteJoint for C0-C1 and C1-C2.
   #if CAUDAL_SEG != NONE
     AnyRefNode &CaudalNode = ...Segments.CAUDAL_SEG##Seg.Superior.ICR.VERSION.Postural;
   #endif
@@ -37,6 +72,8 @@
   #endif
 
   #if CAUDAL_SEG != NONE & CRANIAL_SEG != NONE
+    /// Rotation from the caudal frame to the cranial frame in Z-Y-X order.
+    /// Physical flexion gives a negative sagittal angle.
     AnyKinRotational rotAnatomical = {
       AnyRefNode &CaudalNode = ....Segments.CAUDAL_SEG##Seg.Superior.ICR.VERSION.ROTATION_FRAME;
       #if CRANIAL_NODE == NONE

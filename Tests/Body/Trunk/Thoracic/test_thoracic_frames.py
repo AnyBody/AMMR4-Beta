@@ -6,6 +6,46 @@ import numpy as np
 import pytest
 
 
+def test_spine_angle_components():
+    model = Path(__file__).with_name("test_thorax_cavity_load.any")
+    body = "Main.HumanModel.BodyModel."
+    joints = {"Lumbar": "L4L5", "Thorax": "T6T7", "Cervical": "C6C7"}
+    components = ("LateralBending", "Rotation", "Extension")
+    commands = [
+        mc.Load(model, defs={
+            "TEST_NAME": '"test_spine_angle_components"',
+            "BM_TRUNK_THORACIC_MODEL": "1",
+            "BM_TRUNK_CAVITY_MODEL": "1",
+            "BM_TRUNK_MUSCLES": "1",
+            "BM_ARM_LEFT": "0",
+            "BM_ARM_RIGHT": "0",
+            "BM_LEG_MODEL": "0",
+        }),
+    ]
+    for region in ("Neck", "PelvisThorax"):
+        posture = "Main.HumanModel.Mannequin.Posture." + region
+        commands.extend([
+            mc.SetValue(posture + "Flexion", 12),
+            mc.SetValue(posture + "Rotation", 7),
+            mc.SetValue(posture + "LateralBending", -4),
+        ])
+    commands.append(mc.OperationRun("Main.Study.Kinematics"))
+    for region, joint in joints.items():
+        commands.append(mc.Dump(f"{body}Trunk.Joints.{region}.{joint}.Pos"))
+        for component in components:
+            commands.append(mc.Dump(f"{body}Interface.Trunk.IntervertebralAngles.{joint}.{component}.Pos"))
+
+    result = AnyPyProcess(
+        num_processes=1, anybodycon_path=pytest.anytest.ams_path
+    ).start_macro([commands])[0]
+    assert "ERROR" not in result, result.get("ERROR")
+    for region, joint in joints.items():
+        angles = f"{body}Interface.Trunk.IntervertebralAngles.{joint}."
+        actual = [result[angles + component + ".Pos"][0] for component in components]
+        expected = result[f"{body}Trunk.Joints.{region}.{joint}.Pos"]
+        np.testing.assert_allclose(actual, expected, err_msg=joint)
+
+
 def test_thoracic_postural_frames():
     model = Path(__file__).with_name("test_trunk_load_pos.any")
     trunk = "Main.HumanModel.BodyModel.Trunk.Segments."
@@ -71,6 +111,8 @@ def test_thoracic_icr_and_kyphosis(thoracic_model):
     superior = trunk + "Segments.T1Seg.Superior.Endplate.AnatomicalFrame.ARel"
     pearcy_bogduk = trunk + "Segments.L3Seg.Superior.ICR.PearcyBogduk.Postural.sRel"
     de_zee = trunk + "Segments.L3Seg.Superior.ICR.deZee.Postural.sRel"
+    endplate = trunk + "Segments.L3Seg.Superior.Endplate."
+    matching_icr = trunk + "Segments.L2Seg.Inferior.ICR."
     interface_node = trunk + "InterfaceFolder.AngularVelocityMeasures.T11T12JntMus.T12Node.sRel"
     caudal_node = trunk + "Joints.Thorax.T11T12.CaudalNode.sRel"
     definitions = {
@@ -83,6 +125,9 @@ def test_thoracic_icr_and_kyphosis(thoracic_model):
     default_commands = [
         mc.Load(model, defs=definitions), mc.Dump(alignment + "ScaledBeforeAlignment.Value"),
         mc.Dump(inferior), mc.Dump(superior), mc.Dump(pearcy_bogduk), mc.Dump(de_zee),
+        mc.Dump(endplate + "AnteriorNode.sRel"), mc.Dump(endplate + "PosteriorNode.sRel"),
+        mc.Dump(matching_icr + "PearcyBogduk.Postural.sRel"),
+        mc.Dump(matching_icr + "deZee.Postural.sRel"),
     ]
     if thoracic_model != 0:
         default_commands.extend([mc.Dump(interface_node), mc.Dump(caudal_node)])
@@ -105,6 +150,11 @@ def test_thoracic_icr_and_kyphosis(thoracic_model):
     assert np.asarray(default[inferior]).shape == (3, 3)
     assert np.asarray(default[pearcy_bogduk]).shape == (3,)
     assert not np.allclose(default[pearcy_bogduk], default[de_zee])
+    anterior = default[endplate + "AnteriorNode.sRel"]
+    posterior = default[endplate + "PosteriorNode.sRel"]
+    np.testing.assert_allclose(default[pearcy_bogduk], anterior + 0.6 * (posterior - anterior))
+    for study, center in (("PearcyBogduk", pearcy_bogduk), ("deZee", de_zee)):
+        np.testing.assert_allclose(default[matching_icr + study + ".Postural.sRel"], default[center])
     if thoracic_model != 0:
         assert np.allclose(default[interface_node], default[caudal_node])
     assert np.allclose(default[superior], aligned[superior])
