@@ -30,6 +30,9 @@ AMMR3. The bodymodel folder structure have been unified across each bodypart for
 
 #### Spine angles
 
+- The thoracic rhythm now uses positive flexion by default. The motion is unchanged.
+  To keep the old driver name and custom extension coefficients, set
+  `BM_COMPATIBILITY_BODYMODEL_STRUCTURE` to `ON`.
 - Use `Interface.Trunk.IntervertebralAngles.<Joint>.Flexion` for forward
   bending. It is the negative of the existing `Extension` measure.
   C1-C2 has axial rotation only.

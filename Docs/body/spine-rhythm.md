@@ -109,7 +109,7 @@ Main.HumanModel.BodyModel.Trunk.Joints.Thorax =
 {
     LateralBendingRhythmDriver = { };
     AxialRotationRhythmDriver = { };
-    FlexionExtensionRhythmDriver = { };
+    FlexionRhythmDriver = { };
     LumbarThroacicExtensionLinkDriver = { };
     LumbarThroacicLatBendingLinkDriver = { };
     LumbarThroacicRotationLinkDriver = { };
@@ -123,6 +123,14 @@ Main.HumanModel.BodyModel.Trunk.Joints.Lumbar =
 };
 
 ```
+
+By default, the thoracic `FlexionRhythmDriver` uses the flexion angles from T11-T12
+to T1-T2, in that order. Use `RhythmCoefficients` for positive flexion
+and `RhythmCoefficientsNegative` for extension.
+
+If `BM_COMPATIBILITY_BODYMODEL_STRUCTURE` is `ON`, the model uses
+`ExtensionRhythmDriver` instead. In this mode, `RhythmCoefficients` applies
+to extension and `RhythmCoefficientsNegative` applies to flexion.
 
 Here is an example of how to overwrite the `RhythmCoefficients` in the
 `LateralBendingRhythmDriver` of the thoracic spine:

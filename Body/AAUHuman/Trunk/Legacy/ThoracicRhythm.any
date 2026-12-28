@@ -1,0 +1,8 @@
+#if BM_COMPATIBILITY_BODYMODEL_STRUCTURE == ON
+#define RHYTHM_ANGLE Extension
+RhythmDriverBiLinear ExtensionRhythmDriver(NDIM=11, RELATIVE_TO_DOF=10, _REDEFINE_VARIABLES=On) = {
+  AnyFloat RhythmCoefficients ??= DefaultExtension;
+  AnyFloat RhythmCoefficientsNegative ??= DefaultFlexion;
+};
+AnyKinEq &SagittalRhythmDriver = ExtensionRhythmDriver;
+#endif

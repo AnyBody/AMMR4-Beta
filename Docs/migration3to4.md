@@ -34,6 +34,19 @@ old behaviour.
 
 The trunk model in AMMR 4.0 is completly new, and many parts of the model structure has changed.
 
+For the flexible thorax, `BM_COMPATIBILITY_BODYMODEL_STRUCTURE` selects
+one sagittal rhythm driver when the thoracic rhythm is on:
+
+- `OFF` (default): Use `Trunk.Joints.Thorax.FlexionRhythmDriver`.
+  To migrate custom extension-based coefficients, exchange the values of
+  `RhythmCoefficients` and `RhythmCoefficientsNegative`. Keep the order of
+  the joints in each vector.
+- `ON`: Use `Trunk.Joints.Thorax.ExtensionRhythmDriver`. Keep the original
+  coefficient sets. The input is positive for extension.
+
+Use `Trunk.Joints.Thorax.SagittalRhythmDriver` to set weights or reactions
+in both modes. This reference points to the active driver.
+
 Muscle and ligament attachment and via nodes on trunk segments are grouped under
 `Segments.<Segment>.Nodes`. Sided nodes are under `Nodes.Right` or `Nodes.Left`;
 for example, `Segments.PelvisSeg.MultifidusLumborumtL1ICNodeR` is now

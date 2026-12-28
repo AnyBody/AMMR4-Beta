@@ -36,7 +36,12 @@ def test_spine_angle_components():
             mc.SetValue(posture + "Rotation", 7),
             mc.SetValue(posture + "LateralBending", -4),
         ])
-    measurements = [mc.OperationRun("Main.Study.Kinematics")]
+    thorax = body + "Trunk.Joints.Thorax."
+    rhythm_input = thorax + "FlexionRhythmDriver.Measures.Input.Pos"
+    measurements = [
+        mc.OperationRun("Main.Study.Kinematics"),
+        mc.Dump(rhythm_input),
+    ]
     for path, components in joints.items():
         joint = path.split(".")[1]
         measurements.append(mc.Dump(f"{body}Trunk.Joints.{path}.Pos"))
@@ -57,6 +62,10 @@ def test_spine_angle_components():
     ).start_macro(macros)
     for result in results:
         assert "ERROR" not in result, result.get("ERROR")
+        np.testing.assert_allclose(
+            result[rhythm_input][[5, 10]],
+            [result[angles + joint + ".Flexion.Pos"][0] for joint in ("T6T7", "T1T2")],
+        )
     for path, components in joints.items():
         joint = path.split(".")[1]
         prefix = f"{angles}{joint}."

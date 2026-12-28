@@ -40,9 +40,7 @@ AnyFolder Segments = {
     #include "RibCageNodes.any"
   #endif
   AnyFolder &TrunkFrame = PelvisSeg.AnatomicalFrameTrunkScaling;
-  #if BM_COMPATIBILITY_BODYMODEL_STRUCTURE == ON
-    #include "Legacy/SegmentNodes.any"
-  #endif
+  #include "Legacy/SegmentNodes.any"
 };
 
 // nodes for muscle attachments
