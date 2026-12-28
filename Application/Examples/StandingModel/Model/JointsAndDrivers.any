@@ -1,16 +1,3 @@
-
-// Zero joint angles retain the configured postural alignment, not anatomical zero.
-AnyKinEq LumbarJointDriver = {
-  AnyJoint &SacrumPelvis = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.SacrumPelvis;
-  AnyJoint &L5Sacrum = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.L5Sacrum;
-  AnyJoint &L4L5 = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.L4L5;
-  AnyJoint &L3L4 = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.L3L4;
-  AnyJoint &L2L3 = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.L2L3;
-  AnyJoint &L1L2 = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.L1L2;
-  AnyJoint &T12L1 = Main.HumanModel.BodyModel.Trunk.Joints.Lumbar.T12L1;
-  Reaction.Type = repmat(nDim, Off);
-};
-
 // Center of Mass drivers can be excluded
 // by setting #define EXCLUDE_COM_BALANCE_DRIVERS
 #ifndef EXCLUDE_COM_BALANCE_DRIVERS
