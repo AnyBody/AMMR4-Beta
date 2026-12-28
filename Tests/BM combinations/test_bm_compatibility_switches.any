@@ -5,7 +5,6 @@
 //]
 
 #include "libdef.any"
-
 #ifndef TEST_NAME
 // #define BM_COMPATIBILITY_24_TRUNK_SELECTED_OUTPUTS_JRF ON
  #define BM_COMPATIBILITY_MUSCLE_STRUCTURE OFF
@@ -18,12 +17,12 @@ Main = {
 
   AnyOperationDummy RunApplication = {};
 
-  AnyObjectPtr trunk_24_compatibility = ObjSearch("Main.HumanModel.BodyModel.SelectedOutput.Trunk.JointReactionForce.C1C2FlexionExtensionMoment");
+  AnyObjectPtr trunk_24_compatibility = ObjSearch("Main.HumanModel.BodyModel.SelectedOutput.Trunk.JointReactionForce.C2C1FlexionExtensionMoment");
 
   #if BM_COMPATIBILITY_24_TRUNK_SELECTED_OUTPUTS_JRF
-    AnyInt ShouldNotExist = assert(eqfun(NumElemOf(trunk_24_compatibility),1));
+    AnyInt ShouldExist = assert(eqfun(NumElemOf(trunk_24_compatibility),1));
   #else
-    AnyInt ShouldExist = assert(eqfun(NumElemOf(trunk_24_compatibility),0));
+    AnyInt ShouldNotExist = assert(eqfun(NumElemOf(trunk_24_compatibility),0));
   #endif
 
 
