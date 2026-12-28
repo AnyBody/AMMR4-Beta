@@ -234,8 +234,8 @@ AnyFolder ArmCal4 ={
 
   AnyString MusPrefix = CompleteNameOf(&.SideHumanFolderRef.ShoulderArm.Muscles);
 
-  AnyObjectPtrArray supraspinatusMuscles = ObjSearch(MusPrefix+".*.supraspinatus*", "AnyMuscle");
-  AnyObjectPtrArray infraspinatusMuscles = ObjSearch(MusPrefix+".*.infraspinatus*", "AnyMuscle");
+  AnyObjectPtrArray SupraspinatusMuscles = ObjSearch(MusPrefix+".*.Supraspinatus*", "AnyMuscle");
+  AnyObjectPtrArray InfraspinatusMuscles = ObjSearch(MusPrefix+".*.Infraspinatus*", "AnyMuscle");
   AnyObjectPtrArray TricepsMuscles = ObjSearch(MusPrefix+".*.Triceps*", "AnyMuscle");
 
 };
@@ -246,8 +246,8 @@ AnyBodyCalibrationStudy ArmCalibrationStudy4 = {
   AnyFolder &ref=.ArmCal4;
   nStep = 1;
   MuscleArr = arrcat(
-  ref.supraspinatusMuscles,
-  ref.infraspinatusMuscles,
+  ref.SupraspinatusMuscles,
+  ref.InfraspinatusMuscles,
   ref.TricepsMuscles
   );
   Kinematics.KinematicTol = 1e-07;

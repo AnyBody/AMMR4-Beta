@@ -178,8 +178,8 @@ AnyFolder LegCalHip =
   AnyFloat  IliacusRmin = repmat(NumElemOf(IliacusMuscles), ..RMin);
   AnyFloat  IliacusRmax = repmat(NumElemOf(IliacusMuscles), ..RMax);
 
-  // Psoas muscles are created in the trunk folder, and search function is not returning pointers
-  AnyObjectPtrArray PsoasMajorMuscles = ObjSearch(CompleteNameOf(&.SidePsoasRef)+".PM*", "AnyMuscle");
+  // Psoas muscles are created in the trunk folder
+  AnyObjectPtrArray PsoasMajorMuscles = ObjSearch(CompleteNameOf(&.SidePsoasRef)+".PsoasMajor*", "AnyMuscle");
   AnyFloat  PsoasMajorRmin = repmat(NumElemOf(PsoasMajorMuscles), ..RMin);
   AnyFloat  PsoasMajorRmax = repmat(NumElemOf(PsoasMajorMuscles), ..RMax);
 

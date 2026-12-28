@@ -48,7 +48,7 @@ Main =
     // the test is excluded for leg model and calibration combinations that do not make sense / are unimplemented
     #if BM_LEG_MODEL != _LEG_MODEL_LEG_ & BM_CALIBRATION_TYPE != 3
       AnyObjectPtrArray muscles_from_cal_studies = unique(flattenptr(ObjSearchRecursive(&Main.HumanModel.Calibration, "MuscleArr")));
-      AnyObjectPtrArray muscles_leg = unique(flattenptr(ObjSearchRecursive(&Main.HumanModel.BodyModel.Right.Leg.Mus, "*", "AnyMuscle")));
+      AnyObjectPtrArray muscles_leg = unique(flattenptr(ObjSearchRecursive(&Main.HumanModel.BodyModel.Right.Leg.Muscles, "*", "AnyMuscle")));
       AnyObjectPtrArray muscles_trunk = unique(flattenptr(ObjSearchRecursive(&Main.HumanModel.BodyModel.Trunk.Muscles.Right, "*", "AnyMuscle")));
       AnyObjectPtrArray muscles_from_model = arrcat(muscles_leg, muscles_trunk);
     

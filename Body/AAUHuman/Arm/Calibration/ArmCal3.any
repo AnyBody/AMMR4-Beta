@@ -244,11 +244,11 @@ AnyFolder ArmCal3 ={
 
   AnyString MusPrefix = CompleteNameOf(&.SideHumanFolderRef.ShoulderArm.Muscles);
 
-  AnyObjectPtrArray biceps_brachiiMuscles = ObjSearch(MusPrefix+".*.biceps_brachii*", "AnyMuscle");
-  AnyObjectPtrArray pectoralis_major_clavicularMuscles = ObjSearch(MusPrefix+".*.pectoralis_major_clavicular*", "AnyMuscle");
-  AnyObjectPtrArray pectoralis_major_thoracicMuscles = ObjSearch(MusPrefix+".*.pectoralis_major_thoracic*", "AnyMuscle");
-  AnyObjectPtrArray teres_majorMuscles = ObjSearch(MusPrefix+".*.teres_major*", "AnyMuscle");
-  AnyObjectPtrArray teres_minorMuscles = ObjSearch(MusPrefix+".*.teres_minor*", "AnyMuscle");
+  AnyObjectPtrArray BicepsBrachiiMuscles = ObjSearch(MusPrefix+".*.BicepsBrachii*", "AnyMuscle");
+  AnyObjectPtrArray PectoralisMajorClavicularMuscles = ObjSearch(MusPrefix+".*.PectoralisMajorClavicular*", "AnyMuscle");
+  AnyObjectPtrArray PectoralisMajorSternocostalMuscles = ObjSearch(MusPrefix+".*.PectoralisMajorSternocostal*", "AnyMuscle");
+  AnyObjectPtrArray TeresMajorMuscles = ObjSearch(MusPrefix+".*.TeresMajor*", "AnyMuscle");
+  AnyObjectPtrArray TeresMinorMuscles = ObjSearch(MusPrefix+".*.TeresMinor*", "AnyMuscle");
 
 };
 
@@ -257,11 +257,11 @@ AnyBodyCalibrationStudy ArmCalibrationStudy3 = {
   AnyFolder &ref=.ArmCal3;
   nStep = 1;
   MuscleArr = arrcat(
-  ref.biceps_brachiiMuscles,
-  ref.pectoralis_major_clavicularMuscles,
-  ref.pectoralis_major_thoracicMuscles,
-  ref.teres_majorMuscles,
-  ref.teres_minorMuscles
+  ref.BicepsBrachiiMuscles,
+  ref.PectoralisMajorClavicularMuscles,
+  ref.PectoralisMajorSternocostalMuscles,
+  ref.TeresMajorMuscles,
+  ref.TeresMinorMuscles
   );
   Kinematics.KinematicTol = 1e-07;
   Kinematics.SmallStepAssumptionOnOff = Off;
