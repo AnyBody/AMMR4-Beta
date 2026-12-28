@@ -2268,7 +2268,7 @@ MuscleGroup TricepsBrachiiLongum = {
     AnyRefNode &Via = ...Segments.Humerus.Via_TricepsBrachiiLongum1;
     AnyRefNode &Ins = ...Segments.Ulna.I_TricepsBrachiiLongum1;
     viewMuscle = {#include "../DrawSettings/MusDrawSettings.any"};
-    SPLine.StringSurfaceMap = {{On,Off},{Off,On}};
+    SPLine.StringSurfaceMap = {{Off,On},{On,Off}};
     SPLine.StringMesh = {70,70};
 
     AnySurfCylinder &Surf1 = ...Segments.Ulna.oleacranon.oleacranon;
@@ -2292,7 +2292,7 @@ MuscleGroup TricepsBrachiiLongum = {
     AnyRefNode &Via = ...Segments.Humerus.Via_TricepsBrachiiLongum2;
     AnyRefNode &Ins = ...Segments.Ulna.I_TricepsBrachiiLongum2;
     viewMuscle = {#include "../DrawSettings/MusDrawSettings.any"};
-    SPLine.StringSurfaceMap = {{On,Off},{Off,On}};
+    SPLine.StringSurfaceMap = {{Off,On},{On,Off}};
     SPLine.StringMesh = {70,70};
 
     AnySurfCylinder &Surf1 = ...Segments.Ulna.oleacranon.oleacranon;

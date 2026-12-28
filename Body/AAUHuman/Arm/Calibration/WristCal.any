@@ -296,50 +296,6 @@ AnyString MusPrefix = CompleteNameOf(&.SideHumanFolderRef.ShoulderArm.Muscles);
   AnyFloat  PalmarisLongusRmin = repmat(NumElemOf(PalmarisLongusMuscles), ..RMin);
   AnyFloat  PalmarisLongusRmax = repmat(NumElemOf(PalmarisLongusMuscles), ..RMax);
 
-  AnyObjectPtrArray BicepsBrachiiBreveMuscles = ObjSearch(MusPrefix+".*.BicepsBrachiiBreve", "AnyMuscle");
-  AnyFloat  BicepsBrachiiBreveRmin = repmat(NumElemOf(BicepsBrachiiBreveMuscles), ..RMin);
-  AnyFloat  BicepsBrachiiBreveRmax = repmat(NumElemOf(BicepsBrachiiBreveMuscles), ..RMax);
-
-  AnyObjectPtrArray BicepsBrachiiLongumMuscles = ObjSearch(MusPrefix+".*.BicepsBrachiiLongum", "AnyMuscle");
-  AnyFloat  BicepsBrachiiLongumRmin = repmat(NumElemOf(BicepsBrachiiLongumMuscles), ..RMin);
-  AnyFloat  BicepsBrachiiLongumRmax = repmat(NumElemOf(BicepsBrachiiLongumMuscles), ..RMax);
-
-  AnyObjectPtrArray BrachialisMuscles = ObjSearch(MusPrefix+".*.Brachialis*", "AnyMuscle");
-  AnyFloat  BrachialisRmin = repmat(NumElemOf(BrachialisMuscles), ..RMin);
-  AnyFloat  BrachialisRmax = repmat(NumElemOf(BrachialisMuscles), ..RMax);
-
-  AnyObjectPtrArray TricepsMuscles = ObjSearch(MusPrefix+".*.Triceps*", "AnyMuscle");
-  AnyFloat  TricepsRmin = repmat(NumElemOf(TricepsMuscles), ..RMin);
-  AnyFloat  TricepsRmax = repmat(NumElemOf(TricepsMuscles), ..RMax);
-
-  AnyObjectPtrArray BrachioradialisMuscles = ObjSearch(MusPrefix+".*.Brachioradialis*", "AnyMuscle");
-  AnyFloat  BrachioradialisRmin = repmat(NumElemOf(BrachioradialisMuscles), ..RMin);
-  AnyFloat  BrachioradialisRmax = repmat(NumElemOf(BrachioradialisMuscles), ..RMax);
-
-  AnyObjectPtrArray AnconeusMuscles = ObjSearch(MusPrefix+".*.Anconeus*", "AnyMuscle");
-  AnyFloat  AnconeusRmin = repmat(NumElemOf(AnconeusMuscles), ..RMin);
-  AnyFloat  AnconeusRmax = repmat(NumElemOf(AnconeusMuscles), ..RMax);
-
-  AnyObjectPtrArray PronatorTeresHumeralMuscles = ObjSearch(MusPrefix+".*.PronatorTeresHumeral*", "AnyMuscle");
-  AnyFloat  PronatorTeresHumeralRmin = repmat(NumElemOf(PronatorTeresHumeralMuscles), ..RMin);
-  AnyFloat  PronatorTeresHumeralRmax = repmat(NumElemOf(PronatorTeresHumeralMuscles), ..RMax);
-
-  AnyObjectPtrArray PronatorTeresUlnareMuscles = ObjSearch(MusPrefix+".*.PronatorTeresUlnare", "AnyMuscle");
-  AnyFloat  PronatorTeresUlnareRmin = repmat(NumElemOf(PronatorTeresUlnareMuscles), ..RMin);
-  AnyFloat  PronatorTeresUlnareRmax = repmat(NumElemOf(PronatorTeresUlnareMuscles), ..RMax);
-
-  AnyObjectPtrArray SupinatorHumerusMuscles = ObjSearch(MusPrefix+".*.SupinatorHumerus*", "AnyMuscle");
-  AnyFloat  SupinatorHumerusRmin = repmat(NumElemOf(SupinatorHumerusMuscles), ..RMin);
-  AnyFloat  SupinatorHumerusRmax = repmat(NumElemOf(SupinatorHumerusMuscles), ..RMax);
-
-  AnyObjectPtrArray SupinatorUlnareMuscles = ObjSearch(MusPrefix+".*.SupinatorUlnare*", "AnyMuscle");
-  AnyFloat  SupinatorUlnareRmin = repmat(NumElemOf(SupinatorUlnareMuscles), ..RMin);
-  AnyFloat  SupinatorUlnareRmax = repmat(NumElemOf(SupinatorUlnareMuscles), ..RMax);
-
-  AnyObjectPtrArray PronatorQuadratusMuscles = ObjSearch(MusPrefix+".*.PronatorQuadratus*", "AnyMuscle");
-  AnyFloat  PronatorQuadratusRmin = repmat(NumElemOf(PronatorQuadratusMuscles), ..RMin);
-  AnyFloat  PronatorQuadratusRmax = repmat(NumElemOf(PronatorQuadratusMuscles), ..RMax);
-
 };
 
 // The study: Operations to be performed on the model
@@ -351,7 +307,7 @@ AnyBodyCalibrationStudy ArmCalibrationStudyWrist = {
   Kinematics.PosAnalysisOnlyOnOff = On;
   InitialConditions.PosAnalysisOnlyOnOff = On;
 
-  MuscleArr = arrcat(arrcat(arrcat(
+  MuscleArr = arrcat(arrcat(
       ref.AbductorPollicisLongusMuscles,
       ref.ExtensorCarpiRadialisMuscles,
       ref.ExtensorCarpiUlnarisMuscles,
@@ -364,20 +320,9 @@ AnyBodyCalibrationStudy ArmCalibrationStudyWrist = {
       ref.FlexorDigitorumProfundusMuscles,
       ref.FlexorDigitorumSuperficialisMuscles,
       ref.FlexorPollicisLongusMuscles,
-      ref.PalmarisLongusMuscles,
-      ref.BicepsBrachiiBreveMuscles,
-      ref.BicepsBrachiiLongumMuscles,
-      ref.BrachialisMuscles,
-      ref.TricepsMuscles,
-      ref.BrachioradialisMuscles),
-      ref.AnconeusMuscles,
-      ref.PronatorTeresHumeralMuscles,
-      ref.PronatorTeresUlnareMuscles,
-      ref.SupinatorHumerusMuscles,
-      ref.SupinatorUlnareMuscles,
-      ref.PronatorQuadratusMuscles
+      ref.PalmarisLongusMuscles
   );
-  RminMuscleFiber = arrcat(arrcat(arrcat(
+  RminMuscleFiber = arrcat(arrcat(
       ref.AbductorPollicisLongusRmin,
       ref.ExtensorCarpiRadialisRmin,
       ref.ExtensorCarpiUlnarisRmin,
@@ -390,20 +335,9 @@ AnyBodyCalibrationStudy ArmCalibrationStudyWrist = {
       ref.FlexorDigitorumProfundusRmin,
       ref.FlexorDigitorumSuperficialisRmin,
       ref.FlexorPollicisLongusRmin,
-      ref.PalmarisLongusRmin,
-      ref.BicepsBrachiiBreveRmin,
-      ref.BicepsBrachiiLongumRmin,
-      ref.BrachialisRmin,
-      ref.TricepsRmin,
-      ref.BrachioradialisRmin),
-      ref.AnconeusRmin,
-      ref.PronatorTeresHumeralRmin,
-      ref.PronatorTeresUlnareRmin,
-      ref.SupinatorHumerusRmin,
-      ref.SupinatorUlnareRmin,
-      ref.PronatorQuadratusRmin
+      ref.PalmarisLongusRmin
   );
-  RmaxMuscleFiber = arrcat(arrcat(arrcat(
+  RmaxMuscleFiber = arrcat(arrcat(
       ref.AbductorPollicisLongusRmax,
       ref.ExtensorCarpiRadialisRmax,
       ref.ExtensorCarpiUlnarisRmax,
@@ -416,19 +350,7 @@ AnyBodyCalibrationStudy ArmCalibrationStudyWrist = {
       ref.FlexorDigitorumProfundusRmax,
       ref.FlexorDigitorumSuperficialisRmax,
       ref.FlexorPollicisLongusRmax,
-      ref.PalmarisLongusRmax,
-      ref.BicepsBrachiiBreveRmax,
-      ref.BicepsBrachiiLongumRmax,
-      ref.BrachialisRmax,
-      ref.TricepsRmax,
-      ref.BrachioradialisRmax),
-      ref.AnconeusRmax,
-      ref.PronatorTeresHumeralRmax,
-      ref.PronatorTeresUlnareRmax,
-      ref.SupinatorHumerusRmax,
-      ref.SupinatorUlnareRmax,
-      ref.PronatorQuadratusRmax
-
+      ref.PalmarisLongusRmax
   );
 
 

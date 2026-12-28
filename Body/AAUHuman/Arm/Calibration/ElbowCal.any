@@ -256,49 +256,54 @@ AnyFolder ElbowCal ={
 
   AnyString MusPrefix = CompleteNameOf(&.SideHumanFolderRef.ShoulderArm.Muscles);
 
+  // Use physiological fiber-length operating range [0.6, 1.2] (matching RValues.RMinDefault/RMaxDefault)
+  // rather than [0.5, 1.0], so elbow flexors peak near mid-flexion (~75-90 deg) instead of full extension (0 deg).
+  AnyFloat RMin = DesignVar(0.6);
+  AnyFloat RMax = DesignVar(1.2);
+
   AnyObjectPtrArray BicepsBrachiiBreveMuscles = ObjSearch(MusPrefix+".*.BicepsBrachiiBreve", "AnyMuscle");
-  AnyFloat  BicepsBrachiiBreveRmin = repmat(NumElemOf(BicepsBrachiiBreveMuscles), ..RMin);
-  AnyFloat  BicepsBrachiiBreveRmax = repmat(NumElemOf(BicepsBrachiiBreveMuscles), ..RMax);
+  AnyFloat  BicepsBrachiiBreveRmin = repmat(NumElemOf(BicepsBrachiiBreveMuscles), RMin);
+  AnyFloat  BicepsBrachiiBreveRmax = repmat(NumElemOf(BicepsBrachiiBreveMuscles), RMax);
 
   AnyObjectPtrArray BicepsBrachiiLongumMuscles = ObjSearch(MusPrefix+".*.BicepsBrachiiLongum", "AnyMuscle");
-  AnyFloat  BicepsBrachiiLongumRmin = repmat(NumElemOf(BicepsBrachiiLongumMuscles), ..RMin);
-  AnyFloat  BicepsBrachiiLongumRmax = repmat(NumElemOf(BicepsBrachiiLongumMuscles), ..RMax);
+  AnyFloat  BicepsBrachiiLongumRmin = repmat(NumElemOf(BicepsBrachiiLongumMuscles), RMin);
+  AnyFloat  BicepsBrachiiLongumRmax = repmat(NumElemOf(BicepsBrachiiLongumMuscles), RMax);
 
   AnyObjectPtrArray BrachialisMuscles = ObjSearch(MusPrefix+".*.Brachialis*", "AnyMuscle");
-  AnyFloat  BrachialisRmin = repmat(NumElemOf(BrachialisMuscles), ..RMin);
-  AnyFloat  BrachialisRmax = repmat(NumElemOf(BrachialisMuscles), ..RMax);
+  AnyFloat  BrachialisRmin = repmat(NumElemOf(BrachialisMuscles), RMin);
+  AnyFloat  BrachialisRmax = repmat(NumElemOf(BrachialisMuscles), RMax);
 
   AnyObjectPtrArray TricepsMuscles = ObjSearch(MusPrefix+".*.Triceps*", "AnyMuscle");
-  AnyFloat  TricepsRmin = repmat(NumElemOf(TricepsMuscles), ..RMin);
-  AnyFloat  TricepsRmax = repmat(NumElemOf(TricepsMuscles), ..RMax);
+  AnyFloat  TricepsRmin = repmat(NumElemOf(TricepsMuscles), RMin);
+  AnyFloat  TricepsRmax = repmat(NumElemOf(TricepsMuscles), RMax);
 
   AnyObjectPtrArray BrachioradialisMuscles = ObjSearch(MusPrefix+".*.Brachioradialis*", "AnyMuscle");
-  AnyFloat  BrachioradialisRmin = repmat(NumElemOf(BrachioradialisMuscles), ..RMin);
-  AnyFloat  BrachioradialisRmax = repmat(NumElemOf(BrachioradialisMuscles), ..RMax);
+  AnyFloat  BrachioradialisRmin = repmat(NumElemOf(BrachioradialisMuscles), RMin);
+  AnyFloat  BrachioradialisRmax = repmat(NumElemOf(BrachioradialisMuscles), RMax);
 
   AnyObjectPtrArray AnconeusMuscles = ObjSearch(MusPrefix+".*.Anconeus*", "AnyMuscle");
-  AnyFloat  AnconeusRmin = repmat(NumElemOf(AnconeusMuscles), ..RMin);
-  AnyFloat  AnconeusRmax = repmat(NumElemOf(AnconeusMuscles), ..RMax);
+  AnyFloat  AnconeusRmin = repmat(NumElemOf(AnconeusMuscles), RMin);
+  AnyFloat  AnconeusRmax = repmat(NumElemOf(AnconeusMuscles), RMax);
 
   AnyObjectPtrArray PronatorTeresHumeralMuscles = ObjSearch(MusPrefix+".*.PronatorTeresHumeral*", "AnyMuscle");
-  AnyFloat  PronatorTeresHumeralRmin = repmat(NumElemOf(PronatorTeresHumeralMuscles), ..RMin);
-  AnyFloat  PronatorTeresHumeralRmax = repmat(NumElemOf(PronatorTeresHumeralMuscles), ..RMax);
+  AnyFloat  PronatorTeresHumeralRmin = repmat(NumElemOf(PronatorTeresHumeralMuscles), RMin);
+  AnyFloat  PronatorTeresHumeralRmax = repmat(NumElemOf(PronatorTeresHumeralMuscles), RMax);
 
   AnyObjectPtrArray PronatorTeresUlnareMuscles = ObjSearch(MusPrefix+".*.PronatorTeresUlnare", "AnyMuscle");
-  AnyFloat  PronatorTeresUlnareRmin = repmat(NumElemOf(PronatorTeresUlnareMuscles), ..RMin);
-  AnyFloat  PronatorTeresUlnareRmax = repmat(NumElemOf(PronatorTeresUlnareMuscles), ..RMax);
+  AnyFloat  PronatorTeresUlnareRmin = repmat(NumElemOf(PronatorTeresUlnareMuscles), RMin);
+  AnyFloat  PronatorTeresUlnareRmax = repmat(NumElemOf(PronatorTeresUlnareMuscles), RMax);
 
   AnyObjectPtrArray SupinatorHumerusMuscles = ObjSearch(MusPrefix+".*.SupinatorHumerus*", "AnyMuscle");
-  AnyFloat  SupinatorHumerusRmin = repmat(NumElemOf(SupinatorHumerusMuscles), ..RMin);
-  AnyFloat  SupinatorHumerusRmax = repmat(NumElemOf(SupinatorHumerusMuscles), ..RMax);
+  AnyFloat  SupinatorHumerusRmin = repmat(NumElemOf(SupinatorHumerusMuscles), RMin);
+  AnyFloat  SupinatorHumerusRmax = repmat(NumElemOf(SupinatorHumerusMuscles), RMax);
 
   AnyObjectPtrArray SupinatorUlnareMuscles = ObjSearch(MusPrefix+".*.SupinatorUlnare*", "AnyMuscle");
-  AnyFloat  SupinatorUlnareRmin = repmat(NumElemOf(SupinatorUlnareMuscles), ..RMin);
-  AnyFloat  SupinatorUlnareRmax = repmat(NumElemOf(SupinatorUlnareMuscles), ..RMax);
+  AnyFloat  SupinatorUlnareRmin = repmat(NumElemOf(SupinatorUlnareMuscles), RMin);
+  AnyFloat  SupinatorUlnareRmax = repmat(NumElemOf(SupinatorUlnareMuscles), RMax);
 
   AnyObjectPtrArray PronatorQuadratusMuscles = ObjSearch(MusPrefix+".*.PronatorQuadratus*", "AnyMuscle");
-  AnyFloat  PronatorQuadratusRmin = repmat(NumElemOf(PronatorQuadratusMuscles), ..RMin);
-  AnyFloat  PronatorQuadratusRmax = repmat(NumElemOf(PronatorQuadratusMuscles), ..RMax);
+  AnyFloat  PronatorQuadratusRmin = repmat(NumElemOf(PronatorQuadratusMuscles), RMin);
+  AnyFloat  PronatorQuadratusRmax = repmat(NumElemOf(PronatorQuadratusMuscles), RMax);
 
 };
 
