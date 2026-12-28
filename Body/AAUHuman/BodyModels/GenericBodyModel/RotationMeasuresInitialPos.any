@@ -17,7 +17,7 @@ BodyModel.Trunk.Joints.Lumbar.PelvisThoraxRotMeasure =
    Pos0 ??= {
       .....Mannequin.Posture.PelvisThoraxLateralBending,
       .....Mannequin.Posture.PelvisThoraxRotation,
-      .....Mannequin.Posture.PelvisThoraxExtension,
+      -1*.....Mannequin.Posture.PelvisThoraxFlexion,
   }*pi/180;
 };
 
@@ -26,7 +26,7 @@ BodyModel.Trunk.Joints.Lumbar.PelvisT12RotMeasure =
    Pos0 ??= {
       .....Mannequin.Posture.PelvisThoraxLateralBending,
       .....Mannequin.Posture.PelvisThoraxRotation,
-      .....Mannequin.Posture.PelvisThoraxExtension,
+      -1*.....Mannequin.Posture.PelvisThoraxFlexion,
   }*pi/180;
 };
 
@@ -36,11 +36,7 @@ BodyModel.Trunk.Joints.Cervical.SkullThoraxRotMeasure =
    Pos0 ??= {
       .....Mannequin.Posture.NeckLateralBending,
       .....Mannequin.Posture.NeckRotation,
-      #ifdef BM_MANNEQUIN_FILE
-      -1*.....Mannequin.Posture.NeckExtension,
-      #else
-      .....Mannequin.Posture.NeckFlexion,
-      #endif
+      -1*.....Mannequin.Posture.NeckFlexion,
   }*pi/180;
 };
 

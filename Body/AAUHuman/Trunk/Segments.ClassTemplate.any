@@ -213,7 +213,9 @@ __CLASS__ = AnySeg
   ) = {};
   #endif
 
+  #if SPINE != Head
   AnyRefNode &PosturalFrame = Superior.ICR.deZee.Postural;
+  #endif
 
   #if __CLASS__ == AnyRefNode
   AnyFloat r0 = .r0;

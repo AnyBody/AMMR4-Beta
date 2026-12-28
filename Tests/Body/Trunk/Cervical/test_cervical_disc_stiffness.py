@@ -71,11 +71,10 @@ def test_lumbar_and_cervical_disc_curves_follow_physical_flexion(flexion):
     elastic = trunk + "ElasticElements."
     lumbar = elastic + "DiscStiffness."
     cervical = elastic + "CervicalDiscStiffness."
-    lumbar_posture = 12 if flexion else -12
-    neck_posture = -12 if flexion else 12
+    posture = 12 if flexion else -12
     regions = (
-        (lumbar, "L4L5Moment", "Lumbar.L4L5", 1),
-        (cervical, "C6C7DiscMoment", "Cervical.C6C7", -1),
+        (lumbar, "L4L5Moment", "Lumbar.L4L5"),
+        (cervical, "C6C7DiscMoment", "Cervical.C6C7"),
     )
     commands = [
         mc.Load(model, defs={
@@ -89,13 +88,13 @@ def test_lumbar_and_cervical_disc_curves_follow_physical_flexion(flexion):
             "BM_TRUNK_CERVICAL_LIGAMENTS": "0",
         }),
         mc.SetValue(
-            "Main.HumanModel.Mannequin.Posture.PelvisThoraxExtension",
-            lumbar_posture,
+            "Main.HumanModel.Mannequin.Posture.PelvisThoraxFlexion",
+            posture,
         ),
-        mc.SetValue("Main.HumanModel.Mannequin.Posture.NeckExtension", neck_posture),
+        mc.SetValue("Main.HumanModel.Mannequin.Posture.NeckFlexion", posture),
         mc.OperationRun("Main.Study.Kinematics"),
     ]
-    for folder, moment, joint, _ in regions:
+    for folder, moment, joint in regions:
         commands.extend([
             mc.Dump(trunk + "Joints." + joint + ".rotAnatomical.Pos"),
             mc.Dump(folder + moment + ".F"),
@@ -109,10 +108,10 @@ def test_lumbar_and_cervical_disc_curves_follow_physical_flexion(flexion):
     assert "ERROR" not in result, result.get("ERROR")
 
     curve = "Flexfun" if flexion else "Extfun"
-    for folder, moment, joint, flexion_sign in regions:
+    for folder, moment, joint in regions:
         angle = result[trunk + "Joints." + joint + ".rotAnatomical.Pos"][0]
         force = result[folder + moment + ".F"][0]
-        assert angle * flexion_sign * (1 if flexion else -1) > 0
+        assert angle * (-1 if flexion else 1) > 0
         flex_slope = result[folder + "Flexfun.PolyCoef"][0][1]
         ext_slope = result[folder + "Extfun.PolyCoef"][0][1]
         assert flex_slope != pytest.approx(ext_slope)
@@ -157,7 +156,7 @@ def test_lateral_disc_curve_follows_bending_not_axial_rotation(side):
     for folder, joint, moment in regions:
         commands.extend([
             mc.Dump(trunk + "Joints." + joint + ".rotAnatomical.Pos"),
-            mc.Dump(folder + moment + ".B"),
+            mc.Dump(folder + moment + ".IsLeftLateralBending"),
             mc.Dump(folder + moment + ".F"),
         ])
     commands.extend([
@@ -174,7 +173,9 @@ def test_lateral_disc_curve_follows_bending_not_axial_rotation(side):
         rotation = result[trunk + "Joints." + joint + ".rotAnatomical.Pos"]
         assert rotation[2] * side > 0
         assert rotation[1] * side < 0
-        assert result[folder + moment + ".B"] == int(side > 0)
+        assert result[
+            folder + moment + ".IsLeftLateralBending"
+        ] == int(side > 0)
 
     lumbar_angle = math.degrees(
         result[trunk + "Joints.Lumbar.L4L5.rotAnatomical.Pos"][2]
@@ -225,3 +226,38 @@ def test_neck_flexion_and_legacy_extension_controls_agree(flexion_angle):
     assert results[0][rotation] == pytest.approx(
         results[1][rotation]
     )
+
+
+@pytest.mark.parametrize("flexion_angle", [12, -12])
+def test_pelvis_thorax_flexion_and_legacy_extension_controls_agree(flexion_angle):
+    model = Path(__file__).parents[1] / "Thoracic" / "test_trunk_load_pos.any"
+    posture = "Main.HumanModel.Mannequin.Posture."
+    trunk = "Main.HumanModel.BodyModel.Trunk."
+    flexion = "Main.HumanModel.BodyModel.Interface.Trunk.PelvisThoraxFlexion.Pos"
+    rotation = trunk + "Joints.Lumbar.L4L5.rotAnatomical.Pos"
+    macros = []
+    for control, value in (
+        ("PelvisThoraxFlexion", flexion_angle),
+        ("PelvisThoraxExtension", -flexion_angle),
+    ):
+        macros.append([
+            mc.Load(model, defs={
+                "TEST_NAME": '"test_pelvis_thorax_flexion_alias"',
+                "TEST_CUSTOM_SCALING": "0",
+                "BM_TRUNK_THORACIC_MODEL": "0",
+                "BM_TRUNK_CAVITY_MODEL": "0",
+            }),
+            mc.SetValue(posture + control, value),
+            mc.OperationRun("Main.Study.Kinematics"),
+            mc.Dump(flexion),
+            mc.Dump(rotation),
+        ])
+
+    results = AnyPyProcess(
+        num_processes=2, anybodycon_path=pytest.anytest.ams_path
+    ).start_macro(macros)
+    for result in results:
+        assert "ERROR" not in result, result.get("ERROR")
+        assert result[rotation][0] * flexion_angle < 0
+        assert result[flexion][0] == pytest.approx(math.radians(flexion_angle))
+    assert results[0][rotation] == pytest.approx(results[1][rotation])

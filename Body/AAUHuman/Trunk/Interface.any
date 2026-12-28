@@ -668,6 +668,12 @@ AnyKinMeasureOrg  PelvisThoraxExtension={
   MeasureOrganizer={2};
 };
 
+AnyKinMeasureLinComb PelvisThoraxFlexion = {
+  AnyKinMeasure &ref = .PelvisThoraxExtension;
+  OutDim = 1;
+  Coef = {{-1}};
+};
+
 AnyKinMeasureOrg  PelvisThoraxLateralBending={
   AnyKinRotational &ref=...Trunk.Joints.Lumbar.PelvisThoraxRotMeasure;
   MeasureOrganizer={0};
@@ -684,6 +690,12 @@ AnyKinMeasure& SkullThoraxFlexion = ..Trunk.Joints.Cervical.Flexion.SkullThoraxF
 AnyKinMeasureOrg  PelvisT12Extension={
   AnyKinRotational &ref=...Trunk.Joints.Lumbar.PelvisT12RotMeasure;
   MeasureOrganizer={2};
+};
+
+AnyKinMeasureLinComb PelvisT12Flexion = {
+  AnyKinMeasure &ref = .PelvisT12Extension;
+  OutDim = 1;
+  Coef = {{-1}};
 };
 
 AnyKinMeasureOrg  PelvisT12LateralBending={

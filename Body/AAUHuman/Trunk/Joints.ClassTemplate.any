@@ -6,7 +6,10 @@
 /// omits that endpoint. Endpoints use the selected VERSION's Postural ICR.
 /// ROTATION_FRAME selects the ICR frame for the caudal-first rotAnatomical
 /// measure, not the joint endpoints (Anatomical by default, Postural for
-/// cervical joints; the measure retains its historical name).
+/// cervical joints; the measure retains its historical name). rotAnatomical
+/// uses Z-Y-X order: extension/flexion, axial rotation, lateral bending.
+/// The sagittal angle is negative for physical flexion in both lumbar and
+/// cervical joints.
 /// CRANIAL_NODE replaces the cranial ICR with a node directly on CRANIAL_SEG;
 /// C0-C1 uses it because the skull has no inferior ICR.
 /// RECALC controls ReactionForceRotated, which uses the caudal Anatomical ICR.

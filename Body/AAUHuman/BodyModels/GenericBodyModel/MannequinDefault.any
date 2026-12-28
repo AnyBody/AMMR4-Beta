@@ -35,14 +35,18 @@ AnyFolder Mannequin =
     // These variables control the rotation of the thorax wrt the
     // pelvis
     AnyVar PelvisThoraxExtension ??= DesignVar(PelvisT12Extension);
+    // Positive PelvisThoraxFlexion is the negative of the legacy extension control.
+    AnyVar PelvisThoraxFlexion ??= DesignVar(-PelvisThoraxExtension);
     AnyVar PelvisThoraxLateralBending ??= DesignVar(PelvisT12LateralBending);
     AnyVar PelvisThoraxRotation ??= DesignVar(PelvisT12Rotation);
 
     AnyVar PelvisT12Extension ??= DesignVar(0);
+    AnyVar PelvisT12Flexion ??= DesignVar(-PelvisT12Extension);
     AnyVar PelvisT12LateralBending ??= DesignVar(0);
     AnyVar PelvisT12Rotation ??= DesignVar(0);
 
     AnyVar T12T1Extension ??= DesignVar(0);
+    AnyVar T12T1Flexion ??= DesignVar(-T12T1Extension);
     AnyVar T12T1LateralBending ??= DesignVar(0);
     AnyVar T12T1Rotation ??= DesignVar(0);
 
@@ -382,14 +386,17 @@ AnyFolder Mannequin =
     // These variables control the rotation of the thorax wrt the
     // pelvis
     AnyVar PelvisThoraxExtension ??= DesignVar(PelvisT12Extension);
+    AnyVar PelvisThoraxFlexion ??= DesignVar(-PelvisThoraxExtension);
     AnyVar PelvisThoraxLateralBending ??= DesignVar(PelvisT12LateralBending);
     AnyVar PelvisThoraxRotation ??= DesignVar(PelvisT12Rotation);
 
     AnyVar PelvisT12Extension ??= DesignVar(0);
+    AnyVar PelvisT12Flexion ??= DesignVar(-PelvisT12Extension);
     AnyVar PelvisT12LateralBending ??= DesignVar(0);
     AnyVar PelvisT12Rotation ??= DesignVar(0);
 
     AnyVar T12T1Extension ??= DesignVar(0);
+    AnyVar T12T1Flexion ??= DesignVar(-T12T1Extension);
     AnyVar T12T1LateralBending ??= DesignVar(0);
     AnyVar T12T1Rotation ??= DesignVar(0);
 

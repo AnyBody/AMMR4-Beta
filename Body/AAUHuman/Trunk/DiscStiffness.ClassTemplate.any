@@ -4,25 +4,24 @@
 /// Class Template: Common definition of intervertebral disc moments
 /// JNT provides rotAnatomical; its angles are converted to degrees before
 /// applying Flexfun, Extfun, ARfun, and LBfun_L/R available to the instance.
-/// FLEXION_SIGN selects flexion/extension from the joint angle sign:
-/// cervical caudal-first flexion uses -1; the default is 1.
-/// Positive lateral bending selects LBfun_L in all regions.
+/// rot.Pos follows Z-Y-X order: extension/flexion, axial rotation, and lateral bending.
+/// Negative sagittal angle and positive lateral bending select Flexfun and LBfun_L.
 /// It does not change the angle or the sign of the restoring moment F.
 /// __CLASS__ defaults to AnyForce.
 #class_template TrunkIVDiscMoment(
   JNT,
-  FLEXION_SIGN = 1,
   __CLASS__ = AnyForce
 ){
-  // find out where it is flexion or extension / lateral bend left or right
-  AnyIntVar A = gtfun(FLEXION_SIGN*rot.Pos[0],0);
-  AnyIntVar B = gtfun(rot.Pos[2],0);
+  AnyIntVar IsFlexion = gtfun(-rot.Pos[0],0);
+  AnyIntVar IsLeftLateralBending = gtfun(rot.Pos[2],0);
+  AnyIntVar A = IsFlexion;
+  AnyIntVar B = IsLeftLateralBending;
   F = {
-    iffun(A, .Flexfun(Angle[0])[0] , .Extfun(Angle[0])[0]),
-    .ARfun(  Angle[1])[0],
-    iffun(B, .LBfun_L(Angle[2])[0] , .LBfun_R(Angle[2])[0])
+    iffun(IsFlexion, .Flexfun(Angle[0])[0] , .Extfun(Angle[0])[0]),
+    .ARfun(Angle[1])[0],
+    iffun(IsLeftLateralBending, .LBfun_L(Angle[2])[0] , .LBfun_R(Angle[2])[0])
   };
-  AnyFloat Angle = rot.Pos*180/pi;  // Z,Y,X (FlexExt,AxRot,LatBend)
+  AnyFloat Angle = rot.Pos*180/pi;
   AnyKinRotational &rot = JNT.rotAnatomical;
 };
 #endif

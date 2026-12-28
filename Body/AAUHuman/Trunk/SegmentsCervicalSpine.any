@@ -315,6 +315,8 @@ TrunkSegmentBase C7Seg(
   DEF_CONTACTS = 0,
   _VOLUMETRIC_CAVITY = BM_TRUNK_CAVITY_MODEL,
 ) = {
+  AnyRefNode &C7T1JntNode = Inferior.ICR.deZee.Postural;
+
   // Nodes at the anterior and posterior points on the superior endplate
   AnyRefNode SuperiorEndplateAnteriorNode = {sRel = .Scale(.Data.SuperiorEndplateAnteriorNode_pos);};
   AnyRefNode SuperiorEndplatePosteriorNode = {sRel = .Scale(.Data.SuperiorEndplatePosteriorNode_pos);};
