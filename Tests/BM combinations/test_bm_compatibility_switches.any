@@ -17,12 +17,21 @@ Main = {
 
   AnyOperationDummy RunApplication = {};
 
+  AnyFolder &reactions = Main.HumanModel.BodyModel.SelectedOutput.Trunk.JointReactionForce;
+  AnyVar skullShear = reactions.C0C1MedioLateralShearForce;
+  AnyVar neckShear = reactions.C7T1MedioLateralShearForce;
   AnyObjectPtr trunk_24_compatibility = ObjSearch("Main.HumanModel.BodyModel.SelectedOutput.Trunk.JointReactionForce.C2C1FlexionExtensionMoment");
+  AnyObjectPtr skull_24 = ObjSearch("Main.HumanModel.BodyModel.SelectedOutput.Trunk.JointReactionForce.C1C0MedioLateralForce");
+  AnyObjectPtr neck_24 = ObjSearch("Main.HumanModel.BodyModel.SelectedOutput.Trunk.JointReactionForce.T1C7MedioLateralForce");
 
   #if BM_COMPATIBILITY_24_TRUNK_SELECTED_OUTPUTS_JRF
     AnyInt ShouldExist = assert(eqfun(NumElemOf(trunk_24_compatibility),1));
+    AnyInt SkullShouldExist = assert(eqfun(NumElemOf(skull_24), 1));
+    AnyInt NeckShouldExist = assert(eqfun(NumElemOf(neck_24), 1));
   #else
     AnyInt ShouldNotExist = assert(eqfun(NumElemOf(trunk_24_compatibility),0));
+    AnyInt SkullShouldNotExist = assert(eqfun(NumElemOf(skull_24), 0));
+    AnyInt NeckShouldNotExist = assert(eqfun(NumElemOf(neck_24), 0));
   #endif
 
 

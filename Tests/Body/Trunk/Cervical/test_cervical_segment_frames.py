@@ -53,6 +53,10 @@ def test_cervical_joint_centers_and_derived_endplates(thoracic_model, cavity_mod
         segments + "C7Seg.SuperiorEndplateNodeR.sRel",
         segments + "C7Seg.Superior.Endplate.RightNode.sRel",
     ])
+    attachments = (("C1", "LongusColliC5C1Node"), ("C7", "LongusColliC7C3Node"))
+    for level, node in attachments:
+        for side in ("Right", "Left"):
+            names.append(f"{segments}{level}Seg.Nodes.{side}.{node}.sRel")
     for level in ("C3", "C4", "C5", "C6"):
         for side in ("R", "L"):
             names.extend([
@@ -75,6 +79,13 @@ def test_cervical_joint_centers_and_derived_endplates(thoracic_model, cavity_mod
         num_processes=1, anybodycon_path=pytest.anytest.ams_path
     ).start_macro([commands])[0]
     assert "ERROR" not in result, result.get("ERROR")
+
+    for level, node in attachments:
+        path = f"{segments}{level}Seg.Nodes."
+        right = result[f"{path}Right.{node}.sRel"]
+        left = result[f"{path}Left.{node}.sRel"]
+        assert right[2] > 0
+        np.testing.assert_allclose(left, right * [1, 1, -1], atol=1e-8)
 
     for level, cranial, caudal, neighbor in joints:
         segment = segments + level + "Seg."
@@ -202,6 +213,54 @@ def test_cervical_joint_nodes_position_segments(thoracic_model):
     assert result[trunk + "Data.unscaled.StandardParameters.Cervical.C6Mass"] != pytest.approx(
         result[trunk + "Data.unscaled.StandardParameters.Cervical.C1Mass"]
     )
+
+
+@pytest.mark.parametrize("thoracic_model", [0, 1], ids=["rigid", "flexible"])
+def test_cervical_transition_reactions(thoracic_model):
+    model = Path(__file__).parents[1] / "Thoracic" / "test_thorax_cavity_load.any"
+    trunk = "Main.HumanModel.BodyModel.Trunk."
+    transitions = (("C0C1", "C1"), ("C7T1", "T1"))
+    commands = [
+        mc.Load(model, defs={
+            "TEST_NAME": '"test_cervical_transition_reactions"',
+            "BM_TRUNK_THORACIC_MODEL": str(thoracic_model),
+            "BM_TRUNK_CAVITY_MODEL": "1",
+            "BM_TRUNK_MUSCLES": "1",
+            "BM_ARM_LEFT": "0",
+            "BM_ARM_RIGHT": "0",
+            "BM_LEG_MODEL": "0",
+        }),
+        mc.SetValue("Main.HumanModel.Mannequin.Posture.NeckFlexion", 12),
+        mc.OperationRun("Main.Study.InverseDynamics"),
+    ]
+    for joint, caudal in transitions:
+        path = trunk + "Joints.Cervical." + joint + "."
+        commands.extend([
+            mc.Dump(path + "CaudalNode.r"),
+            mc.Dump(path + "CranialNode.r"),
+            mc.Dump(path + "ReactionForceRotated.F"),
+            mc.Dump(path + "ReactionForceRotated.Flocal"),
+            mc.Dump(trunk + "Segments." + caudal + "Seg.Superior.Endplate.AnatomicalFrame.Axes"),
+        ])
+
+    result = AnyPyProcess(
+        num_processes=1, anybodycon_path=pytest.anytest.ams_path
+    ).start_macro([commands])[0]
+    assert "ERROR" not in result, result.get("ERROR")
+
+    for joint, caudal in transitions:
+        path = trunk + "Joints.Cervical." + joint + "."
+        np.testing.assert_allclose(
+            result[path + "CaudalNode.r"], result[path + "CranialNode.r"],
+            atol=1e-8, rtol=0, err_msg=joint,
+        )
+        force = result[path + "ReactionForceRotated.F"]
+        axes = result[trunk + "Segments." + caudal + "Seg.Superior.Endplate.AnatomicalFrame.Axes"]
+        assert np.linalg.norm(force) > 0, joint
+        np.testing.assert_allclose(
+            result[path + "ReactionForceRotated.Flocal"], -force @ axes,
+            atol=1e-6, err_msg=joint,
+        )
 
 
 @pytest.mark.parametrize("thoracic_model", [0, 1])
