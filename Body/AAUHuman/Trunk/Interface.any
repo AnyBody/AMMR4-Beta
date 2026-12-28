@@ -1,47 +1,34 @@
 /// Rotations available at each joint of the spine.
 AnyFolder IntervertebralAngles = {
-    TrunkSphericalJointAngles SacrumPelvis(JOINT = ...Joints.Lumbar.SacrumPelvis) = {};
-    TrunkSphericalJointAngles L5Sacrum(JOINT = ...Joints.Lumbar.L5Sacrum) = {};
-    TrunkSphericalJointAngles L4L5(JOINT = ...Joints.Lumbar.L4L5) = {};
-    TrunkSphericalJointAngles L3L4(JOINT = ...Joints.Lumbar.L3L4) = {};
-    TrunkSphericalJointAngles L2L3(JOINT = ...Joints.Lumbar.L2L3) = {};
-    TrunkSphericalJointAngles L1L2(JOINT = ...Joints.Lumbar.L1L2) = {};
-    TrunkSphericalJointAngles T12L1(JOINT = ...Joints.Lumbar.T12L1) = {};
+    TrunkJointAngles SacrumPelvis(JOINT = ...Joints.Lumbar.SacrumPelvis) = {};
+    TrunkJointAngles L5Sacrum(JOINT = ...Joints.Lumbar.L5Sacrum) = {};
+    TrunkJointAngles L4L5(JOINT = ...Joints.Lumbar.L4L5) = {};
+    TrunkJointAngles L3L4(JOINT = ...Joints.Lumbar.L3L4) = {};
+    TrunkJointAngles L2L3(JOINT = ...Joints.Lumbar.L2L3) = {};
+    TrunkJointAngles L1L2(JOINT = ...Joints.Lumbar.L1L2) = {};
+    TrunkJointAngles T12L1(JOINT = ...Joints.Lumbar.T12L1) = {};
     #if BM_TRUNK_THORACIC_MODEL != _THORACIC_MODEL_RIGID_
-    TrunkSphericalJointAngles T11T12(JOINT = ...Joints.Thorax.T11T12) = {};
-    TrunkSphericalJointAngles T10T11(JOINT = ...Joints.Thorax.T10T11) = {};
-    TrunkSphericalJointAngles T9T10(JOINT = ...Joints.Thorax.T9T10) = {};
-    TrunkSphericalJointAngles T8T9(JOINT = ...Joints.Thorax.T8T9) = {};
-    TrunkSphericalJointAngles T7T8(JOINT = ...Joints.Thorax.T7T8) = {};
-    TrunkSphericalJointAngles T6T7(JOINT = ...Joints.Thorax.T6T7) = {};
-    TrunkSphericalJointAngles T5T6(JOINT = ...Joints.Thorax.T5T6) = {};
-    TrunkSphericalJointAngles T4T5(JOINT = ...Joints.Thorax.T4T5) = {};
-    TrunkSphericalJointAngles T3T4(JOINT = ...Joints.Thorax.T3T4) = {};
-    TrunkSphericalJointAngles T2T3(JOINT = ...Joints.Thorax.T2T3) = {};
-    TrunkSphericalJointAngles T1T2(JOINT = ...Joints.Thorax.T1T2) = {};
+    TrunkJointAngles T11T12(JOINT = ...Joints.Thorax.T11T12) = {};
+    TrunkJointAngles T10T11(JOINT = ...Joints.Thorax.T10T11) = {};
+    TrunkJointAngles T9T10(JOINT = ...Joints.Thorax.T9T10) = {};
+    TrunkJointAngles T8T9(JOINT = ...Joints.Thorax.T8T9) = {};
+    TrunkJointAngles T7T8(JOINT = ...Joints.Thorax.T7T8) = {};
+    TrunkJointAngles T6T7(JOINT = ...Joints.Thorax.T6T7) = {};
+    TrunkJointAngles T5T6(JOINT = ...Joints.Thorax.T5T6) = {};
+    TrunkJointAngles T4T5(JOINT = ...Joints.Thorax.T4T5) = {};
+    TrunkJointAngles T3T4(JOINT = ...Joints.Thorax.T3T4) = {};
+    TrunkJointAngles T2T3(JOINT = ...Joints.Thorax.T2T3) = {};
+    TrunkJointAngles T1T2(JOINT = ...Joints.Thorax.T1T2) = {};
     #endif
-    TrunkSphericalJointAngles C7T1(JOINT = ...Joints.Cervical.C7T1) = {};
-    TrunkSphericalJointAngles C6C7(JOINT = ...Joints.Cervical.C6C7) = {};
-    TrunkSphericalJointAngles C5C6(JOINT = ...Joints.Cervical.C5C6) = {};
-    TrunkSphericalJointAngles C4C5(JOINT = ...Joints.Cervical.C4C5) = {};
-    TrunkSphericalJointAngles C3C4(JOINT = ...Joints.Cervical.C3C4) = {};
-    TrunkSphericalJointAngles C2C3(JOINT = ...Joints.Cervical.C2C3) = {};
+    TrunkJointAngles C7T1(JOINT = ...Joints.Cervical.C7T1) = {};
+    TrunkJointAngles C6C7(JOINT = ...Joints.Cervical.C6C7) = {};
+    TrunkJointAngles C5C6(JOINT = ...Joints.Cervical.C5C6) = {};
+    TrunkJointAngles C4C5(JOINT = ...Joints.Cervical.C4C5) = {};
+    TrunkJointAngles C3C4(JOINT = ...Joints.Cervical.C3C4) = {};
+    TrunkJointAngles C2C3(JOINT = ...Joints.Cervical.C2C3) = {};
 
-    // Each upper cervical joint has only one axis of rotation.
-    AnyFolder C1C2 = {
-      AnyKinMeasureOrg &Jnt = ...Joints.Cervical.C1C2;
-      AnyKinMeasureOrg Rotation = {
-        AnyKinMeasure &jnt = .Jnt;
-        MeasureOrganizer = {0};
-      };
-    };
-    AnyFolder C0C1 = {
-      AnyKinMeasureOrg &Jnt = ...Joints.Cervical.C0C1;
-      AnyKinMeasureOrg Extension = {
-        AnyKinMeasure &jnt = .Jnt;
-        MeasureOrganizer = {0};
-      };
-    };
+    TrunkJointAngles C1C2(JOINT = ...Joints.Cervical.C1C2, AXIS = Y) = {};
+    TrunkJointAngles C0C1(JOINT = ...Joints.Cervical.C0C1, AXIS = Z) = {};
 };
 
 

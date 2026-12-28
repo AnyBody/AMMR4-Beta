@@ -28,6 +28,12 @@ AMMR3. The bodymodel folder structure have been unified across each bodypart for
 
 ### New Features
 
+#### Spine angles
+
+- Use `Interface.Trunk.IntervertebralAngles.<Joint>.Flexion` for forward
+  bending. It is the negative of the existing `Extension` measure.
+  C1-C2 has axial rotation only.
+
 #### Spine nodes
 
 - Lumbar contact points are now under `Nodes.Contacts` as `Buckle`, `Right`, and `Left`.

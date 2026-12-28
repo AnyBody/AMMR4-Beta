@@ -12,24 +12,45 @@ The human model includes these templates before Main:
 #include "<ANYBODY_PATH_BODY>/Trunk/Joints.ClassTemplate.any"
 */
 
-// Select the three components of a spherical joint. These indices refer to
-// the joint coordinates, not to the Z-Y-X sequence of rotAnatomical.
-#class_template TrunkSphericalJointAngles(JOINT){
-  // TrunkSphericalJointAngles#JOINT
-  //   Path to the spherical joint relative to the angle folder.
+// Select joint coordinates, not the Z-Y-X components of rotAnatomical.
+#class_template TrunkJointAngles(JOINT, AXIS = All){
+  // TrunkJointAngles#JOINT
+  //   Path to the joint relative to the angle folder.
+  // TrunkJointAngles#AXIS
+  //   Use All for spherical joints, Z for C0-C1 and Y for C1-C2.
   AnyKinMeasureOrg &Jnt = JOINT;
+  #if AXIS == All | AXIS == Z
   AnyKinMeasureOrg Extension = {
     AnyKinMeasure &jnt = .Jnt;
+    #if AXIS == All
     MeasureOrganizer = {2};
+    #else
+    MeasureOrganizer = {0};
+    #endif
   };
+  /// Forward bending increases this angle.
+  AnyKinMeasureLinComb Flexion = {
+    AnyKinMeasure &ref = .Extension;
+    OutDim = 1;
+    Coef = {{-1}};
+  };
+  #endif
+  #if AXIS == All | AXIS == Y
   AnyKinMeasureOrg Rotation = {
     AnyKinMeasure &jnt = .Jnt;
+    #if AXIS == All
     MeasureOrganizer = {1};
+    #else
+    MeasureOrganizer = {0};
+    #endif
   };
+  #endif
+  #if AXIS == All
   AnyKinMeasureOrg LateralBending = {
     AnyKinMeasure &jnt = .Jnt;
     MeasureOrganizer = {0};
   };
+  #endif
 };
 
 // Connect the postural frames of two adjacent segments.

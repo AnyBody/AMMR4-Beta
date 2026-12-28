@@ -9,8 +9,16 @@ import pytest
 def test_spine_angle_components():
     model = Path(__file__).with_name("test_thorax_cavity_load.any")
     body = "Main.HumanModel.BodyModel."
-    joints = {"Lumbar": "L4L5", "Thorax": "T6T7", "Cervical": "C6C7"}
-    components = ("LateralBending", "Rotation", "Extension")
+    spherical = ("LateralBending", "Rotation", "Extension")
+    joints = {
+        "Lumbar.L4L5": spherical,
+        "Thorax.T1T2": spherical,
+        "Thorax.T6T7": spherical,
+        "Cervical.C6C7": spherical,
+        "Cervical.C1C2": ("Rotation",),
+        "Cervical.C0C1": ("Extension",),
+    }
+    angles = body + "Interface.Trunk.IntervertebralAngles."
     commands = [
         mc.Load(model, defs={
             "TEST_NAME": '"test_spine_angle_components"',
@@ -25,25 +33,43 @@ def test_spine_angle_components():
     for region in ("Neck", "PelvisThorax"):
         posture = "Main.HumanModel.Mannequin.Posture." + region
         commands.extend([
-            mc.SetValue(posture + "Flexion", 12),
             mc.SetValue(posture + "Rotation", 7),
             mc.SetValue(posture + "LateralBending", -4),
         ])
-    commands.append(mc.OperationRun("Main.Study.Kinematics"))
-    for region, joint in joints.items():
-        commands.append(mc.Dump(f"{body}Trunk.Joints.{region}.{joint}.Pos"))
+    measurements = [mc.OperationRun("Main.Study.Kinematics")]
+    for path, components in joints.items():
+        joint = path.split(".")[1]
+        measurements.append(mc.Dump(f"{body}Trunk.Joints.{path}.Pos"))
         for component in components:
-            commands.append(mc.Dump(f"{body}Interface.Trunk.IntervertebralAngles.{joint}.{component}.Pos"))
+            measurements.append(mc.Dump(f"{angles}{joint}.{component}.Pos"))
+        if "Extension" in components:
+            measurements.append(mc.Dump(f"{angles}{joint}.Flexion.Pos"))
 
-    result = AnyPyProcess(
-        num_processes=1, anybodycon_path=pytest.anytest.ams_path
-    ).start_macro([commands])[0]
-    assert "ERROR" not in result, result.get("ERROR")
-    for region, joint in joints.items():
-        angles = f"{body}Interface.Trunk.IntervertebralAngles.{joint}."
-        actual = [result[angles + component + ".Pos"][0] for component in components]
-        expected = result[f"{body}Trunk.Joints.{region}.{joint}.Pos"]
-        np.testing.assert_allclose(actual, expected, err_msg=joint)
+    macros = [
+        commands + [
+            mc.SetValue("Main.HumanModel.Mannequin.Posture.NeckFlexion", angle),
+            mc.SetValue("Main.HumanModel.Mannequin.Posture.PelvisThoraxFlexion", angle),
+        ] + measurements
+        for angle in (-12, 0, 12)
+    ]
+    results = AnyPyProcess(
+        num_processes=2, anybodycon_path=pytest.anytest.ams_path
+    ).start_macro(macros)
+    for result in results:
+        assert "ERROR" not in result, result.get("ERROR")
+    for path, components in joints.items():
+        joint = path.split(".")[1]
+        prefix = f"{angles}{joint}."
+        for result in results:
+            actual = [result[prefix + component + ".Pos"][0] for component in components]
+            expected = result[f"{body}Trunk.Joints.{path}.Pos"]
+            np.testing.assert_allclose(actual, expected, err_msg=joint)
+        if "Extension" in components:
+            flexion = [r[prefix + "Flexion.Pos"][0] for r in results]
+            extension = [r[prefix + "Extension.Pos"][0] for r in results]
+            np.testing.assert_allclose(flexion, np.negative(extension), err_msg=joint)
+            # The neutral posture can have a nonzero intervertebral angle.
+            assert flexion[0] < flexion[1] < flexion[2], joint
 
 
 def test_thoracic_postural_frames():
