@@ -176,6 +176,10 @@ The human model includes these templates before Main:
   #endif
 };
 
+// Align the two joint endpoints in the initial configuration.
+#define TRUNK_INITIAL_POSITION(JOINT, CAUDAL) \
+  CAUDAL.r0 + JOINT.CaudalNode.sRel * CAUDAL.Axes0' - JOINT.CranialNode.sRel * Axes0'
+
 // Define a vertebra, a rigid thorax reference node, or the common part of the skull.
 #class_template TrunkSegmentBase(
   AnyFolder &DATA,
@@ -183,8 +187,6 @@ The human model includes these templates before Main:
   LEVEL = None,
   CRANIAL_NEIGHBOUR = None,
   SPINE = Lumbar,
-  R0_JOINT_SPINE = None,
-  R0_JOINT_LEVEL = None,
   COM_OFFSET = 0,
   _VOLUMETRIC_CAVITY = 1,
   DEF_SCALING = 1,
@@ -204,10 +206,6 @@ The human model includes these templates before Main:
   //   Level above this segment. Use C0 for the skull.
   // TrunkSegmentBase#SPINE
   //   Use Lumbar, Thorax, Cervical or Head.
-  // TrunkSegmentBase#R0_JOINT_SPINE
-  //   Joint region for the initial position of the skull.
-  // TrunkSegmentBase#R0_JOINT_LEVEL
-  //   Use C0 for the skull to select the C0C1 joint.
   // TrunkSegmentBase#COM_OFFSET
   //   Anterior offset of the thoracic center of mass in meters before scaling.
   // TrunkSegmentBase#_VOLUMETRIC_CAVITY
@@ -224,17 +222,8 @@ The human model includes these templates before Main:
   //   Use AnyRefNode for a vertebra in a rigid thorax.
   // TrunkSegmentBase#BONE_OPACITY
   //   Folder with the opacity of each bone.
-  #if __CLASS__ == AnySeg
-  #if R0_JOINT_LEVEL == None
-  AnyRefNode &OriginCaudalNode = ..Joints.SPINE.LEVEL##CAUDAL_NEIGHBOUR.CaudalNode;
-  AnyRefNode &OriginCranialNode = ..Joints.SPINE.LEVEL##CAUDAL_NEIGHBOUR.CranialNode;
-  #else
-  AnyRefNode &OriginCaudalNode = ..Joints.R0_JOINT_SPINE.R0_JOINT_LEVEL##CAUDAL_NEIGHBOUR.CaudalNode;
-  AnyRefNode &OriginCranialNode = ..Joints.R0_JOINT_SPINE.R0_JOINT_LEVEL##CAUDAL_NEIGHBOUR.CranialNode;
-  #endif
-  r0 ??= OriginCaudalNode.sRel * .CAUDAL_NEIGHBOUR##Seg.Axes0'
-          + .CAUDAL_NEIGHBOUR##Seg.r0
-          - OriginCranialNode.sRel * Axes0';
+  #if __CLASS__ == AnySeg & SPINE != Head
+  r0 ??= TRUNK_INITIAL_POSITION(..Joints.SPINE.LEVEL##CAUDAL_NEIGHBOUR, .CAUDAL_NEIGHBOUR##Seg);
   #endif
   
   #if SPINE == Thorax
@@ -357,16 +346,21 @@ The human model includes these templates before Main:
   AnyRefNode Right = {AnyFunTransform3D &Scale = .Scale; AnyMat33 Mirror = {{1,0,0},{0,1,0},{0,0,1}}; AnyVar Sign = 1;}; ///< Right-side attachment container
   AnyRefNode Left = {AnyFunTransform3D &Scale = .Scale; AnyMat33 Mirror = {{1,0,0},{0,1,0},{0,0,-1}}; AnyVar Sign = -1;}; ///< Left-side attachment container
   
-  #if SPINE == Lumbar & DEF_CONTACTS != 0
-  #if CRANIAL_NEIGHBOUR != None
+  #if SPINE == Lumbar & DEF_CONTACTS != 0 & CRANIAL_NEIGHBOUR != None
   AnyRefNode MidPoint = {sRel = (.Superior.Endplate.AnatomicalFrame.sRel+.Inferior.Endplate.AnatomicalFrame.sRel)*0.5;}; ///< Midpoint of the superior and inferior endplate frames
   AnyRefNode &SupportNode = MidPoint; ///< Support node at the endplate midpoint
   #endif
-  AnyRefNode BuckleContactNode = {sRel= .ScaleAbdominal(.Data.BuckleContactNode_pos);}; ///< Abdominal buckle contact node
-  
-  AnyRefNode LEVEL##RContactNode = {sRel= .Scale(.Data.Right.ContactNode_pos);}; ///< Right-side contact node
-  AnyRefNode LEVEL##LContactNode = {sRel= .Scale(.Data.Left.ContactNode_pos);}; ///< Left-side contact node
-  #endif
+
+  /// Muscle attachments and other secondary nodes.
+  AnyRefNode Nodes = {
+    #if SPINE == Lumbar & DEF_CONTACTS != 0
+    AnyRefNode Contacts = {
+      AnyRefNode Buckle = {sRel = ...ScaleAbdominal(...Data.BuckleContactNode_pos);};
+      AnyRefNode Right = {sRel = ...Scale(...Data.Right.ContactNode_pos);};
+      AnyRefNode Left = {sRel = ...Scale(...Data.Left.ContactNode_pos);};
+    };
+    #endif
+  };
   
   #if DEF_DRAWING == 1
   /// Surface drawing for the scaled bone

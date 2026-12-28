@@ -38,12 +38,26 @@ Muscle and ligament attachment and via nodes on trunk segments are grouped under
 `Segments.<Segment>.Nodes`. Sided nodes are under `Nodes.Right` or `Nodes.Left`;
 for example, `Segments.PelvisSeg.MultifidusLumborumtL1ICNodeR` is now
 `Segments.PelvisSeg.Nodes.Right.MultifidusLumborumtL1ICNodeR`.
-Anatomical landmarks (including pelvis `Right.ASIS` and `Left.PSIS`), joint
+Most anatomical landmarks (including pelvis `Right.ASIS` and `Left.PSIS`), joint
 nodes, and general-purpose reference frames remain at their original paths.
 Muscle-specific nodes on abdominal helper segments (such as the buckle and
 layer segments) follow the same `Nodes` convention.
-Update references to moved nodes in application models; no old-path aliases
-are provided.
+Update references to these muscle and ligament nodes in application models.
+There are no aliases for the old paths.
+
+For L1 to L5, use `Nodes.Contacts.Buckle`, `Nodes.Contacts.Right`, and
+`Nodes.Contacts.Left`. For example, change `L3Seg.L3RContactNode` to
+`L3Seg.Nodes.Contacts.Right`.
+
+For C3 to C7, replace `SuperiorEndplateAnteriorNode`, `SuperiorEndplatePosteriorNode`,
+`SuperiorEndplateNodeR`, and `SuperiorEndplateNodeL` with `Superior.Endplate.AnteriorNode`,
+`Superior.Endplate.PosteriorNode`, `Superior.Endplate.RightNode`, and
+`Superior.Endplate.LeftNode`, respectively. The positions are unchanged.
+The new nodes use the endplate axes instead of the segment axes.
+The C3 to C6 uncinate process references also use the endplate axes.
+
+Set `BM_COMPATIBILITY_BODYMODEL_STRUCTURE` to `ON` to restore the old lumbar
+contact paths and the old cervical endplate nodes with segment axes.
 
 ::: {warning}
 These postural changes will affect older applications. Especially, in models

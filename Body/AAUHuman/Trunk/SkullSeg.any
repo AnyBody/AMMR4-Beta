@@ -3,13 +3,12 @@
     SPINE = Head,
     LEVEL = Skull,
     CAUDAL_NEIGHBOUR = C1,
-    R0_JOINT_SPINE = Cervical,
-    R0_JOINT_LEVEL = C0,
     SAG_CORRECTION_FACTOR = 0,
     DEF_SCALING = 0,
     DEF_CONTACTS = 0,
     DEF_DRAWING = 0,
   ) = {
+    r0 ??= TRUNK_INITIAL_POSITION(..Joints.Cervical.C0C1, .C1Seg);
 
     AnyFunTransform3D &Scale =..Scaling.GeometricalScaling.Head.ScaleFunction;
     Scale = { AnyFunTransform3D& GeomScale = .Scale; };
@@ -48,7 +47,7 @@
     AnyRefNode C0C1JntNode = {sRel = .Scale(.Data.C0C1JntNode_pos);};
     AnyRefNode NeckNode={sRel=.Scale(.Data.NeckNode_pos);};
 
-    AnyRefNode Nodes = {
+    Nodes = {
       AnyRefNode Right = {
         AnyRefNode LumpedHyoidT1C0NodeR = {sRel = ...Scale(...Data.Right.LumpedHyoidT1C0Node_pos);};
         AnyRefNode LongusColliT1C0NodeR = {sRel = ...Scale(...Data.Right.LongusColliT1C0Node_pos);};

@@ -49,9 +49,6 @@ def test_cervical_joint_centers_and_derived_endplates(thoracic_model, cavity_mod
         segments + "C1Seg.SuperiorArticularFacetPosteriorNodeL.sRel",
         segments + "C1Seg.Superior.Endplate.RightNode.sRel",
         segments + "C1Seg.Superior.Endplate.LeftNode.sRel",
-        segments + "C3Seg.SuperiorEndplateAnteriorNode.sRel",
-        segments + "C7Seg.SuperiorEndplateNodeR.sRel",
-        segments + "C7Seg.Superior.Endplate.RightNode.sRel",
     ])
     attachments = (("C1", "LongusColliC5C1Node"), ("C7", "LongusColliC7C3Node"))
     for level, node in attachments:
@@ -59,12 +56,7 @@ def test_cervical_joint_centers_and_derived_endplates(thoracic_model, cavity_mod
             names.append(f"{segments}{level}Seg.Nodes.{side}.{node}.sRel")
     for level in ("C3", "C4", "C5", "C6"):
         for side in ("R", "L"):
-            names.extend([
-                segments + level + "Seg.UncinateProcessNode" + side + ".sRel",
-                segments + level + "Seg.SuperiorEndplateNode" + side + ".sRel",
-                segments + level + "Seg.Superior.Endplate."
-                + ("RightNode" if side == "R" else "LeftNode") + ".sRel",
-            ])
+            names.append(segments + level + "Seg.UncinateProcessNode" + side + ".sRel")
     commands = [
         mc.Load(model, defs={
             "TEST_NAME": '"test_cervical_segment_frames"',
@@ -120,10 +112,6 @@ def test_cervical_joint_centers_and_derived_endplates(thoracic_model, cavity_mod
             + result[segments + "C1Seg.SuperiorArticularFacetAnteriorNodeL.sRel"]
         ),
     )
-    np.testing.assert_allclose(
-        result[segments + "C3Seg.Superior.Endplate.AnteriorNode.sRel"],
-        result[segments + "C3Seg.SuperiorEndplateAnteriorNode.sRel"],
-    )
     for side, endpoint in (("R", "RightNode"), ("L", "LeftNode")):
         np.testing.assert_allclose(
             result[segments + "C1Seg.Superior.Endplate." + endpoint + ".sRel"],
@@ -136,17 +124,9 @@ def test_cervical_joint_centers_and_derived_endplates(thoracic_model, cavity_mod
         for side, endpoint in (("R", "RightNode"), ("L", "LeftNode")):
             segment = segments + level + "Seg."
             np.testing.assert_allclose(
-                result[segment + "SuperiorEndplateNode" + side + ".sRel"],
+                result[segment + "Superior.Endplate." + endpoint + ".sRel"],
                 result[segment + "UncinateProcessNode" + side + ".sRel"],
             )
-            np.testing.assert_allclose(
-                result[segment + "Superior.Endplate." + endpoint + ".sRel"],
-                result[segment + "SuperiorEndplateNode" + side + ".sRel"],
-            )
-    np.testing.assert_allclose(
-        result[segments + "C7Seg.Superior.Endplate.RightNode.sRel"],
-        result[segments + "C7Seg.SuperiorEndplateNodeR.sRel"],
-    )
 
 
 @pytest.mark.parametrize("thoracic_model", [0, 1])

@@ -28,6 +28,14 @@ AMMR3. The bodymodel folder structure have been unified across each bodypart for
 
 ### New Features
 
+#### Spine nodes
+
+- Lumbar contact points are now under `Nodes.Contacts` as `Buckle`, `Right`, and `Left`.
+- C3 to C7 use the shared `Superior.Endplate` landmarks. The positions are unchanged.
+  The landmarks and C3 to C6 uncinate process references use the endplate axes.
+  Set `BM_COMPATIBILITY_BODYMODEL_STRUCTURE` to `ON` to restore the old contact
+  and endplate paths.
+
 #### New Detailed Thoracic Model
 
 A new detailed thoracic model was added. This model consists of the thoracic vertebral

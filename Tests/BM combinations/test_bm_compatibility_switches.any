@@ -17,64 +17,38 @@ Main = {
 
   AnyOperationDummy RunApplication = {};
 
-  AnyFolder &reactions = Main.HumanModel.BodyModel.SelectedOutput.Trunk.JointReactionForce;
-  AnyVar skullShear = reactions.C0C1MedioLateralShearForce;
-  AnyVar neckShear = reactions.C7T1MedioLateralShearForce;
-  AnyObjectPtr trunk_24_compatibility = ObjSearch("Main.HumanModel.BodyModel.SelectedOutput.Trunk.JointReactionForce.C2C1FlexionExtensionMoment");
-  AnyObjectPtr skull_24 = ObjSearch("Main.HumanModel.BodyModel.SelectedOutput.Trunk.JointReactionForce.C1C0MedioLateralForce");
-  AnyObjectPtr neck_24 = ObjSearch("Main.HumanModel.BodyModel.SelectedOutput.Trunk.JointReactionForce.T1C7MedioLateralForce");
+  AnyString bodyPath = "Main.HumanModel.BodyModel.";
+  AnyString reactionsTrunkPath = bodyPath + "SelectedOutput.Trunk.JointReactionForce.";
+  AnyInt expectedLegacyTrunkReactions = BM_COMPATIBILITY_24_TRUNK_SELECTED_OUTPUTS_JRF;
+  AnyInt skullShear = assert(eqfun(NumElemOf(ObjSearch(reactionsTrunkPath + "C0C1MedioLateralShearForce")), 1));
+  AnyInt neckShear = assert(eqfun(NumElemOf(ObjSearch(reactionsTrunkPath + "C7T1MedioLateralShearForce")), 1));
+  AnyInt legacyC2C1Moment = assert(eqfun(NumElemOf(ObjSearch(reactionsTrunkPath + "C2C1FlexionExtensionMoment")), expectedLegacyTrunkReactions));
+  AnyInt legacySkullForce = assert(eqfun(NumElemOf(ObjSearch(reactionsTrunkPath + "C1C0MedioLateralForce")), expectedLegacyTrunkReactions));
+  AnyInt legacyNeckForce = assert(eqfun(NumElemOf(ObjSearch(reactionsTrunkPath + "T1C7MedioLateralForce")), expectedLegacyTrunkReactions));
 
-  #if BM_COMPATIBILITY_24_TRUNK_SELECTED_OUTPUTS_JRF
-    AnyInt ShouldExist = assert(eqfun(NumElemOf(trunk_24_compatibility),1));
-    AnyInt SkullShouldExist = assert(eqfun(NumElemOf(skull_24), 1));
-    AnyInt NeckShouldExist = assert(eqfun(NumElemOf(neck_24), 1));
-  #else
-    AnyInt ShouldNotExist = assert(eqfun(NumElemOf(trunk_24_compatibility),0));
-    AnyInt SkullShouldNotExist = assert(eqfun(NumElemOf(skull_24), 0));
-    AnyInt NeckShouldNotExist = assert(eqfun(NumElemOf(neck_24), 0));
-  #endif
-
-
-  // the old structure is replaced with AnyRefObjects to the new muscle locations (which is inside the same folder)
-  // so in order to check the locations without accidentally picking up the 'real muscle objects we do:
-  // -search all members in the muscle folder
-  // -select all references with a filter
-  // -resolve the refernces into real objects
-  // -filter only muscles objects
-  // This allows us to check if any references (that points to muscles) exist in the folder
-
-  // NB. could have been cool if ObjSearch could resolve references when applying class filter as argument...
-  AnyObjectPtr arm_muscles_30_location = ObjFilterByClass(
+  // Select only references to muscles. The folder also contains the current muscle objects.
+  AnyInt expectedLegacyMuscles = BM_COMPATIBILITY_MUSCLE_STRUCTURE;
+  AnyObjectPtr armMuscleReferences = ObjFilterByClass(
     ObjRefResolve(
       ObjFilterByClass(
-        ObjSearch("Main.HumanModel.BodyModel.Right.ShoulderArm.Muscles.*"), "AnyRefObject"
+        ObjSearch(bodyPath + "Right.ShoulderArm.Muscles.*"), "AnyRefObject"
       )
     ),
     "AnyMuscle"
   );
-  AnyInt OldStructure = bool(NumElemOf(arm_muscles_30_location));
+  AnyInt legacyArmMuscles = assert(eqfun(bool(NumElemOf(armMuscleReferences)), expectedLegacyMuscles));
 
-  #if BM_COMPATIBILITY_MUSCLE_STRUCTURE == ON
-      AnyInt testOldStructureFound = assert(OldStructure);
-  #else
-    AnyInt testOldStructureNotFound = assert(not(OldStructure));
-  #endif
+  AnyString segmentsTrunkPath = bodyPath + "Trunk.Segments.";
+  AnyInt expectedLegacyCount = BM_COMPATIBILITY_BODYMODEL_STRUCTURE;
+  AnyInt trunkSegments = assert(eqfun(NumElemOf(ObjSearch(bodyPath + "Trunk.Segments")), 1));
+  AnyInt armSegments = assert(eqfun(NumElemOf(ObjSearch(bodyPath + "Right.ShoulderArm.Segments")), 1));
+  AnyInt legSegments = assert(eqfun(NumElemOf(ObjSearch(bodyPath + "Right.Leg.Segments")), 1));
+  AnyInt legacyThoraxSegments = assert(eqfun(NumElemOf(ObjSearch(bodyPath + "Trunk.SegmentsThorax")), expectedLegacyCount));
+  AnyInt legacyArmSegments = assert(eqfun(NumElemOf(ObjSearch(bodyPath + "Right.ShoulderArm.Seg")), expectedLegacyCount));
+  AnyInt legacyLegSegments = assert(eqfun(NumElemOf(ObjSearch(bodyPath + "Right.Leg.Seg")), expectedLegacyCount));
 
-
-  #if BM_COMPATIBILITY_BODYMODEL_STRUCTURE == ON
-    // check that both the old and new structure exists (not complete check)
-    AnyFolder &bm = Main.HumanModel.BodyModel;
-    AnyFolder &trunk = bm.Trunk;
-    AnyFolder &rArm = bm.Right.ShoulderArm;
-    AnyFolder &rLeg = bm.Right.Leg;
-
-    // Segments folder
-    AnyFolder &seg_trunk_old = trunk.SegmentsThorax;
-    AnyFolder &seg_rArm_old = rArm.Seg;
-    AnyFolder &seg_rLeg_old = rLeg.Seg;
-
-    AnyFolder &seg_trunk_new = trunk.Segments;
-    AnyFolder &seg_rArm_new = rArm.Segments;
-    AnyFolder &seg_rLeg_new = rLeg.Segments;
-  #endif
+  AnyInt legacyLumbarBuckle = assert(eqfun(NumElemOf(ObjSearch(segmentsTrunkPath + "L3Seg.BuckleContactNode")), expectedLegacyCount));
+  AnyInt legacyLumbarRightContact = assert(eqfun(NumElemOf(ObjSearch(segmentsTrunkPath + "L3Seg.L3RContactNode")), expectedLegacyCount));
+  AnyInt legacyLumbarLeftContact = assert(eqfun(NumElemOf(ObjSearch(segmentsTrunkPath + "L3Seg.L3LContactNode")), expectedLegacyCount));
+  AnyInt legacyCervicalEndplate = assert(eqfun(NumElemOf(ObjSearch(segmentsTrunkPath + "C7Seg.SuperiorEndplateNodeR")), expectedLegacyCount));
 };
