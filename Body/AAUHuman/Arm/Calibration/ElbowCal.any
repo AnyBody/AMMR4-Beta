@@ -256,10 +256,12 @@ AnyFolder ElbowCal ={
 
   AnyString MusPrefix = CompleteNameOf(&.SideHumanFolderRef.ShoulderArm.Muscles);
 
-  // Use physiological fiber-length operating range [0.6, 1.2] (matching RValues.RMinDefault/RMaxDefault)
-  // rather than [0.5, 1.0], so elbow flexors peak near mid-flexion (~75-90 deg) instead of full extension (0 deg).
-  AnyFloat RMin = DesignVar(0.6);
-  AnyFloat RMax = DesignVar(1.2);
+  // Default to physiological fiber-length operating range [0.6, 1.2] (matching RValues.RMinDefault/RMaxDefault)
+  // when Calibration.RMin/RMax remain at their AMMR defaults (0.5 / 1.0), so elbow flexors peak near mid-flexion
+  // (~75-90 deg) instead of full extension (0 deg). Custom global Calibration.RMin/RMax values still propagate
+  // to the elbow, and ElbowCal.RMin/RMax can also be overridden directly via `??=`.
+  AnyFloat RMin ??= iffun(eqfun(..RMin, 0.5), 0.6, ..RMin);
+  AnyFloat RMax ??= iffun(eqfun(..RMax, 1.0), 1.2, ..RMax);
 
   AnyObjectPtrArray BicepsBrachiiBreveMuscles = ObjSearch(MusPrefix+".*.BicepsBrachiiBreve", "AnyMuscle");
   AnyFloat  BicepsBrachiiBreveRmin = repmat(NumElemOf(BicepsBrachiiBreveMuscles), RMin);
