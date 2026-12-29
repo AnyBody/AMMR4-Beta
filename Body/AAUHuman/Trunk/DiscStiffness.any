@@ -37,7 +37,7 @@
     AnyFloat ligExt      = coef*Ext;
     AnyFloat ligLatbend  = coef*Latbend;
 
-    #if BM_TRUNK_DISC_STIFFNESS == _DISC_STIFFNESS_NONE_
+    #if BM_TRUNK_LUMBAR_DISC_STIFFNESS == _DISC_STIFFNESS_NONE_
      AnyFunPolynomial Flexfun = {
        PolyCoef={{0, 0}};
      };
@@ -48,7 +48,7 @@
      AnyFunPolynomial &LBfun_L = Flexfun;
     #endif
 
-    #if BM_TRUNK_DISC_STIFFNESS == _DISC_STIFFNESS_LINEAR_
+    #if BM_TRUNK_LUMBAR_DISC_STIFFNESS == _DISC_STIFFNESS_LINEAR_
 
      AnyFunPolynomial Flexfun = {
        PolyCoef = -1*{{0, .ratio*.Flex+.ligFlex}};
@@ -67,30 +67,34 @@
 
     #endif
 
-    #if BM_TRUNK_DISC_STIFFNESS == _DISC_STIFFNESS_NONLINEAR_
+    #if BM_TRUNK_LUMBAR_DISC_STIFFNESS == _DISC_STIFFNESS_NONLINEAR_
       // K.S.Han et al. 2010 (in degrees, checked against Heuer et al.)
       //  #Flexion          -0.002x3 + 0.0141x2 - 0.4726x
       //  #Lateral bending  -0.0087x2 - 0.6989x
       //  #Axial rotation   -0.0061x3 - 1.0191x
+      // In these curves, positive x is flexion and right lateral bending.
+      // In the model, flexion and left lateral bending give a negative angle.
+      // The model curves are thus F(x) = -M(-x): the x2 terms change sign.
+      // The ligament contribution increases the restoring moment, as in the linear curves.
 
-
-      // Flexion-extension curve is not symmetric
+      // Flexion-extension curve is not symmetric: flexion is less stiff than extension
       AnyFunPolynomial Flexfun = {
-        PolyCoef = {{0,-0.4726 + .ligFlex, 0.0141, -0.002,0}};
+        PolyCoef = {{0, -0.4726 - .ligFlex, -0.0141, -0.002, 0}};
       };
 
       AnyFunPolynomial Extfun = {
-        PolyCoef = {{0,-0.4726 + .ligFlex, 0.0141, -0.002,0}};
+        PolyCoef = {{0, -0.4726 - .ligExt, -0.0141, -0.002, 0}};
       };
 
       AnyFunPolynomial ARfun = {
-        PolyCoef = {{0, -1.0191+ .ligAxialRot,0,-0.0061}}; // symmetric for R/L ax.rotations
+        PolyCoef = {{0, -1.0191 - .ligAxialRot, 0, -0.0061}}; // symmetric for R/L ax.rotations
       };
+      // Lateral bending curve is mirrored to the left side, so both sides become stiffer with angle
       AnyFunPolynomial LBfun_R = {
-        PolyCoef = {{0, -0.6989+ .ligLatbend, -0.0087,0}};
+        PolyCoef = {{0, -0.6989 - .ligLatbend, -0.0087, 0}};
       };
       AnyFunPolynomial LBfun_L = {
-        PolyCoef = {{0, -0.6989+ .ligLatbend, 0.0087,0}};
+        PolyCoef = {{0, -0.6989 - .ligLatbend, 0.0087, 0}};
       };
     #endif
 

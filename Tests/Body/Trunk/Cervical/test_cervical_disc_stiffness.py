@@ -120,6 +120,73 @@ def test_lumbar_and_cervical_disc_curves_follow_physical_flexion(flexion):
         assert force * angle < 0
 
 
+def test_lumbar_disc_stiffness_switch_overrides_global_switch():
+    model = Path(__file__).parents[1] / "Thoracic" / "test_trunk_load_pos.any"
+    disc = "Main.HumanModel.BodyModel.Trunk.ElasticElements."
+    lumbar = disc + "DiscStiffness.Flexfun.PolyCoef"
+    cervical = disc + "CervicalDiscStiffness.Flexfun.PolyCoef"
+    result = AnyPyProcess(
+        num_processes=1, anybodycon_path=pytest.anytest.ams_path
+    ).start_macro([[
+        mc.Load(model, defs={
+            "TEST_NAME": '"test_regional_disc_switch"',
+            "TEST_CUSTOM_SCALING": "0",
+            "BM_TRUNK_THORACIC_MODEL": "0",
+            "BM_TRUNK_CAVITY_MODEL": "0",
+            "BM_TRUNK_DISC_STIFFNESS": "1",
+            "BM_TRUNK_LUMBAR_DISC_STIFFNESS": "0",
+            "BM_TRUNK_CERVICAL_DISC_STIFFNESS": "1",
+        }),
+        mc.Dump(lumbar),
+        mc.Dump(cervical),
+    ]])[0]
+    assert "ERROR" not in result, result.get("ERROR")
+    assert result[lumbar][0] == pytest.approx([0, 0])
+    assert result[cervical][0][1] != 0
+
+
+@pytest.mark.parametrize("ligaments", [0, 1])
+def test_lumbar_nonlinear_disc_curves_restore_neutral(ligaments):
+    model = Path(__file__).parents[1] / "Thoracic" / "test_trunk_load_pos.any"
+    disc = "Main.HumanModel.BodyModel.Trunk.ElasticElements.DiscStiffness."
+    # Model angles: flexion and left bending are negative.
+    curves = (
+        ("Flexfun", -1), ("Extfun", 1), ("ARfun", 1), ("ARfun", -1),
+        ("LBfun_L", -1), ("LBfun_R", 1),
+    )
+    names = sorted({name for name, _ in curves})
+    result = AnyPyProcess(
+        num_processes=1, anybodycon_path=pytest.anytest.ams_path
+    ).start_macro([[
+        mc.Load(model, defs={
+            "TEST_NAME": '"test_lumbar_nonlinear_disc"',
+            "TEST_CUSTOM_SCALING": "0",
+            "BM_TRUNK_THORACIC_MODEL": "0",
+            "BM_TRUNK_CAVITY_MODEL": "0",
+            "BM_TRUNK_LUMBAR_DISC_STIFFNESS": "2",
+            "BM_TRUNK_LUMBAR_LIGAMENTS": str(ligaments),
+        }),
+        *[mc.Dump(disc + name + ".PolyCoef") for name in names],
+    ]])[0]
+    assert "ERROR" not in result, result.get("ERROR")
+
+    def moment(name, angle):
+        coefficients = result[disc + name + ".PolyCoef"][0]
+        return sum(c * angle**i for i, c in enumerate(coefficients))
+
+    for name, side in curves:
+        for magnitude in (1, 5, 10, 15):
+            angle = side * magnitude
+            assert moment(name, angle) * angle < 0, (name, angle)
+    for magnitude in (5, 10, 15):
+        flexion = abs(moment("Flexfun", -magnitude))
+        extension = abs(moment("Extfun", magnitude))
+        assert flexion < extension
+        assert abs(moment("LBfun_L", -magnitude)) == pytest.approx(
+            abs(moment("LBfun_R", magnitude))
+        )
+
+
 @pytest.mark.parametrize("side", [1, -1])
 def test_lateral_disc_curve_follows_bending_not_axial_rotation(side):
     model = Path(__file__).parents[1] / "Thoracic" / "test_trunk_load_pos.any"
@@ -153,6 +220,12 @@ def test_lateral_disc_curve_follows_bending_not_axial_rotation(side):
             ),
         ])
     commands.append(mc.OperationRun("Main.Study.Kinematics"))
+    segments = trunk + "Segments."
+    commands.extend([
+        mc.Dump(segments + "SkullSeg.r"),
+        mc.Dump(segments + "PelvisSeg.r"),
+        mc.Dump(segments + "PelvisSeg.Axes"),
+    ])
     for folder, joint, moment in regions:
         commands.extend([
             mc.Dump(trunk + "Joints." + joint + ".rotAnatomical.Pos"),
@@ -169,18 +242,27 @@ def test_lateral_disc_curve_follows_bending_not_axial_rotation(side):
     ).start_macro([commands])[0]
     assert "ERROR" not in result, result.get("ERROR")
 
+    # Pelvis segment z points to the right (see HipJointRight in PelvisSeg.any).
+    skull = result[segments + "SkullSeg.r"]
+    pelvis = result[segments + "PelvisSeg.r"]
+    pelvis_axes = result[segments + "PelvisSeg.Axes"]
+    rightward = sum(
+        (skull[i] - pelvis[i]) * pelvis_axes[i][2] for i in range(3)
+    )
+    assert rightward * side > 0
+
     for folder, joint, moment in regions:
         rotation = result[trunk + "Joints." + joint + ".rotAnatomical.Pos"]
         assert rotation[2] * side > 0
         assert rotation[1] * side < 0
         assert result[
             folder + moment + ".IsLeftLateralBending"
-        ] == int(side > 0)
+        ] == int(side < 0)
 
     lumbar_angle = math.degrees(
         result[trunk + "Joints.Lumbar.L4L5.rotAnatomical.Pos"][2]
     )
-    curve = "LBfun_L" if side > 0 else "LBfun_R"
+    curve = "LBfun_L" if side < 0 else "LBfun_R"
     coefficients = result[lumbar + curve + ".PolyCoef"][0]
     expected_force = sum(
         coefficient * lumbar_angle**order

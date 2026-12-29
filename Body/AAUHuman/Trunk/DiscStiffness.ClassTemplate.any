@@ -5,7 +5,8 @@
 /// JNT provides rotAnatomical; its angles are converted to degrees before
 /// applying Flexfun, Extfun, ARfun, and LBfun_L/R available to the instance.
 /// rot.Pos follows Z-Y-X order: extension/flexion, axial rotation, and lateral bending.
-/// Negative sagittal angle and positive lateral bending select Flexfun and LBfun_L.
+/// Negative sagittal angle (flexion) selects Flexfun.
+/// Negative lateral bending angle (left bending) selects LBfun_L.
 /// It does not change the angle or the sign of the restoring moment F.
 /// __CLASS__ defaults to AnyForce.
 #class_template TrunkIVDiscMoment(
@@ -13,7 +14,7 @@
   __CLASS__ = AnyForce
 ){
   AnyIntVar IsFlexion = gtfun(-rot.Pos[0],0);
-  AnyIntVar IsLeftLateralBending = gtfun(rot.Pos[2],0);
+  AnyIntVar IsLeftLateralBending = gtfun(-rot.Pos[2],0);
   AnyIntVar A = IsFlexion;
   AnyIntVar B = IsLeftLateralBending;
   F = {

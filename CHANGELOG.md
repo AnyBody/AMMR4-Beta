@@ -115,6 +115,14 @@ segments based on whether they are marked as being part of the distribution.
 
   Only linear stiffness function is available for cervical discs currently.
 
+* Fixed the nonlinear lumbar disc stiffness ({bm_statement}`BM_TRUNK_LUMBAR_DISC_STIFFNESS` set to `_DISC_STIFFNESS_NONLINEAR_`):
+  * The ligament contribution now increases the restoring moment. Before, it decreased the moment, and with ligaments off
+    the disc moment pushed the joint away from the neutral position.
+  * The flexion-extension curve now follows the model sign convention (flexion is negative). Flexion is now less stiff than extension.
+  * The extension curve now uses the extension ligament contribution.
+  * The lateral bending curves now use the lateral bending angle to select the left or right side. Both sides now become
+    stiffer with angle.
+
 * New muscles are added in the neck region. These include iliocostalis cervicis, longus colli superior and inferior obliques, and additional fibers
   for longus colli (T2C3, T2C2, T1C3, T1C2).
 
