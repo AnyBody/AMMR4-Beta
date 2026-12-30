@@ -42,7 +42,7 @@ SacrumSeg = {
   #if BM_TRUNK_CAVITY_MODEL == _CAVITY_MODEL_VOLUME_
   AnyRefNode Disc7CenterNode = {sRel = .Scale(.Data.Disc7Center_pos);};
   #endif
-  AnyRefNode Nodes = {
+  Nodes = {
   #if BM_TRUNK_CAVITY_MODEL == _CAVITY_MODEL_VOLUME_
   #include "SacrumMuscleAttactmentNodes.any"
   #endif
@@ -121,7 +121,7 @@ SacrumSeg = {
 
 
 L5Seg = {
-  AnyRefNode Nodes = {
+  Nodes = {
     AnyRefNode Right = {
       AnyRefNode MultifidusLumborumL3L5NodeR = {sRel = ...Scale(...Data.Right.MultifidusLumborumL3L5Node_pos);};
       AnyRefNode MultifidusLumborumL5S1_1NodeR = {sRel = ...Scale(...Data.Right.MultifidusLumborumL5S1_1Node_pos);};
@@ -218,7 +218,7 @@ L5Seg = {
 }; // End of L5Seg
 
 L4Seg = {
-  AnyRefNode Nodes = {
+  Nodes = {
     AnyRefNode Right = {
       AnyRefNode MultifidusLumborumL2L4NodeR = {sRel = ...Scale(...Data.Right.MultifidusLumborumL2L4Node_pos);};
       AnyRefNode MultifidusLumborumL4S1_1NodeR = {sRel = ...Scale(...Data.Right.MultifidusLumborumL4S1_1Node_pos);};
@@ -332,7 +332,7 @@ L3Seg = {
   Left = {
     AnyRefNode ICSpringSupNode        = { sRel =  .Scale(..Data.Left.ICSpringSupNode_pos); };
   };
-  AnyRefNode Nodes = {
+  Nodes = {
     AnyRefNode Right = {
       AnyRefNode MultifidusLumborumL1L3NodeR = {sRel = ...Scale(...Data.Right.MultifidusLumborumL1L3Node_pos);};
       AnyRefNode MultifidusLumborumL3L5NodeR = {sRel = ...Scale(...Data.Right.MultifidusLumborumL3L5Node_pos);};
@@ -464,7 +464,7 @@ L2Seg = {
   Left = {
     AnyRefNode ICSpringSupNode        = { sRel =  .Scale(..Data.Left.ICSpringSupNode_pos); };
   };
-  AnyRefNode Nodes = {
+  Nodes = {
     AnyRefNode Right = {
       AnyRefNode MultifidusLumborumL2L4NodeR = {sRel = ...Scale(...Data.Right.MultifidusLumborumL2L4Node_pos);};
       AnyRefNode MultifidusLumborumL2L5_1NodeR = {sRel = ...Scale(...Data.Right.MultifidusLumborumL2L5_1Node_pos);};
@@ -599,7 +599,7 @@ L1Seg = {
   Left = {
     AnyRefNode ICSpringSupNode        = { sRel =  .Scale(..Data.Left.ICSpringSupNode_pos); };
   };
-  AnyRefNode Nodes = {
+  Nodes = {
     AnyRefNode Right = {
       AnyRefNode MultifidusLumborumL1L3NodeR = {sRel = ...Scale(...Data.Right.MultifidusLumborumL1L3Node_pos);};
       AnyRefNode MultifidusLumborumL1L4NodeR = {sRel = ...Scale(...Data.Right.MultifidusLumborumL1L4Node_pos);};

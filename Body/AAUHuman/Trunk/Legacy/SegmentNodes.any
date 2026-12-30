@@ -1,0 +1,33 @@
+#if BM_COMPATIBILITY_BODYMODEL_STRUCTURE == ON
+
+#define LEGACY_LUMBAR_CONTACTS(LEVEL) \
+  LEVEL##Seg = { \
+    AnyRefNode &BuckleContactNode = Nodes.Contacts.Buckle; \
+    AnyRefNode &LEVEL##RContactNode = Nodes.Contacts.Right; \
+    AnyRefNode &LEVEL##LContactNode = Nodes.Contacts.Left; \
+  };
+
+LEGACY_LUMBAR_CONTACTS(L1)
+LEGACY_LUMBAR_CONTACTS(L2)
+LEGACY_LUMBAR_CONTACTS(L3)
+LEGACY_LUMBAR_CONTACTS(L4)
+LEGACY_LUMBAR_CONTACTS(L5)
+#undef LEGACY_LUMBAR_CONTACTS
+
+// Legacy landmarks use the segment axes, not the endplate axes.
+#define LEGACY_CERVICAL_ENDPLATE(LEVEL) \
+  LEVEL##Seg = { \
+    AnyRefNode SuperiorEndplateAnteriorNode = {sRel = .Superior.Endplate.AnteriorNode.sRel;}; \
+    AnyRefNode SuperiorEndplatePosteriorNode = {sRel = .Superior.Endplate.PosteriorNode.sRel;}; \
+    AnyRefNode SuperiorEndplateNodeR = {sRel = .Superior.Endplate.RightNode.sRel;}; \
+    AnyRefNode SuperiorEndplateNodeL = {sRel = .Superior.Endplate.LeftNode.sRel;}; \
+  };
+
+LEGACY_CERVICAL_ENDPLATE(C3)
+LEGACY_CERVICAL_ENDPLATE(C4)
+LEGACY_CERVICAL_ENDPLATE(C5)
+LEGACY_CERVICAL_ENDPLATE(C6)
+LEGACY_CERVICAL_ENDPLATE(C7)
+#undef LEGACY_CERVICAL_ENDPLATE
+
+#endif

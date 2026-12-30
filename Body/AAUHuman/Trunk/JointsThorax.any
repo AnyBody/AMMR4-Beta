@@ -2,70 +2,59 @@
 
   AnySphericalJoint &T12L1 = .Lumbar.T12L1;
 
-  TrunkIVJointSpherical T11T12(
+  TrunkIVJoint T11T12(
     CRANIAL_SEG = T11,
-    CAUDAL_SEG = T12,
-    VERSION = deZee
+    CAUDAL_SEG = T12
   ) = {};
 
-  TrunkIVJointSpherical T10T11(
+  TrunkIVJoint T10T11(
     CRANIAL_SEG = T10,
-    CAUDAL_SEG = T11,
-    VERSION = deZee
+    CAUDAL_SEG = T11
   ) = {};
 
-  TrunkIVJointSpherical T9T10(
+  TrunkIVJoint T9T10(
     CRANIAL_SEG = T9,
-    CAUDAL_SEG = T10,
-    VERSION = deZee
+    CAUDAL_SEG = T10
   ) = {};
 
-  TrunkIVJointSpherical T8T9(
+  TrunkIVJoint T8T9(
     CRANIAL_SEG = T8,
-    CAUDAL_SEG = T9,
-    VERSION = deZee
+    CAUDAL_SEG = T9
   ) = {};
 
-  TrunkIVJointSpherical T7T8(
+  TrunkIVJoint T7T8(
     CRANIAL_SEG = T7,
-    CAUDAL_SEG = T8,
-    VERSION = deZee
+    CAUDAL_SEG = T8
   ) = {};
 
-  TrunkIVJointSpherical T6T7(
+  TrunkIVJoint T6T7(
     CRANIAL_SEG = T6,
-    CAUDAL_SEG = T7,
-    VERSION = deZee
+    CAUDAL_SEG = T7
   ) = {};
 
-  TrunkIVJointSpherical T5T6(
+  TrunkIVJoint T5T6(
     CRANIAL_SEG = T5,
-    CAUDAL_SEG = T6,
-    VERSION = deZee
+    CAUDAL_SEG = T6
   ) = {};
 
-  TrunkIVJointSpherical T4T5(
+  TrunkIVJoint T4T5(
     CRANIAL_SEG = T4,
-    CAUDAL_SEG = T5,
-    VERSION = deZee
+    CAUDAL_SEG = T5
   ) = {};
 
-  TrunkIVJointSpherical T3T4(
+  TrunkIVJoint T3T4(
     CRANIAL_SEG = T3,
-    CAUDAL_SEG = T4,
-    VERSION = deZee
+    CAUDAL_SEG = T4
   ) = {};
 
-  TrunkIVJointSpherical T2T3(
+  TrunkIVJoint T2T3(
     CRANIAL_SEG = T2,
-    CAUDAL_SEG = T3,
-    VERSION = deZee
+    CAUDAL_SEG = T3
   ) = {};
 
-  TrunkIVJointSpherical T1T2(
+  TrunkIVJoint T1T2(
     CRANIAL_SEG = T1,
-    CAUDAL_SEG = T2,
-    VERSION = deZee
+    CAUDAL_SEG = T2
   ) = {};
 
   #if BM_TRUNK_THORACIC_RHYTHM != OFF
@@ -121,37 +110,44 @@
         #endif  
     };
 
-  
-  
-    RhythmDriverBiLinear ExtensionRhythmDriver(NDIM=11, RELATIVE_TO_DOF=10, _REDEFINE_VARIABLES=On) = 
-    {
-        AnyFloat RhythmCoefficients ??= {0.087, 0.079, 0.075, 0.074, 0.075, 0.077, 0.085, 0.1, 0.112, 0.116, 0.122};
-        AnyFloat RhythmCoefficientsNegative ??= {0.167, 0.128, 0.107, 0.093, 0.082, 0.074, 0.07, 0.069, 0.067, 0.068, 0.076};
+    #include "Legacy/ThoracicRhythm.any"
+    #ifndef RHYTHM_ANGLE
+      #define RHYTHM_ANGLE Flexion
+      RhythmDriverBiLinear FlexionRhythmDriver(NDIM=11, RELATIVE_TO_DOF=10, _REDEFINE_VARIABLES=On) = {
+        AnyFloat RhythmCoefficients ??= DefaultFlexion;
+        AnyFloat RhythmCoefficientsNegative ??= DefaultExtension;
+      };
+      AnyKinEq &SagittalRhythmDriver = FlexionRhythmDriver;
+    #endif
+
+    SagittalRhythmDriver = {
+        // Both drivers use the same joint order, from T11-T12 to T1-T2.
+        AnyVector DefaultFlexion = {0.167, 0.128, 0.107, 0.093, 0.082, 0.074, 0.07, 0.069, 0.067, 0.068, 0.076};
+        AnyVector DefaultExtension = {0.087, 0.079, 0.075, 0.074, 0.075, 0.077, 0.085, 0.1, 0.112, 0.116, 0.122};
 
         // +/- 5 degree interval where rhythm transitions from one set of coefficients to the other
         AnyFloat TransitionInterval ??= 10*pi/180;
 
         Measures.Input = {
-          AnyKinMeasure& T11T12_ref = ......Interface.Trunk.IntervertebralAngles.T11T12.Extension;      
-          AnyKinMeasure& T10T11_ref = ......Interface.Trunk.IntervertebralAngles.T10T11.Extension;      
-          AnyKinMeasure& T9T10_ref = ......Interface.Trunk.IntervertebralAngles.T9T10.Extension;      
-          AnyKinMeasure& T8T9_ref = ......Interface.Trunk.IntervertebralAngles.T8T9.Extension;      
-          AnyKinMeasure& T7T8_ref = ......Interface.Trunk.IntervertebralAngles.T7T8.Extension;      
-          AnyKinMeasure& T6T7_ref = ......Interface.Trunk.IntervertebralAngles.T6T7.Extension;      
-          AnyKinMeasure& T5T6_ref = ......Interface.Trunk.IntervertebralAngles.T5T6.Extension;      
-          AnyKinMeasure& T4T5_ref = ......Interface.Trunk.IntervertebralAngles.T4T5.Extension;      
-          AnyKinMeasure& T3T4_ref = ......Interface.Trunk.IntervertebralAngles.T3T4.Extension;      
-          AnyKinMeasure& T2T3_ref = ......Interface.Trunk.IntervertebralAngles.T2T3.Extension;      
-          AnyKinMeasure& T1T2_ref = ......Interface.Trunk.IntervertebralAngles.T1T2.Extension;      
+          AnyKinMeasure &T11T12_ref = ......Interface.Trunk.IntervertebralAngles.T11T12.RHYTHM_ANGLE;
+          AnyKinMeasure &T10T11_ref = ......Interface.Trunk.IntervertebralAngles.T10T11.RHYTHM_ANGLE;
+          AnyKinMeasure &T9T10_ref = ......Interface.Trunk.IntervertebralAngles.T9T10.RHYTHM_ANGLE;
+          AnyKinMeasure &T8T9_ref = ......Interface.Trunk.IntervertebralAngles.T8T9.RHYTHM_ANGLE;
+          AnyKinMeasure &T7T8_ref = ......Interface.Trunk.IntervertebralAngles.T7T8.RHYTHM_ANGLE;
+          AnyKinMeasure &T6T7_ref = ......Interface.Trunk.IntervertebralAngles.T6T7.RHYTHM_ANGLE;
+          AnyKinMeasure &T5T6_ref = ......Interface.Trunk.IntervertebralAngles.T5T6.RHYTHM_ANGLE;
+          AnyKinMeasure &T4T5_ref = ......Interface.Trunk.IntervertebralAngles.T4T5.RHYTHM_ANGLE;
+          AnyKinMeasure &T3T4_ref = ......Interface.Trunk.IntervertebralAngles.T3T4.RHYTHM_ANGLE;
+          AnyKinMeasure &T2T3_ref = ......Interface.Trunk.IntervertebralAngles.T2T3.RHYTHM_ANGLE;
+          AnyKinMeasure &T1T2_ref = ......Interface.Trunk.IntervertebralAngles.T1T2.RHYTHM_ANGLE;
         };
 
         #if BM_TRUNK_THORACIC_RHYTHM == _RHYTHM_SOFT_
           CType = repmat(nDim, Soft);
         #endif  
     };
-    
+    #undef RHYTHM_ANGLE
 
-    
     #if BM_TRUNK_LUMBAR_THORACIC_LINK
     RhythmDriverBiLinear LumbarThroacicExtensionLinkDriver(NDIM=2, _REDEFINE_VARIABLES=On) = 
     {

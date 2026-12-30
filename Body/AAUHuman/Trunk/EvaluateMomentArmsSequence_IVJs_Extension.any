@@ -794,7 +794,7 @@ Trunk = {
     };
   };
   
-  AnyFolder T1C7Extension={   
+  AnyFolder C7T1Extension={
     // Change the following variables to adjust the moment arm study
     AnyVector RangeOfMotion ??= DesignVar({-5,5});
     
@@ -803,39 +803,39 @@ Trunk = {
     AnyFolder &TrunkHumanInterfaceRef = ...BodyModel.Interface.Trunk;
     #include "EvaluateMomentArmsStudy_IVJs.any"
     #include "IncludeArms_In_MomentArmStudy.any"
-    AnyString OutputFileName = "MomentArms_Trunk_T1C7Extension";
+    AnyString OutputFileName = "MomentArms_Trunk_C7T1Extension";
     Model.Drivers = {
       AnyKinEqSimpleDriver TrunkDriver= {
         AnyKinMeasure& TrunkMeasure = ....Measure_Spine;
         DriverPos = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,...RangeOfMotion[0], //T1C7
-          0,0,0, //C7C6
-          0,0,0, //C6C5
-          0,0,0, //C5C4
-          0,0,0, //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,...RangeOfMotion[0], //C7T1
+          0,0,0, //C6C7
+          0,0,0, //C5C6
+          0,0,0, //C4C5
+          0,0,0, //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;
         DriverVel = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,...RangeOfMotion[1]-...RangeOfMotion[0], //T1C7
-          0,0,0, //C7C6
-          0,0,0, //C6C5
-          0,0,0, //C5C4
-          0,0,0, //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,...RangeOfMotion[1]-...RangeOfMotion[0], //C7T1
+          0,0,0, //C6C7
+          0,0,0, //C5C6
+          0,0,0, //C4C5
+          0,0,0, //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;  
       };
     };
   };
   
-  AnyFolder C7C6Extension={   
+  AnyFolder C6C7Extension={
     // Change the following variables to adjust the moment arm study
     AnyVector RangeOfMotion ??= DesignVar({-5,5});
     
@@ -844,39 +844,39 @@ Trunk = {
     AnyFolder &TrunkHumanInterfaceRef = ...BodyModel.Interface.Trunk;
     #include "EvaluateMomentArmsStudy_IVJs.any"
     #include "IncludeArms_In_MomentArmStudy.any"
-    AnyString OutputFileName = "MomentArms_Trunk_C7C6Extension";
+    AnyString OutputFileName = "MomentArms_Trunk_C6C7Extension";
     Model.Drivers = {
       AnyKinEqSimpleDriver TrunkDriver= {
         AnyKinMeasure& TrunkMeasure = ....Measure_Spine;
         DriverPos = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          0,0,...RangeOfMotion[0], //C7C6
-          0,0,0, //C6C5
-          0,0,0, //C5C4
-          0,0,0, //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,0, //C7T1
+          0,0,...RangeOfMotion[0], //C6C7
+          0,0,0, //C5C6
+          0,0,0, //C4C5
+          0,0,0, //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;
         DriverVel = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          0,0,...RangeOfMotion[1]-...RangeOfMotion[0], //C7C6
-          0,0,0, //C6C5
-          0,0,0, //C5C4
-          0,0,0, //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,0, //C7T1
+          0,0,...RangeOfMotion[1]-...RangeOfMotion[0], //C6C7
+          0,0,0, //C5C6
+          0,0,0, //C4C5
+          0,0,0, //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;  
       };
     };
   };
 
-  AnyFolder C6C5Extension={   
+  AnyFolder C5C6Extension={
     // Change the following variables to adjust the moment arm study
     AnyVector RangeOfMotion ??= DesignVar({-5,5});
     
@@ -885,39 +885,39 @@ Trunk = {
     AnyFolder &TrunkHumanInterfaceRef = ...BodyModel.Interface.Trunk;
     #include "EvaluateMomentArmsStudy_IVJs.any"
     #include "IncludeArms_In_MomentArmStudy.any"
-    AnyString OutputFileName = "MomentArms_Trunk_C6C5Extension";
+    AnyString OutputFileName = "MomentArms_Trunk_C5C6Extension";
     Model.Drivers = {
       AnyKinEqSimpleDriver TrunkDriver= {
         AnyKinMeasure& TrunkMeasure = ....Measure_Spine;
         DriverPos = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          0,0,0, //C7C6
-          0,0,...RangeOfMotion[0], //C6C5
-          0,0,0, //C5C4
-          0,0,0, //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,0, //C7T1
+          0,0,0, //C6C7
+          0,0,...RangeOfMotion[0], //C5C6
+          0,0,0, //C4C5
+          0,0,0, //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;
         DriverVel = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          0,0,0, //C7C6
-          0,0,...RangeOfMotion[1]-...RangeOfMotion[0], //C6C5
-          0,0,0, //C5C4
-          0,0,0, //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,0, //C7T1
+          0,0,0, //C6C7
+          0,0,...RangeOfMotion[1]-...RangeOfMotion[0], //C5C6
+          0,0,0, //C4C5
+          0,0,0, //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;  
       };
     };
   };
 
-  AnyFolder C5C4Extension={   
+  AnyFolder C4C5Extension={
     // Change the following variables to adjust the moment arm study
     AnyVector RangeOfMotion ??= DesignVar({-5,5});
     
@@ -926,39 +926,39 @@ Trunk = {
     AnyFolder &TrunkHumanInterfaceRef = ...BodyModel.Interface.Trunk;
     #include "EvaluateMomentArmsStudy_IVJs.any"
     #include "IncludeArms_In_MomentArmStudy.any"
-    AnyString OutputFileName = "MomentArms_Trunk_C5C4Extension";
+    AnyString OutputFileName = "MomentArms_Trunk_C4C5Extension";
     Model.Drivers = {
       AnyKinEqSimpleDriver TrunkDriver= {
         AnyKinMeasure& TrunkMeasure = ....Measure_Spine;
         DriverPos = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          0,0,0, //C7C6
-          0,0,0, //C6C5
-          0,0,...RangeOfMotion[0], //C5C4
-          0,0,0, //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,0, //C7T1
+          0,0,0, //C6C7
+          0,0,0, //C5C6
+          0,0,...RangeOfMotion[0], //C4C5
+          0,0,0, //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;
         DriverVel = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          0,0,0, //C7C6
-          0,0,0, //C6C5
-          0,0,...RangeOfMotion[1]-...RangeOfMotion[0], //C5C4
-          0,0,0, //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,0, //C7T1
+          0,0,0, //C6C7
+          0,0,0, //C5C6
+          0,0,...RangeOfMotion[1]-...RangeOfMotion[0], //C4C5
+          0,0,0, //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;  
       };
     };
   };
 
-  AnyFolder C4C3Extension={   
+  AnyFolder C3C4Extension={
     // Change the following variables to adjust the moment arm study
     AnyVector RangeOfMotion ??= DesignVar({-5,5});
     
@@ -967,39 +967,39 @@ Trunk = {
     AnyFolder &TrunkHumanInterfaceRef = ...BodyModel.Interface.Trunk;
     #include "EvaluateMomentArmsStudy_IVJs.any"
     #include "IncludeArms_In_MomentArmStudy.any"
-    AnyString OutputFileName = "MomentArms_Trunk_C4C3Extension";
+    AnyString OutputFileName = "MomentArms_Trunk_C3C4Extension";
     Model.Drivers = {
       AnyKinEqSimpleDriver TrunkDriver= {
         AnyKinMeasure& TrunkMeasure = ....Measure_Spine;
         DriverPos = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          0,0,0, //C7C6
-          0,0,0, //C6C5
-          0,0,0, //C5C4
-          0,0,...RangeOfMotion[0], //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,0, //C7T1
+          0,0,0, //C6C7
+          0,0,0, //C5C6
+          0,0,0, //C4C5
+          0,0,...RangeOfMotion[0], //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;
         DriverVel = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          0,0,0, //C7C6
-          0,0,0, //C6C5
-          0,0,0, //C5C4
-          0,0,...RangeOfMotion[1]-...RangeOfMotion[0], //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,0, //C7T1
+          0,0,0, //C6C7
+          0,0,0, //C5C6
+          0,0,0, //C4C5
+          0,0,...RangeOfMotion[1]-...RangeOfMotion[0], //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;  
       };
     };
   };
 
-  AnyFolder C3C2Extension={   
+  AnyFolder C2C3Extension={
     // Change the following variables to adjust the moment arm study
     AnyVector RangeOfMotion ??= DesignVar({-5,5});
     
@@ -1008,39 +1008,39 @@ Trunk = {
     AnyFolder &TrunkHumanInterfaceRef = ...BodyModel.Interface.Trunk;
     #include "EvaluateMomentArmsStudy_IVJs.any"
     #include "IncludeArms_In_MomentArmStudy.any"
-    AnyString OutputFileName = "MomentArms_Trunk_C3C2Extension";
+    AnyString OutputFileName = "MomentArms_Trunk_C2C3Extension";
     Model.Drivers = {
       AnyKinEqSimpleDriver TrunkDriver= {
         AnyKinMeasure& TrunkMeasure = ....Measure_Spine;
         DriverPos = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          0,0,0, //C7C6
-          0,0,0, //C6C5
-          0,0,0, //C5C4
-          0,0,0, //C4C3
-          0,0,...RangeOfMotion[0], //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,0, //C7T1
+          0,0,0, //C6C7
+          0,0,0, //C5C6
+          0,0,0, //C4C5
+          0,0,0, //C3C4
+          0,0,...RangeOfMotion[0], //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;
         DriverVel = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          0,0,0, //C7C6
-          0,0,0, //C6C5
-          0,0,0, //C5C4
-          0,0,0, //C4C3
-          0,0,...RangeOfMotion[1]-...RangeOfMotion[0], //C3C2
-          0, //C2C1
-          0, //C1C0
+          0,0,0, //C7T1
+          0,0,0, //C6C7
+          0,0,0, //C5C6
+          0,0,0, //C4C5
+          0,0,0, //C3C4
+          0,0,...RangeOfMotion[1]-...RangeOfMotion[0], //C2C3
+          0, //C1C2
+          0, //C0C1
         }*pi/180;  
       };
     };
   };
 
-//  AnyFolder C2C1Extension={   
+//  AnyFolder C1C2Extension={
 //    // Change the following variables to adjust the moment arm study
 //    AnyVector RangeOfMotion ??= DesignVar({-5,5});
 //    
@@ -1049,39 +1049,39 @@ Trunk = {
 //    AnyFolder &TrunkHumanInterfaceRef = ...BodyModel.Interface.Trunk;
 //    #include "EvaluateMomentArmsStudy_IVJs.any"
 //    #include "IncludeArms_In_MomentArmStudy.any"
-//    AnyString OutputFileName = "MomentArms_Trunk_C2C1Extension";
+//    AnyString OutputFileName = "MomentArms_Trunk_C1C2Extension";
 //    Model.Drivers = {
 //      AnyKinEqSimpleDriver TrunkDriver= {
 //        AnyKinMeasure& TrunkMeasure = ....Measure_Spine;
 //        DriverPos = {
 //          0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
 //          0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-//          0,0,0, //T1C7
-//          0,0,0, //C7C6
-//          0,0,0, //C6C5
-//          0,0,0, //C5C4
-//          0,0,0, //C4C3
-//          0,0,0, //C3C2
-//          0, //C2C1
-//          0, //C1C0
+//          0,0,0, //C7T1
+//          0,0,0, //C6C7
+//          0,0,0, //C5C6
+//          0,0,0, //C4C5
+//          0,0,0, //C3C4
+//          0,0,0, //C2C3
+//          0, //C1C2
+//          0, //C0C1
 //        }*pi/180;
 //        DriverVel = {
 //          0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
 //          0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-//          0,0,0, //T1C7
-//          0,0,0, //C7C6
-//          0,0,0, //C6C5
-//          0,0,0, //C5C4
-//          0,0,0, //C4C3
-//          0,0,0, //C3C2
-//          0, //C2C1
-//          0, //C1C0
+//          0,0,0, //C7T1
+//          0,0,0, //C6C7
+//          0,0,0, //C5C6
+//          0,0,0, //C4C5
+//          0,0,0, //C3C4
+//          0,0,0, //C2C3
+//          0, //C1C2
+//          0, //C0C1
 //        }*pi/180;  
 //      };
 //    };
 //  };
 
-  AnyFolder C1C0Extension={   
+  AnyFolder C0C1Extension={
     // Change the following variables to adjust the moment arm study
     AnyVector RangeOfMotion ??= DesignVar({-5,5});
     
@@ -1090,33 +1090,33 @@ Trunk = {
     AnyFolder &TrunkHumanInterfaceRef = ...BodyModel.Interface.Trunk;
     #include "EvaluateMomentArmsStudy_IVJs.any"
     #include "IncludeArms_In_MomentArmStudy.any"
-    AnyString OutputFileName = "MomentArms_Trunk_C1C0Extension";
+    AnyString OutputFileName = "MomentArms_Trunk_C0C1Extension";
     Model.Drivers = {
       AnyKinEqSimpleDriver TrunkDriver= {
         AnyKinMeasure& TrunkMeasure = ....Measure_Spine;
         DriverPos = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          0,0,0, //C7C6
-          0,0,0, //C6C5
-          0,0,0, //C5C4
-          0,0,0, //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          ...RangeOfMotion[0], //C1C0
+          0,0,0, //C7T1
+          0,0,0, //C6C7
+          0,0,0, //C5C6
+          0,0,0, //C4C5
+          0,0,0, //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          ...RangeOfMotion[0], //C0C1
         }*pi/180;
         DriverVel = {
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Lumbar
           0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0, //Thoracic
-          0,0,0, //T1C7
-          0,0,0, //C7C6
-          0,0,0, //C6C5
-          0,0,0, //C5C4
-          0,0,0, //C4C3
-          0,0,0, //C3C2
-          0, //C2C1
-          ...RangeOfMotion[1]-...RangeOfMotion[0], //C1C0
+          0,0,0, //C7T1
+          0,0,0, //C6C7
+          0,0,0, //C5C6
+          0,0,0, //C4C5
+          0,0,0, //C3C4
+          0,0,0, //C2C3
+          0, //C1C2
+          ...RangeOfMotion[1]-...RangeOfMotion[0], //C0C1
         }*pi/180;  
       };
     };
@@ -1210,13 +1210,13 @@ Run_all_studies ={
   AnyOperation &T3T4Extension = .Trunk.T3T4Extension.Run; 
   AnyOperation &T2T3Extension = .Trunk.T2T3Extension.Run; 
   AnyOperation &T1T2Extension = .Trunk.T1T2Extension.Run; 
-  AnyOperation &T1C7Extension = .Trunk.T1C7Extension.Run; 
-  AnyOperation &C7C6Extension = .Trunk.C7C6Extension.Run; 
-  AnyOperation &C6C5Extension = .Trunk.C6C5Extension.Run; 
-  AnyOperation &C5C4Extension = .Trunk.C5C4Extension.Run; 
-  AnyOperation &C4C3Extension = .Trunk.C4C3Extension.Run; 
-  AnyOperation &C3C2Extension = .Trunk.C3C2Extension.Run; 
-//  AnyOperation &C2C1Extension = .Trunk.C2C1Extension.Run; 
-  AnyOperation &C1C0Extension = .Trunk.C1C0Extension.Run; 
+  AnyOperation &C7T1Extension = .Trunk.C7T1Extension.Run;
+  AnyOperation &C6C7Extension = .Trunk.C6C7Extension.Run;
+  AnyOperation &C5C6Extension = .Trunk.C5C6Extension.Run;
+  AnyOperation &C4C5Extension = .Trunk.C4C5Extension.Run;
+  AnyOperation &C3C4Extension = .Trunk.C3C4Extension.Run;
+  AnyOperation &C2C3Extension = .Trunk.C2C3Extension.Run;
+//  AnyOperation &C1C2Extension = .Trunk.C1C2Extension.Run;
+  AnyOperation &C0C1Extension = .Trunk.C0C1Extension.Run;
 };
 

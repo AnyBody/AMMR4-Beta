@@ -27,6 +27,7 @@ AnyFolder Data = {
 AnyFolder Segments = {
   #include "SegmentsLumbar.any"
   #include "SegmentsCervicalSpine.any"
+  #include "SegmentsCervical.Muscles.any"
 
   // Thorax can be either rigid or deformable with more segments
   #if BM_TRUNK_THORACIC_MODEL == _THORACIC_MODEL_RIGID_
@@ -39,10 +40,11 @@ AnyFolder Segments = {
     #include "RibCageNodes.any"
   #endif
   AnyFolder &TrunkFrame = PelvisSeg.AnatomicalFrameTrunkScaling;
+  #include "Legacy/SegmentNodes.any"
 };
 
 // nodes for muscle attachments
-#include "NodesForThoracicMuscles.any"
+#include "SegmentsThorax.Muscles.any"
 #include "RibCageMuscleNodes.any"
 
 

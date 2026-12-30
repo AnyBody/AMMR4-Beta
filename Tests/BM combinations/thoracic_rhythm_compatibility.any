@@ -1,0 +1,27 @@
+#define TEST_NAME "custom_thoracic_rhythm"
+// These switches precede the model constants in the included test.
+#define BM_TRUNK_THORACIC_MODEL 1
+#define BM_TRUNK_CAVITY_MODEL 0
+#define BM_TRUNK_MUSCLES 0
+#define BM_ARM_LEFT 0
+#define BM_ARM_RIGHT 0
+#define BM_LEG_MODEL 0
+#include "../Body/Trunk/Thoracic/test_thorax_cavity_load.any"
+
+Main = {
+  AnyFolder &thorax = HumanModel.BodyModel.Trunk.Joints.Thorax;
+  AnyVector flexionWeights = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
+  AnyVector extensionWeights = flip(flexionWeights);
+  #if BM_COMPATIBILITY_BODYMODEL_STRUCTURE == ON
+    thorax.ExtensionRhythmDriver.RhythmCoefficients = Main.extensionWeights;
+    thorax.ExtensionRhythmDriver.RhythmCoefficientsNegative = Main.flexionWeights;
+  #else
+    thorax.FlexionRhythmDriver.RhythmCoefficients = Main.flexionWeights;
+    thorax.FlexionRhythmDriver.RhythmCoefficientsNegative = Main.extensionWeights;
+  #endif
+
+  AnyString thoraxPath = "Main.HumanModel.BodyModel.Trunk.Joints.Thorax.";
+  AnyInt expectedLegacyCount = BM_COMPATIBILITY_BODYMODEL_STRUCTURE;
+  AnyInt legacyDriver = assert(eqfun(NumElemOf(ObjSearch(thoraxPath + "ExtensionRhythmDriver")), expectedLegacyCount));
+  AnyInt currentDriver = assert(eqfun(NumElemOf(ObjSearch(thoraxPath + "FlexionRhythmDriver")), 1 - expectedLegacyCount));
+};

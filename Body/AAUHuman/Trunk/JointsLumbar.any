@@ -10,45 +10,34 @@ AnyReacForce SacrumPelvisReaction = {
   AnySphericalJoint &ref=.SacrumPelvis;
 };
 
-TrunkIVJointSpherical L5Sacrum(
+TrunkIVJoint L5Sacrum(
   CRANIAL_SEG=L5,
-  CAUDAL_SEG=Sacrum,
-  TYPE = Spherical,
-  VERSION = deZee
+  CAUDAL_SEG=Sacrum
 ) =  {};
 
-TrunkIVJointSpherical L4L5(
+TrunkIVJoint L4L5(
   CRANIAL_SEG=L4,
-  CAUDAL_SEG=L5,
-  TYPE = Spherical,
-  VERSION = deZee,
+  CAUDAL_SEG=L5
 ) =  {};
 
-TrunkIVJointSpherical L3L4(
+TrunkIVJoint L3L4(
   CRANIAL_SEG=L3,
-  CAUDAL_SEG=L4,
-  TYPE = Spherical,
-  VERSION = deZee,
+  CAUDAL_SEG=L4
 ) =  {};
 
-TrunkIVJointSpherical L2L3(
+TrunkIVJoint L2L3(
   CRANIAL_SEG=L2,
-  CAUDAL_SEG=L3,
-  TYPE = Spherical,
-  VERSION = deZee,
+  CAUDAL_SEG=L3
 ) =  {};
 
-TrunkIVJointSpherical L1L2(
+TrunkIVJoint L1L2(
   CRANIAL_SEG=L1,
-  CAUDAL_SEG=L2,
-  TYPE = Spherical,
-  VERSION = deZee,
+  CAUDAL_SEG=L2
 ) =  {};
 
-TrunkIVJointSpherical T12L1(
+TrunkIVJoint T12L1(
   CRANIAL_SEG = T12,
-  CAUDAL_SEG = L1,
-  VERSION = deZee
+  CAUDAL_SEG = L1
 ) = {};
 
 #if BM_TRUNK_LUMBAR_RHYTHM != OFF
@@ -60,14 +49,13 @@ TrunkIVJointSpherical T12L1(
 
      Measures.Input =
     {
-      AnyJoint &u1 = ...SacrumPelvis;
-      AnyJoint &u2 = ...L5Sacrum;
-      AnyJoint &u3 = ...L4L5;
-      AnyJoint &u4 = ...L3L4;
-      AnyJoint &u5 = ...L2L3;
-      AnyJoint &u6 = ...L1L2;
-      AnyJoint &u7 = ...T12L1;
-      MeasureOrganizer = {2, 5, 8, 11, 14, 17, 20};
+       AnyKinMeasure &SacrumPelvis_ref = ......Interface.Trunk.IntervertebralAngles.SacrumPelvis.Flexion;
+       AnyKinMeasure &L5Sacrum_ref = ......Interface.Trunk.IntervertebralAngles.L5Sacrum.Flexion;
+       AnyKinMeasure &L4L5_ref = ......Interface.Trunk.IntervertebralAngles.L4L5.Flexion;
+       AnyKinMeasure &L3L4_ref = ......Interface.Trunk.IntervertebralAngles.L3L4.Flexion;
+       AnyKinMeasure &L2L3_ref = ......Interface.Trunk.IntervertebralAngles.L2L3.Flexion;
+       AnyKinMeasure &L1L2_ref = ......Interface.Trunk.IntervertebralAngles.L1L2.Flexion;
+       AnyKinMeasure &T12L1_ref = ......Interface.Trunk.IntervertebralAngles.T12L1.Flexion;
     };
 
     #if BM_TRUNK_LUMBAR_RHYTHM == _RHYTHM_SOFT_
@@ -82,14 +70,13 @@ TrunkIVJointSpherical T12L1(
 
      Measures.Input =
     {
-      AnyJoint &u1 = ...SacrumPelvis;
-      AnyJoint &u2 = ...L5Sacrum;
-      AnyJoint &u3 = ...L4L5;
-      AnyJoint &u4 = ...L3L4;
-      AnyJoint &u5 = ...L2L3;
-      AnyJoint &u6 = ...L1L2;
-      AnyJoint &u7 = ...T12L1;
-      MeasureOrganizer = {1, 4, 7, 10, 13, 16, 19};
+      AnyKinMeasure &SacrumPelvis_ref = ......Interface.Trunk.IntervertebralAngles.SacrumPelvis.Rotation;
+      AnyKinMeasure &L5Sacrum_ref = ......Interface.Trunk.IntervertebralAngles.L5Sacrum.Rotation;
+      AnyKinMeasure &L4L5_ref = ......Interface.Trunk.IntervertebralAngles.L4L5.Rotation;
+      AnyKinMeasure &L3L4_ref = ......Interface.Trunk.IntervertebralAngles.L3L4.Rotation;
+      AnyKinMeasure &L2L3_ref = ......Interface.Trunk.IntervertebralAngles.L2L3.Rotation;
+      AnyKinMeasure &L1L2_ref = ......Interface.Trunk.IntervertebralAngles.L1L2.Rotation;
+      AnyKinMeasure &T12L1_ref = ......Interface.Trunk.IntervertebralAngles.T12L1.Rotation;
 
     };
 
@@ -105,14 +92,13 @@ TrunkIVJointSpherical T12L1(
 
     Measures.Input =
     {
-      AnyJoint &u1 = ...SacrumPelvis;
-      AnyJoint &u2 = ...L5Sacrum;
-      AnyJoint &u3 = ...L4L5;
-      AnyJoint &u4 = ...L3L4;
-      AnyJoint &u5 = ...L2L3;
-      AnyJoint &u6 = ...L1L2;
-      AnyJoint &u7 = ...T12L1;
-      MeasureOrganizer = {0, 3, 6, 9, 12, 15, 18};
+      AnyKinMeasure &SacrumPelvis_ref = ......Interface.Trunk.IntervertebralAngles.SacrumPelvis.LateralBending;
+      AnyKinMeasure &L5Sacrum_ref = ......Interface.Trunk.IntervertebralAngles.L5Sacrum.LateralBending;
+      AnyKinMeasure &L4L5_ref = ......Interface.Trunk.IntervertebralAngles.L4L5.LateralBending;
+      AnyKinMeasure &L3L4_ref = ......Interface.Trunk.IntervertebralAngles.L3L4.LateralBending;
+      AnyKinMeasure &L2L3_ref = ......Interface.Trunk.IntervertebralAngles.L2L3.LateralBending;
+      AnyKinMeasure &L1L2_ref = ......Interface.Trunk.IntervertebralAngles.L1L2.LateralBending;
+      AnyKinMeasure &T12L1_ref = ......Interface.Trunk.IntervertebralAngles.T12L1.LateralBending;
     };
 
     #if BM_TRUNK_LUMBAR_RHYTHM == _RHYTHM_SOFT_

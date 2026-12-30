@@ -44,7 +44,7 @@ Main =
     AnyFolder Weight = { AnyFunConst Fun ={ Value ??= repmat(..nDim, 0.005); }; };
     WeightFun =  {&Weight.Fun};
   };
-  Main.HumanModel.BodyModel.Trunk.Joints.Thorax.ExtensionRhythmDriver = {
+  Main.HumanModel.BodyModel.Trunk.Joints.Thorax.SagittalRhythmDriver = {
     AnyFolder Weight = { AnyFunConst Fun ={ Value ??= repmat(..nDim, 0.005); }; };
     WeightFun =  {&Weight.Fun};
   };

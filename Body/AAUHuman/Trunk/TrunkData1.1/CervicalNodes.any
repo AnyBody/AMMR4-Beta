@@ -1,8 +1,14 @@
 AnyFolder C1 = {
   AnyFloat Jii = {0.00022,0.00042,0.00022};
   AnyFloat sCoM_pos = {0.026-0.008,0.573,0.0};
-  AnyFloat C2C1JntNode_pos = {0.03500000, 0.5740000, 0.0000000};
-  AnyFloat C1C0JntNode_pos = {0.02500000, 0.5960000, 0.0000000};
+  AnyFloat C1C2JntNode_pos = {0.03500000, 0.5740000, 0.0000000};
+  AnyFloat C0C1JntNode_pos = {0.02500000, 0.5960000, 0.0000000};
+  // Temporary endplate landmarks derived from the superior articular facets.
+  AnyFloat SuperiorEndplateAnteriorNode_pos = 0.5*(Right.SuperiorArticularFacetAnteriorNode_pos + Left.SuperiorArticularFacetAnteriorNode_pos);
+  AnyFloat SuperiorEndplatePosteriorNode_pos = 0.5*(Right.SuperiorArticularFacetPosteriorNode_pos + Left.SuperiorArticularFacetPosteriorNode_pos);
+  // Temporary inferior footprint translated to the caudal joint center.
+  AnyFloat InferiorEndplateAnteriorNode_pos = SuperiorEndplateAnteriorNode_pos + C1C2JntNode_pos - C0C1JntNode_pos;
+  AnyFloat InferiorEndplatePosteriorNode_pos = SuperiorEndplatePosteriorNode_pos + C1C2JntNode_pos - C0C1JntNode_pos;
 
   AnyFolder Right = {
     AnyFloat LongusColliC5C1Node_pos = {0.04200000, 0.5740000, 0.008000000};
@@ -11,6 +17,8 @@ AnyFolder C1 = {
     AnyFloat O_TrapeziusClavicular5_pos = {-0.01000000, 0.5700000, 0.005000000};
     AnyFloat SuperiorArticularFacetAnteriorNode_pos = {0.032400, 0.580300, 0.013100};
     AnyFloat SuperiorArticularFacetPosteriorNode_pos = {0.013800, 0.580300, 0.019500};
+    AnyFloat SuperiorEndplateNode_pos = 0.5*(SuperiorArticularFacetAnteriorNode_pos + SuperiorArticularFacetPosteriorNode_pos);
+    AnyFloat InferiorEndplateNode_pos = SuperiorEndplateNode_pos + .C1C2JntNode_pos - .C0C1JntNode_pos;
   };
 
   AnyFolder Left = {
@@ -20,14 +28,22 @@ AnyFolder C1 = {
     AnyFloat O_TrapeziusClavicular5_pos = .Right.O_TrapeziusClavicular5_pos * ..MirrorTransform;
     AnyFloat SuperiorArticularFacetAnteriorNode_pos = .Right.SuperiorArticularFacetAnteriorNode_pos * ..MirrorTransform;
     AnyFloat SuperiorArticularFacetPosteriorNode_pos = .Right.SuperiorArticularFacetPosteriorNode_pos * ..MirrorTransform;
+    AnyFloat SuperiorEndplateNode_pos = .Right.SuperiorEndplateNode_pos * ..MirrorTransform;
+    AnyFloat InferiorEndplateNode_pos = SuperiorEndplateNode_pos + .C1C2JntNode_pos - .C0C1JntNode_pos;
   };
 };
 
 AnyFolder C2 = {
   AnyFloat Jii = {0.00025,0.00048,0.00025};
   AnyFloat sCoM_pos = {0.034-0.008,0.561,0.0};
-  AnyFloat C3C2JntNode_pos = {0.03100000, 0.5430000, 0.0000000};
-  AnyFloat C2C1JntNode_pos = {0.03500000, 0.5740000, 0.0000000};
+  AnyFloat C2C3JntNode_pos = {0.03100000, 0.5430000, 0.0000000};
+  AnyFloat C1C2JntNode_pos = {0.03500000, 0.5740000, 0.0000000};
+  // Temporary endplate landmarks derived from the superior articular facets.
+  AnyFloat SuperiorEndplateAnteriorNode_pos = 0.5*(Right.SuperiorArticularFacetAnteriorNode_pos + Left.SuperiorArticularFacetAnteriorNode_pos);
+  AnyFloat SuperiorEndplatePosteriorNode_pos = 0.5*(Right.SuperiorArticularFacetPosteriorNode_pos + Left.SuperiorArticularFacetPosteriorNode_pos);
+  // Temporary inferior footprint translated to the caudal joint center.
+  AnyFloat InferiorEndplateAnteriorNode_pos = SuperiorEndplateAnteriorNode_pos + C2C3JntNode_pos - C1C2JntNode_pos;
+  AnyFloat InferiorEndplatePosteriorNode_pos = SuperiorEndplatePosteriorNode_pos + C2C3JntNode_pos - C1C2JntNode_pos;
 
   AnyFolder Right = {
     AnyFloat LongusColliC6C2Node_pos = {0.04200000, 0.5610000, 0.008000000};
@@ -41,6 +57,8 @@ AnyFolder C2 = {
     AnyFloat O_TrapeziusClavicular4_pos = {-0.01000000, 0.5450000, 0.005000000};
     AnyFloat SuperiorArticularFacetAnteriorNode_pos = {0.037300, 0.568200, 0.007300};
     AnyFloat SuperiorArticularFacetPosteriorNode_pos = {0.030300, 0.569400, 0.005300};
+    AnyFloat SuperiorEndplateNode_pos = 0.5*(SuperiorArticularFacetAnteriorNode_pos + SuperiorArticularFacetPosteriorNode_pos);
+    AnyFloat InferiorEndplateNode_pos = SuperiorEndplateNode_pos + .C2C3JntNode_pos - .C1C2JntNode_pos;
   };
 
   AnyFolder Left = {
@@ -55,16 +73,21 @@ AnyFolder C2 = {
     AnyFloat O_TrapeziusClavicular4_pos = .Right.O_TrapeziusClavicular4_pos * ..MirrorTransform;
     AnyFloat SuperiorArticularFacetAnteriorNode_pos = .Right.SuperiorArticularFacetAnteriorNode_pos * ..MirrorTransform;
     AnyFloat SuperiorArticularFacetPosteriorNode_pos = .Right.SuperiorArticularFacetPosteriorNode_pos * ..MirrorTransform;
+    AnyFloat SuperiorEndplateNode_pos = .Right.SuperiorEndplateNode_pos * ..MirrorTransform;
+    AnyFloat InferiorEndplateNode_pos = SuperiorEndplateNode_pos + .C2C3JntNode_pos - .C1C2JntNode_pos;
   };
 };
 
 AnyFolder C3 = {
   AnyFloat Jii = {0.00024,0.00046,0.00024};
   AnyFloat sCoM_pos = {0.034-0.008,0.543,0.0};
-  AnyFloat C4C3JntNode_pos = {0.03000000, 0.5290000, 0.0000000};
-  AnyFloat C3C2JntNode_pos = {0.03100000, 0.5430000, 0.0000000};
+  AnyFloat C3C4JntNode_pos = {0.03000000, 0.5290000, 0.0000000};
+  AnyFloat C2C3JntNode_pos = {0.03100000, 0.5430000, 0.0000000};
   AnyFloat SuperiorEndplateAnteriorNode_pos = {0.042000, 0.548800, 0.000000};
   AnyFloat SuperiorEndplatePosteriorNode_pos = {0.034000, 0.550500, 0.000000};
+  // Temporary inferior footprint translated to the caudal joint center.
+  AnyFloat InferiorEndplateAnteriorNode_pos = SuperiorEndplateAnteriorNode_pos + C3C4JntNode_pos - C2C3JntNode_pos;
+  AnyFloat InferiorEndplatePosteriorNode_pos = SuperiorEndplatePosteriorNode_pos + C3C4JntNode_pos - C2C3JntNode_pos;
 
   AnyFolder Right = {
       AnyFloat LongusColliC7C3Node_pos = {0.04300000, 0.5420000, 0.008000000};
@@ -82,6 +105,8 @@ AnyFolder C3 = {
       AnyFloat O_LevatorScapulae3_pos = {0.02400000, 0.5500000, 0.02310000};
       AnyFloat O_TrapeziusClavicular3_pos = {-0.01200000, 0.5350000, 0.005000000};
       AnyFloat UncinateProcessNode_pos = {0.031300, 0.555800, 0.011300};
+      AnyFloat SuperiorEndplateNode_pos = UncinateProcessNode_pos;
+      AnyFloat InferiorEndplateNode_pos = SuperiorEndplateNode_pos + .C3C4JntNode_pos - .C2C3JntNode_pos;
 
   };
 
@@ -101,16 +126,20 @@ AnyFolder C3 = {
     AnyFloat O_LevatorScapulae3_pos = .Right.O_LevatorScapulae3_pos * ..MirrorTransform;
     AnyFloat O_TrapeziusClavicular3_pos = .Right.O_TrapeziusClavicular3_pos * ..MirrorTransform;
     AnyFloat UncinateProcessNode_pos = .Right.UncinateProcessNode_pos * ..MirrorTransform;
+    AnyFloat SuperiorEndplateNode_pos = UncinateProcessNode_pos;
+    AnyFloat InferiorEndplateNode_pos = SuperiorEndplateNode_pos + .C3C4JntNode_pos - .C2C3JntNode_pos;
   };
 };
 
 AnyFolder C4 = {
   AnyFloat Jii = {0.00023,0.00044,0.00023};
   AnyFloat sCoM_pos = {0.033-0.008,0.526,0.0};
-  AnyFloat C5C4JntNode_pos = {0.02900000, 0.5110000, 0.0000000};
-  AnyFloat C4C3JntNode_pos = {0.03000000, 0.5290000, 0.0000000};
+  AnyFloat C4C5JntNode_pos = {0.02900000, 0.5110000, 0.0000000};
+  AnyFloat C3C4JntNode_pos = {0.03000000, 0.5290000, 0.0000000};
   AnyFloat SuperiorEndplateAnteriorNode_pos = {0.041000, 0.531200, 0.000000};
   AnyFloat SuperiorEndplatePosteriorNode_pos = {0.034000, 0.533600, 0.000000};
+  AnyFloat InferiorEndplateAnteriorNode_pos = SuperiorEndplateAnteriorNode_pos + C4C5JntNode_pos - C3C4JntNode_pos;
+  AnyFloat InferiorEndplatePosteriorNode_pos = SuperiorEndplatePosteriorNode_pos + C4C5JntNode_pos - C3C4JntNode_pos;
 
   AnyFolder Right = {
     AnyFloat IliocostalisCervicisR3C4Node_pos        = {0.0151032, 0.535258, 0.0192697};
@@ -130,6 +159,8 @@ AnyFolder C4 = {
     AnyFloat O_LevatorScapulae4_pos = {0.02300000, 0.5350000, 0.02310000};
     AnyFloat O_TrapeziusClavicular2_pos = {-0.01400000, 0.5220000, 0.005000000};
     AnyFloat UncinateProcessNode_pos = {0.031300, 0.539400, 0.012300};
+    AnyFloat SuperiorEndplateNode_pos = UncinateProcessNode_pos;
+    AnyFloat InferiorEndplateNode_pos = SuperiorEndplateNode_pos + .C4C5JntNode_pos - .C3C4JntNode_pos;
   };
 
   AnyFolder Left = {
@@ -150,16 +181,20 @@ AnyFolder C4 = {
     AnyFloat O_LevatorScapulae4_pos = .Right.O_LevatorScapulae4_pos * ..MirrorTransform;
     AnyFloat O_TrapeziusClavicular2_pos = .Right.O_TrapeziusClavicular2_pos * ..MirrorTransform;
     AnyFloat UncinateProcessNode_pos = .Right.UncinateProcessNode_pos * ..MirrorTransform;
+    AnyFloat SuperiorEndplateNode_pos = UncinateProcessNode_pos;
+    AnyFloat InferiorEndplateNode_pos = SuperiorEndplateNode_pos + .C4C5JntNode_pos - .C3C4JntNode_pos;
   };
 };
 
 AnyFolder C5 = {
   AnyFloat Jii = {0.00023,0.00045,0.00023};
   AnyFloat sCoM_pos = {0.030-0.008,0.508,0.0};
-  AnyFloat C6C5JntNode_pos = {0.02600000, 0.4950000, 0.0000000};
-  AnyFloat C5C4JntNode_pos = {0.02900000, 0.5110000, 0.0000000};
+  AnyFloat C5C6JntNode_pos = {0.02600000, 0.4950000, 0.0000000};
+  AnyFloat C4C5JntNode_pos = {0.02900000, 0.5110000, 0.0000000};
   AnyFloat SuperiorEndplateAnteriorNode_pos = {0.038500, 0.511700, 0.000000};
   AnyFloat SuperiorEndplatePosteriorNode_pos = {0.031000, 0.514800, 0.000000};
+  AnyFloat InferiorEndplateAnteriorNode_pos = SuperiorEndplateAnteriorNode_pos + C5C6JntNode_pos - C4C5JntNode_pos;
+  AnyFloat InferiorEndplatePosteriorNode_pos = SuperiorEndplatePosteriorNode_pos + C5C6JntNode_pos - C4C5JntNode_pos;
 
   AnyFolder Right = {
     AnyFloat IliocostalisCervicisR4C5Node_pos        = {0.0128901, 0.517193, 0.021168};
@@ -180,6 +215,8 @@ AnyFolder C5 = {
     AnyFloat MultifidusCervicisC5Node_pos = {-0.02200000, 0.5110000, 0.0000000};
     AnyFloat O_TrapeziusClavicular1_pos = {-0.02200000, 0.5130000, 0.005000000};
     AnyFloat UncinateProcessNode_pos = {0.029000, 0.520700, 0.013000};
+    AnyFloat SuperiorEndplateNode_pos = UncinateProcessNode_pos;
+    AnyFloat InferiorEndplateNode_pos = SuperiorEndplateNode_pos + .C5C6JntNode_pos - .C4C5JntNode_pos;
   };
 
   AnyFolder Left = {
@@ -201,17 +238,21 @@ AnyFolder C5 = {
     AnyFloat MultifidusCervicisC5Node_pos = .Right.MultifidusCervicisC5Node_pos * ..MirrorTransform;
     AnyFloat O_TrapeziusClavicular1_pos = .Right.O_TrapeziusClavicular1_pos * ..MirrorTransform;
     AnyFloat UncinateProcessNode_pos = .Right.UncinateProcessNode_pos * ..MirrorTransform;
+    AnyFloat SuperiorEndplateNode_pos = UncinateProcessNode_pos;
+    AnyFloat InferiorEndplateNode_pos = SuperiorEndplateNode_pos + .C5C6JntNode_pos - .C4C5JntNode_pos;
   };
 };
 
 AnyFolder C6 = {
   AnyFloat Jii = {0.00024,0.00047,0.00024};
   AnyFloat sCoM_pos = {0.026-0.008,0.490,0.0};
-  AnyFloat C7C6JntNode_pos = {0.01900000, 0.4790000, 0.0000000};
-  AnyFloat C6C5JntNode_pos = {0.02600000, 0.4950000, 0.0000000};
+  AnyFloat C6C7JntNode_pos = {0.01900000, 0.4790000, 0.0000000};
+  AnyFloat C5C6JntNode_pos = {0.02600000, 0.4950000, 0.0000000};
   AnyFloat SemispinalisThoracisC6Spinous_pos = {-0.031, 0.50, 0.0};
   AnyFloat SuperiorEndplateAnteriorNode_pos = {0.0345000, 0.493400, 0.000000};
   AnyFloat SuperiorEndplatePosteriorNode_pos = {0.027000, 0.497200, 0.000000};
+  AnyFloat InferiorEndplateAnteriorNode_pos = SuperiorEndplateAnteriorNode_pos + C6C7JntNode_pos - C5C6JntNode_pos;
+  AnyFloat InferiorEndplatePosteriorNode_pos = SuperiorEndplatePosteriorNode_pos + C6C7JntNode_pos - C5C6JntNode_pos;
 
   AnyFolder Right = {
     AnyFloat IliocostalisCervicisR5C6Node_pos        = {0.00972813, 0.499879, 0.0216549};
@@ -233,6 +274,8 @@ AnyFolder C6 = {
     AnyFloat MultifidusCervicisC6Node_pos = {-0.02700000, 0.4950000, 0.0000000};
     AnyFloat O_TrapeziusClavicular7_pos = {-0.02600000, 0.4950000, 0.005000000};
     AnyFloat UncinateProcessNode_pos = {0.024400, 0.503500, 0.012200};
+    AnyFloat SuperiorEndplateNode_pos = UncinateProcessNode_pos;
+    AnyFloat InferiorEndplateNode_pos = SuperiorEndplateNode_pos + .C6C7JntNode_pos - .C5C6JntNode_pos;
   };
 
   AnyFolder Left = {
@@ -255,18 +298,22 @@ AnyFolder C6 = {
     AnyFloat MultifidusCervicisC6Node_pos = .Right.MultifidusCervicisC6Node_pos * ..MirrorTransform;
     AnyFloat O_TrapeziusClavicular7_pos = .Right.O_TrapeziusClavicular7_pos * ..MirrorTransform;
     AnyFloat UncinateProcessNode_pos = .Right.UncinateProcessNode_pos * ..MirrorTransform;
+    AnyFloat SuperiorEndplateNode_pos = UncinateProcessNode_pos;
+    AnyFloat InferiorEndplateNode_pos = SuperiorEndplateNode_pos + .C6C7JntNode_pos - .C5C6JntNode_pos;
   };
 };
 
 AnyFolder C7 = {
   AnyFloat Jii = {0.00022,0.00043,0.00022};
   AnyFloat sCoM_pos = {0.018-0.008,0.471,0.0};
-  AnyFloat T1C7JntNode_pos = {0.01100000, 0.4610000, 0.0000000};
-  AnyFloat C7C6JntNode_pos = {0.01900000, 0.4790000, 0.0000000};
+  AnyFloat C7T1JntNode_pos = {0.01100000, 0.4610000, 0.0000000};
+  AnyFloat C6C7JntNode_pos = {0.01900000, 0.4790000, 0.0000000};
   AnyFloat SemispinalisThoracisC7Spinous_pos = {-0.033, 0.47, 0.0};
   AnyFloat MidNode_pos = {0.017, 0.471, 0.0};
   AnyFloat SuperiorEndplateAnteriorNode_pos = {0.030200, 0.475600, 0.000000};
   AnyFloat SuperiorEndplatePosteriorNode_pos = {0.017800, 0.480000, 0.000000};
+  AnyFloat InferiorEndplateAnteriorNode_pos = SuperiorEndplateAnteriorNode_pos + C7T1JntNode_pos - C6C7JntNode_pos;
+  AnyFloat InferiorEndplatePosteriorNode_pos = SuperiorEndplatePosteriorNode_pos + C7T1JntNode_pos - C6C7JntNode_pos;
   AnyFloat SpinousProcess = {-0.036, 0.472, 0.0};
 
   AnyFolder Right = {
@@ -295,6 +342,7 @@ AnyFolder C7 = {
     AnyFloat RotatoresBrevisT1C7InsNode_pos  = {-0.0152623, 0.4761823, 0.005};
     AnyFloat RotatoresLongusT2C7InsNode_pos  = RotatoresBrevisT1C7InsNode_pos;
     AnyFloat SuperiorEndplateNode_pos = 0.5*(.SuperiorEndplateAnteriorNode_pos + .SuperiorEndplatePosteriorNode_pos) + {0,-0.000200,0.019000}; // Offset added manually to match the vertebra surface
+    AnyFloat InferiorEndplateNode_pos = SuperiorEndplateNode_pos + .C7T1JntNode_pos - .C6C7JntNode_pos;
     AnyFloat IliocostalisThoracisC7R7Node_pos = {-0.013, 0.495, 0.032};
   };
 
@@ -324,6 +372,7 @@ AnyFolder C7 = {
     AnyFloat RotatoresBrevisT1C7InsNode_pos   = .Right.RotatoresBrevisT1C7InsNode_pos * ..MirrorTransform;
     AnyFloat RotatoresLongusT2C7InsNode_pos   = .Right.RotatoresLongusT2C7InsNode_pos * ..MirrorTransform;
     AnyFloat SuperiorEndplateNode_pos = .Right.SuperiorEndplateNode_pos * ..MirrorTransform;
+    AnyFloat InferiorEndplateNode_pos = SuperiorEndplateNode_pos + .C7T1JntNode_pos - .C6C7JntNode_pos;
     AnyFloat IliocostalisThoracisC7R7Node_pos = .Right.IliocostalisThoracisC7R7Node_pos * ..MirrorTransform;
   };
 };

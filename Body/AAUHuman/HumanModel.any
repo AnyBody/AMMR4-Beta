@@ -69,6 +69,22 @@ AnyFolder HumanModel=
       "     \n"+
       "-----------------------------------------------------------------------------------------------------------------"));
     #include "<BM_MANNEQUIN_FILE>"
+    Mannequin.Posture = {
+      AnyVar NeckFlexion ??= -NeckExtension;
+      AnyVar PelvisThoraxFlexion ??= -PelvisThoraxExtension;
+      AnyVar PelvisT12Flexion ??= 0;
+      AnyVar T12T1Flexion ??= 0;
+      AnyVar T12T1LateralBending ??= 0;
+      AnyVar T12T1Rotation ??= 0;
+    };
+    Mannequin.PostureVel = {
+      AnyVar NeckFlexion ??= -NeckExtension;
+      AnyVar PelvisThoraxFlexion ??= -PelvisThoraxExtension;
+      AnyVar PelvisT12Flexion ??= 0;
+      AnyVar T12T1Flexion ??= 0;
+      AnyVar T12T1LateralBending ??= 0;
+      AnyVar T12T1Rotation ??= 0;
+    };
   #endif
 
 

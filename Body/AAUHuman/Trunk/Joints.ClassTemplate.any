@@ -1,63 +1,124 @@
 #ifndef AAU_TRUNK_IVD_CLASS_TEMPLATES_ANY
 #define AAU_TRUNK_IVD_CLASS_TEMPLATES_ANY
 
-/// Class Template: Common definition of intervertebral joints
-#class_template TrunkIVJointSpherical(
+/*
+---
+group: Trunk
+topic: Joints
+descr: |
+  Joints and angle measures for the spine.
+---
+The human model includes these templates before Main:
+#include "<ANYBODY_PATH_BODY>/Trunk/Joints.ClassTemplate.any"
+*/
+
+// Select joint coordinates, not the Z-Y-X components of rotAnatomical.
+#class_template TrunkJointAngles(JOINT, AXIS = All){
+  // TrunkJointAngles#JOINT
+  //   Path to the joint relative to the angle folder.
+  // TrunkJointAngles#AXIS
+  //   Use All for spherical joints, Z for C0-C1 and Y for C1-C2.
+  AnyKinMeasureOrg &Jnt = JOINT;
+  #if AXIS == All | AXIS == Z
+  AnyKinMeasureOrg Extension = {
+    AnyKinMeasure &jnt = .Jnt;
+    #if AXIS == All
+    MeasureOrganizer = {2};
+    #else
+    MeasureOrganizer = {0};
+    #endif
+  };
+  /// Forward bending increases this angle.
+  AnyKinMeasureLinComb Flexion = {
+    AnyKinMeasure &ref = .Extension;
+    OutDim = 1;
+    Coef = {{-1}};
+  };
+  #endif
+  #if AXIS == All | AXIS == Y
+  AnyKinMeasureOrg Rotation = {
+    AnyKinMeasure &jnt = .Jnt;
+    #if AXIS == All
+    MeasureOrganizer = {1};
+    #else
+    MeasureOrganizer = {0};
+    #endif
+  };
+  #endif
+  #if AXIS == All
+  AnyKinMeasureOrg LateralBending = {
+    AnyKinMeasure &jnt = .Jnt;
+    MeasureOrganizer = {0};
+  };
+  #endif
+};
+
+// Connect the postural frames of two adjacent segments.
+#class_template TrunkIVJoint(
   CAUDAL_SEG = NONE,
   CRANIAL_SEG = NONE,
-  TYPE = Spherical,
+  CRANIAL_NODE = NONE,
   VERSION = deZee,
+  ROTATION_FRAME = Anatomical,
   RECALC = 1,
+  REACTION_SEGMENT = NONE,
   __CLASS__ = AnySphericalJoint
 ){
+  // TrunkIVJoint#CAUDAL_SEG
+  //   Lower segment name without the Seg suffix. NONE omits this endpoint.
+  // TrunkIVJoint#CRANIAL_SEG
+  //   Upper segment name without the Seg suffix. NONE omits this endpoint.
+  // TrunkIVJoint#CRANIAL_NODE
+  //   Node on the upper segment instead of its inferior joint center.
+  //   Use C0C1JntNode for the skull.
+  // TrunkIVJoint#VERSION
+  //   Joint center model for both endpoints.
+  // TrunkIVJoint#ROTATION_FRAME
+  //   Use Postural for cervical rotations and Anatomical for other rotations.
+  // TrunkIVJoint#RECALC
+  //   Use 1 to measure the reaction in the caudal anatomical frame.
+  // TrunkIVJoint#REACTION_SEGMENT
+  //   Segment that receives the reaction. Use Thorax for rigid C7-T1.
+  // TrunkIVJoint#__CLASS__
+  //   Use AnyRevoluteJoint for C0-C1 and C1-C2.
   #if CAUDAL_SEG != NONE
     AnyRefNode &CaudalNode = ...Segments.CAUDAL_SEG##Seg.Superior.ICR.VERSION.Postural;
   #endif
   #if CRANIAL_SEG != NONE
-    AnyRefNode &CranialNode = ...Segments.CRANIAL_SEG##Seg.Inferior.ICR.VERSION.Postural;
+    #if CRANIAL_NODE == NONE
+      AnyRefNode &CranialNode = ...Segments.CRANIAL_SEG##Seg.Inferior.ICR.VERSION.Postural;
+    #else
+      AnyRefNode &CranialNode = ...Segments.CRANIAL_SEG##Seg.CRANIAL_NODE;
+    #endif
   #endif
 
   #if CAUDAL_SEG != NONE & CRANIAL_SEG != NONE
+    /// Rotation from the caudal frame to the cranial frame in Z-Y-X order.
+    /// Physical flexion gives a negative sagittal angle.
     AnyKinRotational rotAnatomical = {
-      AnyRefNode &CaudalNode = ....Segments.CAUDAL_SEG##Seg.Superior.ICR.VERSION.Anatomical;
-      AnyRefNode &CranialNode = ....Segments.CRANIAL_SEG##Seg.Inferior.ICR.VERSION.Anatomical;
+      AnyRefNode &CaudalNode = ....Segments.CAUDAL_SEG##Seg.Superior.ICR.VERSION.ROTATION_FRAME;
+      #if CRANIAL_NODE == NONE
+        AnyRefNode &CranialNode = ....Segments.CRANIAL_SEG##Seg.Inferior.ICR.VERSION.ROTATION_FRAME;
+      #else
+        AnyRefNode &CranialNode = ....Segments.CRANIAL_SEG##Seg.CRANIAL_NODE;
+      #endif
       Type = RotAxesAngles;
     };
   #endif
 
-
   #if RECALC == 1 & CAUDAL_SEG != NONE
-  /// IVJ forces measured in the anatomical frame
-  AnyForceMomentMeasure2 ReactionForceRotated = {
-    RefPoint = &....Segments.CAUDAL_SEG##Seg.Superior.ICR.VERSION.Anatomical;
-    IncludeForces = {&.Constraints.Reaction};
-    IncludeSegments = {&....Segments.CAUDAL_SEG##Seg};
-    AnyFloat Flocal = -F * ....Segments.CAUDAL_SEG##Seg.Superior.ICR.VERSION.Anatomical.Axes;
-  };
+    /// IVJ forces measured in the anatomical frame
+    AnyForceMomentMeasure2 ReactionForceRotated = {
+      RefPoint = &....Segments.CAUDAL_SEG##Seg.Superior.ICR.VERSION.Anatomical;
+      IncludeForces = {&.Constraints.Reaction};
+      #if REACTION_SEGMENT == NONE
+        IncludeSegments = {&....Segments.CAUDAL_SEG##Seg};
+      #else
+        IncludeSegments = {&....Segments.REACTION_SEGMENT##Seg};
+      #endif
+      AnyFloat Flocal = -F * ....Segments.CAUDAL_SEG##Seg.Superior.ICR.VERSION.Anatomical.Axes;
+    };
   #endif
-
-};
-
-/// Cervical disc rotations use joint nodes, ordered for positive flexion.
-#class_template TrunkCervicalJoint(
-  CAUDAL_ROT_NODE,
-  CRANIAL_ROT_NODE,
-  REACTION_FRAME,
-  REACTION_SEGMENT,
-  __CLASS__ = AnySphericalJoint
-){
-  AnyKinRotational rotAnatomical = {
-    AnyRefNode &CranialNode = CRANIAL_ROT_NODE;
-    AnyRefNode &CaudalNode = CAUDAL_ROT_NODE;
-    Type = RotAxesAngles;
-  };
-
-  AnyForceMomentMeasure2 ReactionForceRotated = {
-    RefPoint = &REACTION_FRAME;
-    IncludeForces = {&.Constraints.Reaction};
-    IncludeSegments = {&REACTION_SEGMENT};
-    AnyFloat Flocal = -F * REACTION_FRAME.Axes;
-  };
 };
 
 #endif

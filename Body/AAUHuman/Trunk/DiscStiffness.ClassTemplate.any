@@ -1,20 +1,50 @@
 #ifndef AAU_TRUNK_DISCSTIFFNESS_CLASS_TEMPLATES_ANY
 #define AAU_TRUNK_DISCSTIFFNESS_CLASS_TEMPLATES_ANY
 
-/// Class Template: Common definition of intervertebral disc moments
+/*
+---
+group: Trunk
+topic: Disc stiffness
+descr: |
+  Class templates for intervertebral disc stiffness.
+---
+The human model includes these templates before Main:
+#include "<ANYBODY_PATH_BODY>/Trunk/DiscStiffness.ClassTemplate.any"
+*/
+
+// Apply an intervertebral disc moment.
+// JNT provides rotAnatomical; its angles are converted to degrees before
+// applying Flexfun, Extfun, ARfun, and LBfun_L/R available to the instance.
+// rot.Pos follows Z-Y-X order: extension/flexion, axial rotation, and lateral bending.
+// Negative sagittal angle (flexion) selects Flexfun.
+// Negative lateral bending angle (left bending) selects LBfun_L.
 #class_template TrunkIVDiscMoment(
   JNT,
   __CLASS__ = AnyForce
 ){
-  // find out where it is flexion or extension / lateral bend left or right
-  AnyIntVar A = gtfun(rot.Pos[0],0);
-  AnyIntVar B = gtfun(rot.Pos[2],0);
+  // TrunkIVDiscMoment#JNT
+  //   Path to the intervertebral joint.
+  // TrunkIVDiscMoment#__CLASS__
+  //   Base class used to create the moment object.
+  AnyIntVar IsFlexion = gtfun(-rot.Pos[0],0);
+  AnyIntVar IsLeftLateralBending = gtfun(-rot.Pos[2],0);
+  AnyIntVar A = IsFlexion;
+  AnyIntVar B = IsLeftLateralBending;
   F = {
-    iffun(A, .Flexfun(Angle[0])[0] , .Extfun(Angle[0])[0]),
-    .ARfun(  Angle[1])[0],
-    iffun(B, .LBfun_L(Angle[2])[0] , .LBfun_R(Angle[2])[0])
+    iffun(IsFlexion, .Flexfun(Angle[0])[0] , .Extfun(Angle[0])[0]),
+    .ARfun(Angle[1])[0],
+    iffun(IsLeftLateralBending, .LBfun_L(Angle[2])[0] , .LBfun_R(Angle[2])[0])
   };
-  AnyFloat Angle = rot.Pos*180/pi;  // Z,Y,X (FlexExt,AxRot,LatBend)
+  AnyFloat Angle = rot.Pos*180/pi;
   AnyKinRotational &rot = JNT.rotAnatomical;
+};
+
+// Create a disc polynomial with zero coefficients by default.
+#class_template TrunkIVDiscPolynomial(
+  __CLASS__ = AnyFunPolynomial
+){
+  // TrunkIVDiscPolynomial#__CLASS__
+  //   Base class used to create the polynomial function.
+  PolyCoef ??= {{0, 0, 0, 0, 0}};
 };
 #endif

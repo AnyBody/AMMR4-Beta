@@ -28,6 +28,23 @@ AMMR3. The bodymodel folder structure have been unified across each bodypart for
 
 ### New Features
 
+#### Spine angles
+
+- The thoracic rhythm now uses positive flexion by default. The motion is unchanged.
+  To keep the old driver name and custom extension coefficients, set
+  `BM_COMPATIBILITY_BODYMODEL_STRUCTURE` to `ON`.
+- Use `Interface.Trunk.IntervertebralAngles.<Joint>.Flexion` for forward
+  bending. It is the negative of the existing `Extension` measure.
+  C1-C2 has axial rotation only.
+
+#### Spine nodes
+
+- Lumbar contact points are now under `Nodes.Contacts` as `Buckle`, `Right`, and `Left`.
+- C3 to C7 use the shared `Superior.Endplate` landmarks. The positions are unchanged.
+  The landmarks and C3 to C6 uncinate process references use the endplate axes.
+  Set `BM_COMPATIBILITY_BODYMODEL_STRUCTURE` to `ON` to restore the old contact
+  and endplate paths.
+
 #### New Detailed Thoracic Model
 
 A new detailed thoracic model was added. This model consists of the thoracic vertebral
@@ -97,6 +114,14 @@ segments based on whether they are marked as being part of the distribution.
   ```
 
   Only linear stiffness function is available for cervical discs currently.
+
+* Fixed the nonlinear lumbar disc stiffness ({bm_statement}`BM_TRUNK_LUMBAR_DISC_STIFFNESS` set to `_DISC_STIFFNESS_NONLINEAR_`):
+  * The ligament contribution now increases the restoring moment. Before, it decreased the moment, and with ligaments off
+    the disc moment pushed the joint away from the neutral position.
+  * The flexion-extension curve now follows the model sign convention (flexion is negative). Flexion is now less stiff than extension.
+  * The extension curve now uses the extension ligament contribution.
+  * The lateral bending curves now use the lateral bending angle to select the left or right side. Both sides now become
+    stiffer with angle.
 
 * New muscles are added in the neck region. These include iliocostalis cervicis, longus colli superior and inferior obliques, and additional fibers
   for longus colli (T2C3, T2C2, T1C3, T1C2).
