@@ -18,53 +18,57 @@
     AnyFloat Latbend = 1.4;
     */
 
+    // Stiffness K (Nm/deg) of the full motion segment: disc and ligaments
+    AnyFloat AxialRot = 8.4;
+    AnyFloat Flex     = 1.8;
+    AnyFloat Ext      = 2.6;
+    AnyFloat Latbend  = 2.3;
+
+    // Part of K that comes from the disc only.
+    // 30% found empirically, corresponds to the Meijer et al and other publications (for flexion/ext), used for all.
+    AnyFloat ratio = 0.3;
+
+    // Part of K that comes from the ligaments.
+    // Ligaments ON: the ligament elements of the model give this part, thus the disc curves do not include it.
+    // Ligaments OFF: the disc curves include it, thus the total stiffness stays K (ratio + coef = 1).
     #if (BM_TRUNK_LUMBAR_LIGAMENTS == ON)
      AnyFloat coef = 0.0;
     #else
      AnyFloat coef = 1.0-ratio;
     #endif
 
-    // cumulative IVD stiffness
-    AnyFloat ratio = 0.3;        // 30% found empirically, corresponds to the Meijer et al and other publications (for flexion/ext), used for all.
-    AnyFloat AxialRot = 8.4;
-    AnyFloat Flex     = 1.8;
-    AnyFloat Ext      = 2.6;
-    AnyFloat Latbend  = 2.3;
-
-    // contribution of the ligaments to the cumulative IVD stiffness
+    // Ligament stiffness (Nm/deg) that the disc curves include
     AnyFloat ligAxialRot = coef*AxialRot;
     AnyFloat ligFlex     = coef*Flex;
     AnyFloat ligExt      = coef*Ext;
     AnyFloat ligLatbend  = coef*Latbend;
 
-    #if BM_TRUNK_LUMBAR_DISC_STIFFNESS == _DISC_STIFFNESS_NONE_
-     AnyFunPolynomial Flexfun = {
-       PolyCoef={{0, 0}};
-     };
-     AnyFunPolynomial &Extfun = Flexfun;
-     AnyFunPolynomial &ARfun = Flexfun;
-     AnyFunPolynomial &LBfun = Flexfun;
-     AnyFunPolynomial &LBfun_R = Flexfun;
-     AnyFunPolynomial &LBfun_L = Flexfun;
-    #endif
+    // All curves give the restoring moment F (Nm) for the joint angle x (deg): F(x) = p0 + p1*x + p2*x^2 + ...
+    // F has the opposite sign of x, thus the moment pushes the joint back to the neutral position.
+
+    TrunkIVDiscPolynomial Flexfun() = {};
+    TrunkIVDiscPolynomial Extfun() = {};
+    TrunkIVDiscPolynomial ARfun() = {};
+    TrunkIVDiscPolynomial LBfun_R() = {};
+    TrunkIVDiscPolynomial LBfun_L() = {};
 
     #if BM_TRUNK_LUMBAR_DISC_STIFFNESS == _DISC_STIFFNESS_LINEAR_
-
-     AnyFunPolynomial Flexfun = {
-       PolyCoef = -1*{{0, .ratio*.Flex+.ligFlex}};
-     };
-     AnyFunPolynomial Extfun = {
-       PolyCoef = -1*{{0, .ratio*.Ext+.ligExt}};
-     };
-     AnyFunPolynomial ARfun = {
-       PolyCoef = -1*{{0, .ratio*.AxialRot+.ligAxialRot}};
-     };
-     AnyFunPolynomial LBfun = {
-       PolyCoef = -1*{{0, .ratio*.Latbend+.ligLatbend}}; //linear behavior, 0-centered, symmetric with opposite sign for R/L
-     };
-     AnyFunPolynomial &LBfun_R = LBfun;
-     AnyFunPolynomial &LBfun_L = LBfun;
-
+      // F(x) = -ratio*K*x - lig*x.
+      Flexfun = {
+        PolyCoef = {{0, -.ratio*.Flex, 0, 0, 0}} + {{0, -.ligFlex, 0, 0, 0}};
+      };
+      Extfun = {
+        PolyCoef = {{0, -.ratio*.Ext, 0, 0, 0}} + {{0, -.ligExt, 0, 0, 0}};
+      };
+      ARfun = {
+        PolyCoef = {{0, -.ratio*.AxialRot, 0, 0, 0}} + {{0, -.ligAxialRot, 0, 0, 0}};
+      };
+      LBfun_R = {
+        PolyCoef = {{0, -.ratio*.Latbend, 0, 0, 0}} + {{0, -.ligLatbend, 0, 0, 0}};
+      };
+      LBfun_L = {
+        PolyCoef = {{0, -.ratio*.Latbend, 0, 0, 0}} + {{0, -.ligLatbend, 0, 0, 0}};
+      };
     #endif
 
     #if BM_TRUNK_LUMBAR_DISC_STIFFNESS == _DISC_STIFFNESS_NONLINEAR_
@@ -75,27 +79,31 @@
       // In these curves, positive x is flexion and right lateral bending.
       // In the model, flexion and left lateral bending give a negative angle.
       // The model curves are thus F(x) = -M(-x): the x2 terms change sign.
-      // The ligament contribution increases the restoring moment, as in the linear curves.
+      // These curves are already restoring moments (negative x term), thus the coefficients
+      // contain the minus sign.
+      // The Han curves have approximately the disc-only stiffness (0.4726 is close to ratio*Flex = 0.54).
 
-      // Flexion-extension curve is not symmetric: flexion is less stiff than extension
-      AnyFunPolynomial Flexfun = {
-        PolyCoef = {{0, -0.4726 - .ligFlex, -0.0141, -0.002, 0}};
+      // Flexion-extension curve is not symmetric: flexion is less stiff than extension.
+      Flexfun = {
+        PolyCoef = {{0, -0.4726, -0.0141, -0.002, 0}} + {{0, -.ligFlex, 0, 0, 0}};
       };
+      Extfun = {
+        PolyCoef = {{0, -0.4726, -0.0141, -0.002, 0}} + {{0, -.ligExt, 0, 0, 0}};
+      };
+      ARfun = {
+        PolyCoef = {{0, -1.0191, 0, -0.0061, 0}} + {{0, -.ligAxialRot, 0, 0, 0}};
+      };
+      // Lateral bending is mirrored to make both sides stiffer with angle.
+      LBfun_R = {
+        PolyCoef = {{0, -0.6989, -0.0087, 0, 0}} + {{0, -.ligLatbend, 0, 0, 0}};
+      };
+      LBfun_L = {
+        PolyCoef = {{0, -0.6989, 0.0087, 0, 0}} + {{0, -.ligLatbend, 0, 0, 0}};
+      };
+    #endif
 
-      AnyFunPolynomial Extfun = {
-        PolyCoef = {{0, -0.4726 - .ligExt, -0.0141, -0.002, 0}};
-      };
-
-      AnyFunPolynomial ARfun = {
-        PolyCoef = {{0, -1.0191 - .ligAxialRot, 0, -0.0061}}; // symmetric for R/L ax.rotations
-      };
-      // Lateral bending curve is mirrored to the left side, so both sides become stiffer with angle
-      AnyFunPolynomial LBfun_R = {
-        PolyCoef = {{0, -0.6989 - .ligLatbend, -0.0087, 0}};
-      };
-      AnyFunPolynomial LBfun_L = {
-        PolyCoef = {{0, -0.6989 - .ligLatbend, 0.0087, 0}};
-      };
+    #if BM_TRUNK_LUMBAR_DISC_STIFFNESS != _DISC_STIFFNESS_NONLINEAR_
+      AnyFunPolynomial &LBfun = LBfun_R;
     #endif
 
     TrunkIVDiscMoment L5SacrumMoment(

@@ -1,7 +1,11 @@
 //define = (
 //  [
-//    {'BM_TRUNK_LUMBAR_DISC_STIFFNESS': '1'},
-//    {'BM_TRUNK_LUMBAR_DISC_STIFFNESS': '2'},
+//    {'BM_TRUNK_LUMBAR_DISC_STIFFNESS': '0', 'BM_TRUNK_LUMBAR_LIGAMENTS': 'OFF'},
+//    {'BM_TRUNK_LUMBAR_DISC_STIFFNESS': '1', 'BM_TRUNK_LUMBAR_LIGAMENTS': 'OFF'},
+//    {'BM_TRUNK_LUMBAR_DISC_STIFFNESS': '1', 'BM_TRUNK_LUMBAR_LIGAMENTS': 'ON'},
+//    {'BM_TRUNK_LUMBAR_DISC_STIFFNESS': '2', 'BM_TRUNK_LUMBAR_LIGAMENTS': 'OFF'},
+//    {'BM_TRUNK_LUMBAR_DISC_STIFFNESS': '2', 'BM_TRUNK_LUMBAR_LIGAMENTS': 'ON'},
+//    {'BM_TRUNK_LUMBAR_DISC_STIFFNESS': '2', 'BM_TRUNK_LUMBAR_LIGAMENTS': 'OFF', 'BM_TRUNK_CERVICAL_LIGAMENTS': 'ON'},
 //  ],
 //)
 
@@ -9,11 +13,12 @@
 // - Values: the stiffness curves give the reference moments at +/-10 deg.
 // - Directions: the restoring moment is opposite to the joint angle in each plane,
 //   positive flexion gives a negative sagittal angle, and extension is stiffer than flexion.
-// Ligament switches are OFF (default), thus the ligament contribution is in the disc curves.
+// Each linear and nonlinear curve is tested with the lumbar ligament contribution ON and OFF.
 
 #include "../libdef.any"
 
 #ifndef TEST_NAME
+  #define TEST_NAME "test_disc_stiffness"
   #define BM_TRUNK_LUMBAR_DISC_STIFFNESS _DISC_STIFFNESS_NONLINEAR_
 #endif
 
@@ -63,6 +68,16 @@
   AnyOutputFun L4L5Moment = {Val = .Disc.L4L5Moment;};
   AnyOutputFun C5C6Angle = {Val = .Disc.C5C6Angle;};
   AnyOutputFun C5C6Moment = {Val = .Disc.C5C6Moment;};
+  AnyOutputFun LumbarFlexPolyCoef = {Val = .Disc.LumbarFlexPolyCoef;};
+  AnyOutputFun LumbarExtPolyCoef = {Val = .Disc.LumbarExtPolyCoef;};
+  AnyOutputFun LumbarARPolyCoef = {Val = .Disc.LumbarARPolyCoef;};
+  AnyOutputFun LumbarLBRightPolyCoef = {Val = .Disc.LumbarLBRightPolyCoef;};
+  AnyOutputFun LumbarLBLeftPolyCoef = {Val = .Disc.LumbarLBLeftPolyCoef;};
+  AnyOutputFun CervicalFlexPolyCoef = {Val = .Disc.CervicalFlexPolyCoef;};
+  AnyOutputFun CervicalExtPolyCoef = {Val = .Disc.CervicalExtPolyCoef;};
+  AnyOutputFun CervicalARPolyCoef = {Val = .Disc.CervicalARPolyCoef;};
+  AnyOutputFun CervicalLBRightPolyCoef = {Val = .Disc.CervicalLBRightPolyCoef;};
+  AnyOutputFun CervicalLBLeftPolyCoef = {Val = .Disc.CervicalLBLeftPolyCoef;};
 };
 
 Main = {
@@ -90,6 +105,17 @@ Main = {
     AnyVar C5C6RotationMoment = C5C6Moment[1];
     AnyVar C5C6LateralBendingAngle = C5C6Angle[2];
     AnyVar C5C6LateralBendingMoment = C5C6Moment[2];
+
+    AnyFloat LumbarFlexPolyCoef = .Lumbar.Flexfun.PolyCoef;
+    AnyFloat LumbarExtPolyCoef = .Lumbar.Extfun.PolyCoef;
+    AnyFloat LumbarARPolyCoef = .Lumbar.ARfun.PolyCoef;
+    AnyFloat LumbarLBRightPolyCoef = .Lumbar.LBfun_R.PolyCoef;
+    AnyFloat LumbarLBLeftPolyCoef = .Lumbar.LBfun_L.PolyCoef;
+    AnyFloat CervicalFlexPolyCoef = .Cervical.Flexfun.PolyCoef;
+    AnyFloat CervicalExtPolyCoef = .Cervical.Extfun.PolyCoef;
+    AnyFloat CervicalARPolyCoef = .Cervical.ARfun.PolyCoef;
+    AnyFloat CervicalLBRightPolyCoef = .Cervical.LBfun_R.PolyCoef;
+    AnyFloat CervicalLBLeftPolyCoef = .Cervical.LBfun_L.PolyCoef;
   };
 
   AnyFolder Studies = {
@@ -108,12 +134,28 @@ Main = {
 
     // Reference moments (Nm) at -10 deg (flexion, left) and +10 deg (extension, right)
     // {Flexfun(-10), Extfun(10), ARfun(10), LBfun_L(-10), LBfun_R(10)}
-    #if BM_TRUNK_LUMBAR_DISC_STIFFNESS == _DISC_STIFFNESS_NONLINEAR_
-      AnyFloat LumbarRef = {17.916, -26.336, -75.091, 23.959, -23.959};
-    #else
-      AnyFloat LumbarRef = {18.0, -26.0, -84.0, 23.0, -23.0};
+    #if BM_TRUNK_LUMBAR_DISC_STIFFNESS == _DISC_STIFFNESS_NONE_
+      AnyFloat LumbarRef = {0.0, 0.0, 0.0, 0.0, 0.0};
     #endif
-    AnyFloat CervicalRef = {4.3, -7.3, -11.6, 6.8, -6.8};
+    #if BM_TRUNK_LUMBAR_DISC_STIFFNESS == _DISC_STIFFNESS_NONLINEAR_
+      #if BM_TRUNK_LUMBAR_LIGAMENTS == ON
+        AnyFloat LumbarRef = {5.316, -8.136, -16.291, 7.859, -7.859};
+      #else
+        AnyFloat LumbarRef = {17.916, -26.336, -75.091, 23.959, -23.959};
+      #endif
+    #endif
+    #if BM_TRUNK_LUMBAR_DISC_STIFFNESS == _DISC_STIFFNESS_LINEAR_
+      #if BM_TRUNK_LUMBAR_LIGAMENTS == ON
+        AnyFloat LumbarRef = {5.4, -7.8, -25.2, 6.9, -6.9};
+      #else
+        AnyFloat LumbarRef = {18.0, -26.0, -84.0, 23.0, -23.0};
+      #endif
+    #endif
+    #if BM_TRUNK_CERVICAL_LIGAMENTS == ON
+      AnyFloat CervicalRef = {2.1, -3.2, -4.2, 3.3, -3.3};
+    #else
+      AnyFloat CervicalRef = {4.3, -7.3, -11.6, 6.8, -6.8};
+    #endif
 
     AnyFloat LumbarVal = {
       .Lumbar.Flexfun(-10.0)[0], .Lumbar.Extfun(10.0)[0], .Lumbar.ARfun(10.0)[0],
@@ -156,7 +198,11 @@ Main = {
 
     // Extension (first step) is stiffer than flexion (last step); this checks the Flexfun/Extfun selection
     AnyInt ExtensionStiffer = expect(orfun(not(Trigger), andfun(
+      #if BM_TRUNK_LUMBAR_DISC_STIFFNESS == _DISC_STIFFNESS_NONE_
+      On,
+      #else
       gtfun(abs(F.L4L5Moment()[0][0]*F.L4L5Angle()[Last][0]), abs(F.L4L5Moment()[Last][0]*F.L4L5Angle()[0][0])),
+      #endif
       gtfun(abs(F.C5C6Moment()[0][0]*F.C5C6Angle()[Last][0]), abs(F.C5C6Moment()[Last][0]*F.C5C6Angle()[0][0])))),
       "Extension is not stiffer than flexion");
 
@@ -171,11 +217,36 @@ Main = {
     MacroStr = {"classoperation Main " + strquote("Update Values")};
   };
 
+  AnyOperationSequence PostOperations = {
+    AnyOperationMacro SaveFlexion = {
+      MacroStr = {
+        "classoperation Main.Studies.Flexion.Output " + strquote("Save data")
+        + " --type=Deep --file="
+        + strquote(ANYBODY_PATH_MAINFILEDIR + "/../../Output/" + TEST_NAME + "_Flexion.anydata.h5")
+      };
+    };
+    AnyOperationMacro SaveLateralBending = {
+      MacroStr = {
+        "classoperation Main.Studies.LateralBending.Output " + strquote("Save data")
+        + " --type=Deep --file="
+        + strquote(ANYBODY_PATH_MAINFILEDIR + "/../../Output/" + TEST_NAME + "_LateralBending.anydata.h5")
+      };
+    };
+    AnyOperationMacro SaveAxialRotation = {
+      MacroStr = {
+        "classoperation Main.Studies.AxialRotation.Output " + strquote("Save data")
+        + " --type=Deep --file="
+        + strquote(ANYBODY_PATH_MAINFILEDIR + "/../../Output/" + TEST_NAME + "_AxialRotation.anydata.h5")
+      };
+    };
+  };
+
   AnyOperationSequence RunTest = {
     AnyOperation &Flexion = Main.Studies.Flexion.Kinematics;
     AnyOperation &LateralBending = Main.Studies.LateralBending.Kinematics;
     AnyOperation &AxialRotation = Main.Studies.AxialRotation.Kinematics;
     AnyOperation &SetTrigger = Main.Tests.SetTrigger;
     AnyOperation &UpdateValues = Main.UpdateValues;
+    AnyOperation &PostOperations = Main.PostOperations;
   };
 };
