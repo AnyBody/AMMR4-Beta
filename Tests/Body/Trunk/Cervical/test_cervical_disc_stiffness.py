@@ -141,7 +141,7 @@ def test_lumbar_disc_stiffness_switch_overrides_global_switch():
         mc.Dump(cervical),
     ]])[0]
     assert "ERROR" not in result, result.get("ERROR")
-    assert result[lumbar][0] == pytest.approx([0, 0])
+    assert result[lumbar][0] == pytest.approx([0] * 5)
     assert result[cervical][0][1] != 0
 
 
