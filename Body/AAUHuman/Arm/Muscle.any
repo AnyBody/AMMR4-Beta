@@ -1472,18 +1472,34 @@ MuscleGroup PectoralisMinor = {
 };
 
 MuscleGroup PronatorQuadratus = {
-  AnyMuscleViaPoint PronatorQuadratus1 = {
+  AnyMuscleShortestPath PronatorQuadratus1 = {
     AnyMuscleModel &MusMdl = ...MuscleModels.PronatorQuadratus1;
     AnyRefNode &Org = ...Segments.Ulna.O_PronatorQuadratus1;
     AnyRefNode &Ins = ...Segments.Radius.I_PronatorQuadratus1;
     viewMuscle = {#include "../DrawSettings/MusDrawSettings.any"};
+    AnySurfCylinder &Surf1 = ...Segments.Ulna.PronatorQuadratusCyl.cyl;
+    SPLine.StringMesh = 35;
+    SPLine = {
+      AnyMatrix InitWrapPos = {
+        transf3D({0, 0, -0.012}, &.Org)
+      };
+      InitWrapPosVecArr = { &InitWrapPos };
+    };
   };
 
-  AnyMuscleViaPoint PronatorQuadratus2 = {
+  AnyMuscleShortestPath PronatorQuadratus2 = {
     AnyMuscleModel &MusMdl = ...MuscleModels.PronatorQuadratus2;
     AnyRefNode &Org = ...Segments.Ulna.O_PronatorQuadratus2;
     AnyRefNode &Ins = ...Segments.Radius.I_PronatorQuadratus2;
     viewMuscle = {#include "../DrawSettings/MusDrawSettings.any"};
+    AnySurfCylinder &Surf1 = ...Segments.Ulna.PronatorQuadratusCyl.cyl;
+    SPLine.StringMesh = 35;
+    SPLine = {
+      AnyMatrix InitWrapPos = {
+        transf3D({0, 0, -0.012}, &.Org)
+      };
+      InitWrapPosVecArr = { &InitWrapPos };
+    };
   };
 };
 
