@@ -80,7 +80,7 @@ AnyFolder ArmCal4 ={
 
   AnyKinEqSimpleDriver FEDriver ={
     AnyKinMeasure& FE = ..SideInterfaceFolderRef.ElbowFlexion;
-    DriverPos = {65*pi/180};
+    DriverPos = {90*pi/180};
     DriverVel = {0};
     Reaction.Type = {Off};
   };
