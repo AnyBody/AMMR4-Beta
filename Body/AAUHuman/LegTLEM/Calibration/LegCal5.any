@@ -74,7 +74,7 @@ AnyFolder LegCal5={
   AnyObjectPtrArray VastusLateralisMuscles = ObjSearch(MusPrefix+".*.VastusLateralis*", "AnyMuscle");
   AnyObjectPtrArray VastusMedialisMuscles = ObjSearch(MusPrefix+".*.VastusMedialis*", "AnyMuscle");
   AnyObjectPtrArray VastusIntermediusMuscles = ObjSearch(MusPrefix+".*.VastusIntermedius*", "AnyMuscle");
-  AnyObjectPtrArray RectusFemoris1Muscles = ObjSearch(MusPrefix+".*.RectusFemoris1*", "AnyMuscle");
+  AnyObjectPtrArray RectusFemorisMuscles = ObjSearch(MusPrefix+".*.RectusFemoris*", "AnyMuscle");
   AnyObjectPtrArray PeroneusLongus = ObjSearch(MusPrefix+".*.PeroneusLongus*", "AnyMuscle");
 };
 
@@ -86,7 +86,7 @@ AnyBodyCalibrationStudy LegCalibrationStudy5 = {
                 ref.VastusLateralisMuscles,
                 ref.VastusMedialisMuscles,
                 ref.VastusIntermediusMuscles,
-                ref.RectusFemoris1Muscles,
+                ref.RectusFemorisMuscles,
                 ref.PeroneusLongus
              );
   InitialConditions.SmallStepAssumptionOnOff = Off;
