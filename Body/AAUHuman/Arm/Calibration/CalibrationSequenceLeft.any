@@ -42,6 +42,13 @@
     #include "ArmCal5.any"
   };
 
+  //This will run calibration on the Left arm
+  AnyFolder LeftArmCalibration6={
+    AnyFolder &SideHumanFolderRef=..BodyModel.Left;
+    AnyFolder &SideInterfaceFolderRef=..BodyModel.Interface.Left;
+    #include "ArmCal6.any"
+  };
+
 
    CalibrationSequence ={
     AnyOperation &ArmCalLeft0 = .LeftArmCalibration0.ArmCalibrationStudy0.TendonLengthAdjustment;
@@ -50,4 +57,5 @@
     AnyOperation &ArmCalLeft3 = .LeftArmCalibration3.ArmCalibrationStudy3.TendonLengthAdjustment;
     AnyOperation &ArmCalLeft4 = .LeftArmCalibration4.ArmCalibrationStudy4.TendonLengthAdjustment;
     AnyOperation &ArmCalLeft5 = .LeftArmCalibration5.ArmCalibrationStudy5.TendonLengthAdjustment;
+    AnyOperation &ArmCalLeft6 = .LeftArmCalibration6.ArmCalibrationStudy6.TendonLengthAdjustment;
   };
