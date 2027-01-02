@@ -37,6 +37,20 @@ Ulna = {
     };
   };
 
+  AnyRefNode PronatorQuadratusCyl = {
+    sRel = .Scale(.Data.PronatorQuadratusCyl_pos*.Mirror);
+    AnyVec3 P3 = .Scale(.Data.PronatorQuadratusCyl_P3_pos*.Mirror);
+    AnyVec3 P2 = .Scale(.Data.PronatorQuadratusCyl_P2_pos*.Mirror);
+
+    ARel = RotMat(sRel, P3, P2)*RotMat(-90/180*pi, z)*RotMat(-90/180*pi, y);
+
+    AnySurfCylinder cyl = {
+      Radius = vnorm(.sRel - .P3);
+      Length = vnorm(.sRel - .P2);
+      CapRatio = 1;
+    };
+  };
+
 
   AnyRefNode O_PronatorQuadratus1                  = {sRel = .Scale(.Data.O_PronatorQuadratus1_pos*.Mirror);};
   AnyRefNode O_PronatorQuadratus2                  = {sRel = .Scale(.Data.O_PronatorQuadratus2_pos*.Mirror);};

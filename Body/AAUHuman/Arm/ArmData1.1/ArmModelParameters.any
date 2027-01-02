@@ -272,12 +272,12 @@ AnyFloat RadioStylo_pos =rs_pos; //renaming
 
   AnyFloat PronatorTeresCyl_pos = {0.007470000, 0.007642000, -0.007487000};
   AnyFloat PronatorTeresCyl_P2_pos= {-0.137880, -0.028696, -0.000219}; // sRel+VZ*Length;
-  AnyFloat PronatorTeresCyl_P3_pos= {0.007141, 0.007560, -0.014478}; //sRel+VX*Radius;
+  AnyFloat PronatorTeresCyl_P3_pos= {0.007056, 0.007539, -0.016276}; //sRel+VX*Radius (R=8.8mm);
 
 
   AnyFloat SupinatorCyl_pos = {-0.1821030, -0.02722700, 0.005000000};
-  AnyFloat SupinatorCyl_P2_pos = {0.0406227,-0.000, 0.008321};//sRel+VZ*Length;
-  AnyFloat SupinatorCyl_P3_pos = {-0.182219,-0.027245, -0.002};//sRel+VX*Radius;
+  AnyFloat SupinatorCyl_P2_pos = {0.020773, -0.002427, 0.008025};//sRel+VZ*Length (ends at radial head so cap clears O_SupinatorHumerus);
+  AnyFloat SupinatorCyl_P3_pos = {-0.182277,-0.027254, -0.005500};//sRel+VX*Radius (R=10.5mm);
 
   AnyFloat MedialExtensorCyl_pos = wj_pos + {0.005, 0.001000, 0.00000};
   AnyFloat MedialExtensorCyl_P3_pos = MedialExtensorCyl_pos + {0.0,0.0,0.0120};
@@ -429,6 +429,9 @@ AnyFloat O_FlexorDigitorumProfunduspos = {0.0129999999, 0.0700000000, 0.00000000
 AnyFloat UlnaMuscleCyl_pos = {0.0200000000, 0.0500000000, 0.0100000000};
 AnyFloat UlnaMuscleCyl_P3_pos = {0.0200000000, 0.0500000000, 0.0270000000};
 AnyFloat UlnaMuscleCyl_P2_pos = {0.0130000000, 0.2600000000, 0.0030000000};
+AnyFloat PronatorQuadratusCyl_pos = {0.0150000000, 0.1800000000, 0.0020000000};
+AnyFloat PronatorQuadratusCyl_P2_pos = {0.0240000000, 0.2800000000, 0.0020000000};
+AnyFloat PronatorQuadratusCyl_P3_pos = {0.0150000000, 0.1800000000, 0.0100000000};
 AnyFloat fe_RotNode_pos = {0.0, 0.0, 0.0};
 AnyFloat ps2_RotNode_pos = {0.0, 0.0, 0.0};
 };
